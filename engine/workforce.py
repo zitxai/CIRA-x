@@ -448,6 +448,12 @@ def answer(question: str, state: dict, language: str = "en") -> dict | None:
         lines.append("فجوات في القراءة:" if lang == "ar" else "Gaps in the reading:")
         lines += ["- " + g for g in gaps]
     cited = [p["id"] for p in people if p.get("present") and p["id"] in str(lines)]
+    # the same facts the answer counted, in the record's own shape: which tag, which zone, which
+    # moment. The record is what a supervisor reads afterwards, so it carries the readings, not a
+    # summary of them.
+    citations = [{"entity": p["id"], "field": "zone", "value": p["zone"], "source": p["device"],
+                  "at": _device_ts(state, p["device"]) or state.get("timestamp")}
+                 for p in people if p.get("present") and p["id"] in cited]
     return {
         "answer": "\n".join(lines),
         "intent": intent,
@@ -456,6 +462,7 @@ def answer(question: str, state: dict, language: str = "en") -> dict | None:
         "evidence": [f"{p['device']} -> {p['id']} {p['zone']} at {_device_ts(state, p['device']) or state.get('timestamp')}"
                      for p in people if p.get("present") and p["id"] in cited],
         "unknowns": gaps,
+        "citations": citations,
         "mode": "LOCAL TOOL-DRIVEN DEMO AGENT",
         "guardrail": ("لا شيء هنا يشغّل أو يوقف معدة. كل ما يُقترح مسودة حتى يوافق عليه شخص مسمّى."
                       if lang == "ar" else

@@ -121,6 +121,10 @@ class Brain:
         result = localize_answer(raw if explicit else guard_answer(raw, snapshot.get("quality")), language)
         result["language"] = language
         result["question"] = question
+        # an answer from the people layer carries its readings under its own key; the record keeps
+        # them, so a question asked in the box has the same evidence behind it as one asked anywhere
+        if not result.get("citations") and raw.get("citations"):
+            result["citations"] = raw["citations"]
         refusals = unsafe_answer(str(result.get("answer", "")))
         if refusals:
             result["answer"] = UNSAFE.get(language, UNSAFE["en"]).format(reasons="; ".join(refusals))
