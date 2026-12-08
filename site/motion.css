@@ -208,14 +208,14 @@ svg.graph{display:block;width:100%;height:auto}
 .graph-panel{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
 .graph-read{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px;
   min-height:168px}
-.graph-read .g-id{font-size:15px;font-weight:700;letter-spacing:.02em}
-.graph-read .g-ty{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+.graph-read .g-id{font-size:var(--fs-8);font-weight:700;letter-spacing:.02em}
+.graph-read .g-ty{font-size:var(--fs-3);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   margin-top:2px}
-.graph-read ul{list-style:none;margin:12px 0 0;padding:0;font-size:13px}
+.graph-read ul{list-style:none;margin:12px 0 0;padding:0;font-size:var(--fs-6)}
 .graph-read li{display:flex;gap:8px;padding:7px 0;border-top:1px dashed var(--line);
   transition:background-color var(--motion-fast) ease}
 .graph-read li b{font-weight:600}
-.graph-read .hint{font-size:12px;color:var(--muted);margin-top:10px}
+.graph-read .hint{font-size:var(--fs-4);color:var(--muted);margin-top:10px}
 .graph-read .hint b{color:#2a1f7a;font-weight:600}
 @media (max-width:900px){.graph-panel{grid-template-columns:1fr}}
 
@@ -232,10 +232,10 @@ h2 small{transition:letter-spacing var(--motion-slow) var(--ease-out)}
 .graph-tree .gt-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
   padding:6px 8px;border-radius:8px;background:var(--card,#fff);
   border:1px solid var(--line,rgba(15,23,42,.08))}
-.graph-tree .gt-id{font-weight:650;font-size:12.5px;letter-spacing:.01em}
-.graph-tree .gt-ty{font-size:11px;color:var(--muted,#5b6572)}
-.graph-tree .gt-verb{font-size:10.5px;color:var(--violet,#5a1aea);white-space:nowrap}
-.graph-tree .gt-agg{flex-basis:100%;font-size:11px;line-height:1.7;color:var(--muted,#5b6572)}
+.graph-tree .gt-id{font-weight:650;font-size:var(--fs-5);letter-spacing:.01em}
+.graph-tree .gt-ty{font-size:var(--fs-2);color:var(--muted,#5b6572)}
+.graph-tree .gt-verb{font-size:var(--fs-1);color:var(--violet,#5a1aea);white-space:nowrap}
+.graph-tree .gt-agg{flex-basis:100%;font-size:var(--fs-2);line-height:1.7;color:var(--muted,#5b6572)}
 .graph-tree .gt-row[data-depth="0"] > .gt-line{background:var(--ink,#0b1020);border-color:transparent}
 .graph-tree .gt-row[data-depth="0"] > .gt-line .gt-id{color:#fff}
 .graph-tree .gt-row[data-depth="0"] > .gt-line .gt-ty{color:#c8d2e4}
