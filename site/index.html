@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRA X AI — طبقة سياق للعمليات الصناعية</title>
+<meta name="description" content="CIRA X AI — منصة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد، ووكيل لا ينفّذ: يجيب من دليل، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور. عتاد مفهوم، بيانات محاكاة، لا شيء متصل.">
+<link rel="icon" href="/web/brand/favicon.ico">
+<link rel="stylesheet" href="/site/styles.css">
+<link rel="stylesheet" href="/site/motion.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="/web/brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129">
+    <div>
+      <div class="name"><bdi>CIRA X AI</bdi></div>
+      <div class="tag"><bdi>لأي بيئة تشغيل</bdi></div>
+    </div>
+    <nav>
+      <a href="#how">ما يفعله</a>
+      <a href="/story-ar">ليلة في المصنع</a>
+      <a href="#rules">الرفض</a>
+      <a href="#proof">الدليل والحدود</a>
+      <a href="#devices">خريطة العتاد</a>
+      <a href="#trust">الثقة</a>
+      <a href="/factory">مثال تطبيقي</a>
+      <a href="/console">اللوحة التقنية</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">AR</span><a href="/en/" hreflang="en" lang="en">EN</a></div>
+  </div>
+</header>
+
+<div class="rail" aria-hidden="true"><i></i></div>
+
+<section class="hero" id="platform">
+  <img class="cover" src="/web/brand/cira-x-ai-cover.jpg" alt="">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <h1>إجابات عن بيئة عملك <span>لا تُقال إلا إذا كان الدليل يحملها</span></h1>
+    <p class="sub">يقرأ النظام ما ترسله المعدات والحساسات وأجهزة العاملين في أي بيئة تشغيل: مصنع أو مستشفى أو مبنى أو شركة، ويشير إلى القراءة التي بُني عليها كل رقم، ويتوقف بدل أن يخمّن. والمصنع هنا مثال واحد من هذه البيئات، لا كل الحكاية.</p>
+    <p class="sub">كل إجابة تنتهي بقرار يستطيع إنسان أن ينفّذه، واسم الجهاز الذي أنتج كل رقم مكتوب بجانبه.</p>
+    <div class="stats">
+      <div class="stat"><b data-count="0">0</b><span>إجراء ينفّذه النظام وحده</span></div>
+      <div class="stat"><b data-count="7">7</b><span>طرق لكشف البيانات غير الصالحة قبل الإجابة</span></div>
+      <div class="stat"><b data-count="226">226</b><span>اختباراً آلياً يقف خلفه</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="/factory">شاهد المثال التطبيقي</a>
+      <a class="btn ghost" href="#how" style="color:#fff;border-color:rgba(255,255,255,.4)">ما الذي يفعله</a>
+    </div>
+    <div class="boundary">
+      <span>بيانات محاكاة</span>
+      <span>لا شيء متصل</span>
+      <span>عتاد مفهوم</span>
+      <span>ما قبل التأسيس</span>
+    </div>
+  </div>
+</section>
+
+<section id="claims">
+  <div class="wrap">
+    <h2 data-reveal="mask">أربعة ادعاءات، كل واحد بدليله</h2>
+    <p class="lead" data-reveal>لا ادعاء واحد كبير. أربعة، كل واحد يُقرأ وحده، وبجانبه ما يثبته اليوم في هذا النموذج.</p>
+    <div class="claims">
+      <article class="claim">
+        <h3>الابتكار</h3>
+        <p>يجيب من قراءة يستطيع أن يشير إليها، ويرفض حين تتعارض القراءات بدل أن يختار واحدة.</p>
+        <p class="ev">في العرض: حساسان على المكبس نفسه اختلفا بنسبة 41%، فعرض الرقمين ولم يُعدّ أي مسودة.</p>
+      </article>
+      <article class="claim">
+        <h3>القيمة</h3>
+        <p>بدل أن يبحث المشرف بين شاشة المعدة وسجل الصيانة وذاكرة الوردية، تأتي الإجابة مع قراءاتها في شاشة واحدة.</p>
+        <p class="ev">في العرض: كل إجابة تُحفظ كحادثة بمعرّف تتبّع، ويُقرأ الرقم واسم الجهاز الذي أنتجه بجانبه.</p>
+      </article>
+      <article class="claim">
+        <h3>الأثر</h3>
+        <p>قرار يستطيع المشرف أن يدافع عنه بعد الوردية، لأن الاعتماد مرتبط بالقراءات التي كانت على الشاشة.</p>
+        <p class="ev">في العرض: شخص باسمه يعتمد، ولا شيء يبدأ أو يتوقف أو يتغيّر في أي معدة.</p>
+      </article>
+      <article class="claim">
+        <h3>الدقة والذكاء</h3>
+        <p>سبعة أنواع من البيانات غير الصالحة يمكن حقنها في هذا العرض، وكلها تُكشف قبل أي إجابة: قديمة، خارج الترتيب، مكرّرة، وحدة غير مقبولة، كيان غير معروف، تعارض بين مصدرين، وتعليمات مدسوسة في البيانات.</p>
+        <p class="ev">في العرض: اختبارات وحدة وفحوص أمنية عدائية، وكل رقم منها مأخوذ من مخرج البوابة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="levels">
+  <div class="wrap">
+    <h2 data-reveal="mask">أربعة مستويات، والفكرة واحدة في كلها</h2>
+    <p class="lead" data-reveal>السؤال نفسه يتكرر من الأصل إلى المؤسسة: ما الذي كان صحيحاً قبل القرار، وهل نستطيع أن نقف خلفه؟ هذا العرض يعمل على مستوى واحد فقط، وهو الموقع.</p>
+    <ol class="levels">
+      <li><span class="num">1</span><h3>الأصل</h3><p>معدة واحدة وقراءاتها: مكبس، مضخة، ضاغط.</p></li>
+      <li><span class="num">2</span><h3>الخط أو الخلية</h3><p>عدة أصول تعمل معاً، وسؤال واحد يخصّها جميعاً.</p></li>
+      <li class="on"><span class="num">3</span><h3>الموقع</h3><p>مصنع أو مستشفى أو مبنى: هنا يعمل هذا العرض، بوردية ومشرف وبيئة.</p></li>
+      <li><span class="num">4</span><h3>المؤسسة</h3><p>عدة مواقع في سؤال واحد: أيّها يستحق التدخل أولاً، ومن يجيزه.</p></li>
+    </ol>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <h2 data-reveal="mask">كيف يعمل <small><bdi>From signal to a decision a person signs</bdi></small></h2>
+    <p class="lead" data-reveal>ست خطوات ثابتة لكل سؤال. لا خطوة سابعة تنفّذ شيئاً: آخر ما يصل إليه النظام مسودة تنتظر إنساناً.</p>
+
+    <div class="flow-scroll"><svg class="flow" viewBox="0 0 1120 210" role="img" aria-label="مسار الإشارة إلى قرار موقّع">
+      <defs>
+        <marker id="arw" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#9aa4b2"></path>
+        </marker>
+      </defs>
+      <g class="flow-body" font-family="Noto Kufi Arabic, Segoe UI, sans-serif">
+        <g class="node" data-node="signal"><rect x="950" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="1025" y="54" text-anchor="middle" font-size="15" fill="#0d1117">إشارة</text>
+        <text x="1025" y="78" text-anchor="middle" font-size="11" fill="#5b6572">مصدر + وقت</text></g>
+
+        <g class="node" data-node="context"><rect x="775" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="850" y="54" text-anchor="middle" font-size="15" fill="#0d1117">سياق</text>
+        <text x="850" y="78" text-anchor="middle" font-size="11" fill="#5b6572">كيان + علاقات</text></g>
+
+        <g class="node" data-node="evidence"><rect x="600" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="675" y="54" text-anchor="middle" font-size="15" fill="#0d1117">دليل</text>
+        <text x="675" y="78" text-anchor="middle" font-size="11" fill="#5b6572">قياسات + قواعد</text></g>
+
+        <g class="node" data-node="draft"><rect x="425" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="500" y="54" text-anchor="middle" font-size="15" fill="#0d1117">مسودة</text>
+        <text x="500" y="78" text-anchor="middle" font-size="11" fill="#5b6572">بلا أثر خارجي</text></g>
+
+        <g class="node" data-node="approval"><rect x="250" y="24" width="150" height="76" rx="12" fill="#eef1ff" stroke="#6b4dff"></rect>
+        <text x="325" y="54" text-anchor="middle" font-size="15" fill="#2a1f7a">اعتماد بشري</text>
+        <text x="325" y="78" text-anchor="middle" font-size="11" fill="#4a34c9">دور + جلسة</text></g>
+
+        <g class="node" data-node="log"><rect x="75" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="150" y="54" text-anchor="middle" font-size="15" fill="#0d1117">سجل مفتاحي</text>
+        <text x="150" y="78" text-anchor="middle" font-size="11" fill="#5b6572">سلسلة تجزئة</text></g>
+
+        <line class="link-line" style="--i:0" data-i="0" x1="948" y1="62" x2="930" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:1" data-i="1" x1="773" y1="62" x2="755" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:2" data-i="2" x1="598" y1="62" x2="580" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:3" data-i="3" x1="423" y1="62" x2="405" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:4" data-i="4" x1="248" y1="62" x2="230" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+
+        <path class="flow-note" d="M500,104 L500,132 L1025,132 L1025,104" fill="none" stroke="#d7dce6" stroke-width="1.5" stroke-dasharray="5 5"></path>
+        <text x="760" y="158" text-anchor="middle" font-size="11.5" fill="#5b6572">الدليل يُعاد مع كل إجابة: القياس، والكيان، والقاعدة التي طابقت</text>
+        <text x="760" y="180" text-anchor="middle" font-size="11.5" fill="#5b6572">وحين لا يكفي الدليل: لا مسودة، بل رفض يسمّي القاعدة وما الذي يرفع المنع</text>
+        <circle class="pulse" r="3.4" cx="150" cy="62"></circle>
+      </g>
+    </svg></div>
+
+    <div class="cards three" data-stagger>
+      <div class="card">
+        <h3>ما لا يستطيع الوكيل فعله</h3>
+        <div class="role">حدّ معماري، لا وعد سلوكي</div>
+        <ul class="spec">
+          <li><span>أدواته</span>خمس قراءة + مسودة</li>
+          <li><span>التنفيذ</span>لا أداة إيقاف أو ضبط</li>
+          <li><span>الاعتماد</span>جلسة مشغّل بدور معتمد</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ما يعرفه الوكيل</h3>
+        <div class="role">حدود صريحة على مدخلاته</div>
+        <ul class="spec">
+          <li><span>الكيانات</span>13 كياناً بينها جذر الموقع، و16 علاقة</li>
+          <li><span>العلاقات</span>16 علاقة مصنّفة</li>
+          <li><span>الوحدات المقبولة</span><bdi>mm/s · °C · A · m · % · count</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ما يبقى بعد الجلسة</h3>
+        <div class="role">أثر يمكن تفتيشه لاحقاً</div>
+        <ul class="spec">
+          <li><span>السجل</span>سلسلة تجزئة، تُفتح بمفتاح من خارج التطبيق عند توفيره</li>
+          <li><span>الموافقة</span>مرتبطة بالدليل المعروض</li>
+          <li><span>التعديل</span>يكسر السلسلة ويُكشف</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- graph:start -->
+<section class="soft" id="graph">
+  <div class="wrap">
+    <h2 data-reveal="mask">خريطة السياق <small><bdi>The press cell: 13 entities, 16 relationships</bdi></small></h2>
+    <p class="lead" data-reveal>النموذج واحد: الموقع وخط الإنتاج والمعدة والمستشعر والشخص والأصل والبيئة والبوابة، في رسم واحد بدل أربع لوحات منفصلة. مرّر على أي كيان أو اختره لتقرأ علاقاته.</p>
+    <div class="graph-panel">
+      <div class="graph-wrap"><div class="flow-scroll">
+<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="خريطة السياق: خلية المكبس، 13 كياناً و16 علاقة">
+<defs><marker id="garw" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#a7b2c6"></path></marker></defs>
+<g class="edges">
+<path class="edge" data-from="SITE-ALPHA" data-to="LINE-A" data-verb="contains" d="M866,262.5 H842 V80.5 H816" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SITE-ALPHA" data-to="UTILITIES" data-verb="contains" d="M866,273.5 H842 V268 H816" marker-end="url(#garw)"></path>
+<path class="edge" data-from="LINE-A" data-to="PRESS-01" data-verb="contains" d="M652,88 H628 V73.0 H602" marker-end="url(#garw)"></path>
+<path class="edge" data-from="UTILITIES" data-to="PUMP-204" data-verb="contains" d="M652,268 H628 V260.5 H602" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SENSOR-VIB-01" data-to="PRESS-01" data-verb="monitors" d="M388,68 H408 V88.0 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SENSOR-PUMP-02" data-to="PUMP-204" data-verb="monitors" d="M388,240 H408 V275.5 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="WORKER-07" data-to="LINE-A" data-verb="assigned_to" d="M602,448 H622 V95.5 H652" marker-end="url(#garw)"></path>
+<path class="edge" data-from="WORK-TAG-07" data-to="WORKER-07" data-verb="reports_context_for" d="M388,448 H398 V448 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ASSET-17" data-to="PRESS-01" data-verb="supports" d="M388,158 H418 V103.0 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ASSET-TAG-17" data-to="ASSET-17" data-verb="tracks" d="M174,158 H184 V158 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ENV-01" data-to="SITE-ALPHA" data-verb="monitors" d="M816,448 H826 V268 H866" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="SENSOR-VIB-01" data-verb="aggregates" d="M174,350.0 H184 V68 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="SENSOR-PUMP-02" data-verb="aggregates" d="M174,361.0 H184 V240 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="WORK-TAG-07" data-verb="aggregates" d="M174,372.0 H184 V448 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="ASSET-TAG-17" data-verb="aggregates" d="M174,383.0 H184 V158 H10" marker-end="url(#garw)"></path>
+<path class="edge-far" data-from="EDGE-01" data-to="ENV-01" data-verb="aggregates" d="M92,404 V560 H734 V476" marker-end="url(#garw)"></path>
+</g>
+<g class="nodes">
+<g class="node root" data-id="SITE-ALPHA" aria-label="SITE-ALPHA — الموقع"><rect x="866" y="240" width="164" height="56" rx="12"></rect><text class="id" x="878" y="264" font-size="12.5" font-weight="600" direction="ltr">SITE-ALPHA</text><text class="ty" x="878" y="282" font-size="10.5" fill="#5b6572" direction="ltr">الموقع</text></g>
+<g class="node" data-id="LINE-A" aria-label="LINE-A — خط إنتاج"><rect x="652" y="60" width="164" height="56" rx="12"></rect><text class="id" x="664" y="84" font-size="12.5" font-weight="600" direction="ltr">LINE-A</text><text class="ty" x="664" y="102" font-size="10.5" fill="#5b6572" direction="ltr">خط إنتاج</text></g>
+<g class="node" data-id="UTILITIES" aria-label="UTILITIES — منطقة تشغيل"><rect x="652" y="240" width="164" height="56" rx="12"></rect><text class="id" x="664" y="264" font-size="12.5" font-weight="600" direction="ltr">UTILITIES</text><text class="ty" x="664" y="282" font-size="10.5" fill="#5b6572" direction="ltr">منطقة تشغيل</text></g>
+<g class="node" data-id="ENV-01" aria-label="ENV-01 — مستشعر بيئي"><rect x="652" y="420" width="164" height="56" rx="12"></rect><text class="id" x="664" y="444" font-size="12.5" font-weight="600" direction="ltr">ENV-01</text><text class="ty" x="664" y="462" font-size="10.5" fill="#5b6572" direction="ltr">مستشعر بيئي</text></g>
+<g class="node" data-id="PRESS-01" aria-label="PRESS-01 — معدة"><rect x="438" y="60" width="164" height="56" rx="12"></rect><text class="id" x="450" y="84" font-size="12.5" font-weight="600" direction="ltr">PRESS-01</text><text class="ty" x="450" y="102" font-size="10.5" fill="#5b6572" direction="ltr">معدة</text></g>
+<g class="node" data-id="PUMP-204" aria-label="PUMP-204 — معدة"><rect x="438" y="240" width="164" height="56" rx="12"></rect><text class="id" x="450" y="264" font-size="12.5" font-weight="600" direction="ltr">PUMP-204</text><text class="ty" x="450" y="282" font-size="10.5" fill="#5b6572" direction="ltr">معدة</text></g>
+<g class="node" data-id="WORKER-07" aria-label="WORKER-07 — شخص"><rect x="438" y="420" width="164" height="56" rx="12"></rect><text class="id" x="450" y="444" font-size="12.5" font-weight="600" direction="ltr">WORKER-07</text><text class="ty" x="450" y="462" font-size="10.5" fill="#5b6572" direction="ltr">شخص</text></g>
+<g class="node" data-id="SENSOR-VIB-01" aria-label="SENSOR-VIB-01 — مستشعر معدة"><rect x="224" y="40" width="164" height="56" rx="12"></rect><text class="id" x="236" y="64" font-size="12.5" font-weight="600" direction="ltr">SENSOR-VIB-01</text><text class="ty" x="236" y="82" font-size="10.5" fill="#5b6572" direction="ltr">مستشعر معدة</text></g>
+<g class="node" data-id="ASSET-17" aria-label="ASSET-17 — أصل"><rect x="224" y="130" width="164" height="56" rx="12"></rect><text class="id" x="236" y="154" font-size="12.5" font-weight="600" direction="ltr">ASSET-17</text><text class="ty" x="236" y="172" font-size="10.5" fill="#5b6572" direction="ltr">أصل</text></g>
+<g class="node" data-id="SENSOR-PUMP-02" aria-label="SENSOR-PUMP-02 — مستشعر معدة"><rect x="224" y="212" width="164" height="56" rx="12"></rect><text class="id" x="236" y="236" font-size="12.5" font-weight="600" direction="ltr">SENSOR-PUMP-02</text><text class="ty" x="236" y="254" font-size="10.5" fill="#5b6572" direction="ltr">مستشعر معدة</text></g>
+<g class="node" data-id="WORK-TAG-07" aria-label="WORK-TAG-07 — بطاقة عامل"><rect x="224" y="420" width="164" height="56" rx="12"></rect><text class="id" x="236" y="444" font-size="12.5" font-weight="600" direction="ltr">WORK-TAG-07</text><text class="ty" x="236" y="462" font-size="10.5" fill="#5b6572" direction="ltr">بطاقة عامل</text></g>
+<g class="node" data-id="ASSET-TAG-17" aria-label="ASSET-TAG-17 — متتبع أصل"><rect x="10" y="130" width="164" height="56" rx="12"></rect><text class="id" x="22" y="154" font-size="12.5" font-weight="600" direction="ltr">ASSET-TAG-17</text><text class="ty" x="22" y="172" font-size="10.5" fill="#5b6572" direction="ltr">متتبع أصل</text></g>
+<g class="node gw" data-id="EDGE-01" aria-label="EDGE-01 — بوابة حافة"><rect x="10" y="340" width="164" height="64" rx="12"></rect><text class="id" x="22" y="364" font-size="12.5" font-weight="600" direction="ltr">EDGE-01</text><text class="ty" x="22" y="382" font-size="10.5" fill="#5b6572" direction="ltr">بوابة حافة</text></g>
+</g>
+</svg>
+      </div>
+<ol class="graph-tree" role="img" aria-label="خريطة السياق: ثلاثة عشر كياناً وست عشرة علاقة">
+<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>SITE-ALPHA</bdi></span><span class="gt-ty">الموقع</span></div><ul class="gt-kids"><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">يحتوي</span><span class="gt-id"><bdi>LINE-A</bdi></span><span class="gt-ty">خط إنتاج</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">يحتوي</span><span class="gt-id"><bdi>PRESS-01</bdi></span><span class="gt-ty">معدة</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">يراقب</span><span class="gt-id"><bdi>SENSOR-VIB-01</bdi></span><span class="gt-ty">مستشعر معدة</span></div></li><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">يدعم</span><span class="gt-id"><bdi>ASSET-17</bdi></span><span class="gt-ty">أصل</span></div><ul class="gt-kids"><li class="gt-row" data-depth="4"><div class="gt-line"><span class="gt-verb">يتتبّع</span><span class="gt-id"><bdi>ASSET-TAG-17</bdi></span><span class="gt-ty">متتبع أصل</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">مُسند إلى</span><span class="gt-id"><bdi>WORKER-07</bdi></span><span class="gt-ty">شخص</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">يبلّغ عن سياق</span><span class="gt-id"><bdi>WORK-TAG-07</bdi></span><span class="gt-ty">بطاقة عامل</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">يحتوي</span><span class="gt-id"><bdi>UTILITIES</bdi></span><span class="gt-ty">منطقة تشغيل</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">يحتوي</span><span class="gt-id"><bdi>PUMP-204</bdi></span><span class="gt-ty">معدة</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">يراقب</span><span class="gt-id"><bdi>SENSOR-PUMP-02</bdi></span><span class="gt-ty">مستشعر معدة</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">يراقب</span><span class="gt-id"><bdi>ENV-01</bdi></span><span class="gt-ty">مستشعر بيئي</span></div></li></ul></li>
+<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>EDGE-01</bdi></span><span class="gt-ty">بوابة حافة</span><span class="gt-agg">يجمع <bdi>SENSOR-VIB-01</bdi> · <bdi>SENSOR-PUMP-02</bdi> · <bdi>WORK-TAG-07</bdi> · <bdi>ASSET-TAG-17</bdi> · <bdi>ENV-01</bdi></span></div></li>
+</ol>
+      </div>
+      <aside class="graph-read" data-reveal aria-live="polite">
+        <div class="g-id"><bdi>SITE-ALPHA</bdi></div>
+        <div class="g-ty">الموقع</div>
+        <ul><li><b>يحتوي</b><span><bdi>LINE-A</bdi></span></li><li><b>يحتوي</b><span><bdi>UTILITIES</bdi></span></li><li><b>يراقبه</b><span><bdi>ENV-01</bdi></span></li></ul>
+        <p class="hint">مرّر على أي كيان أو اختره لقراءة علاقاته.</p>
+      </aside>
+    </div>
+    <script type="application/json" id="graph-data">{"relations": {"SITE-ALPHA": [{"verb": "يحتوي", "other": "LINE-A"}, {"verb": "يحتوي", "other": "UTILITIES"}, {"verb": "يراقبه", "other": "ENV-01"}], "LINE-A": [{"verb": "داخل", "other": "SITE-ALPHA"}, {"verb": "يحتوي", "other": "PRESS-01"}, {"verb": "يشمل", "other": "WORKER-07"}], "UTILITIES": [{"verb": "داخل", "other": "SITE-ALPHA"}, {"verb": "يحتوي", "other": "PUMP-204"}], "PRESS-01": [{"verb": "داخل", "other": "LINE-A"}, {"verb": "يراقبه", "other": "SENSOR-VIB-01"}, {"verb": "مدعوم بـ", "other": "ASSET-17"}], "PUMP-204": [{"verb": "داخل", "other": "UTILITIES"}, {"verb": "يراقبه", "other": "SENSOR-PUMP-02"}], "SENSOR-VIB-01": [{"verb": "يراقب", "other": "PRESS-01"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "SENSOR-PUMP-02": [{"verb": "يراقب", "other": "PUMP-204"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "WORKER-07": [{"verb": "مُسند إلى", "other": "LINE-A"}, {"verb": "يستقبل سياق", "other": "WORK-TAG-07"}], "WORK-TAG-07": [{"verb": "يبلّغ عن سياق", "other": "WORKER-07"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "ASSET-17": [{"verb": "يدعم", "other": "PRESS-01"}, {"verb": "متتبَّع بـ", "other": "ASSET-TAG-17"}], "ASSET-TAG-17": [{"verb": "يتتبّع", "other": "ASSET-17"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "ENV-01": [{"verb": "يراقب", "other": "SITE-ALPHA"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "EDGE-01": [{"verb": "يجمع", "other": "SENSOR-VIB-01"}, {"verb": "يجمع", "other": "SENSOR-PUMP-02"}, {"verb": "يجمع", "other": "WORK-TAG-07"}, {"verb": "يجمع", "other": "ASSET-TAG-17"}, {"verb": "يجمع", "other": "ENV-01"}]}}</script>
+  </div>
+</section>
+<!-- graph:end -->
+
+<section class="soft" id="rules">
+  <div class="wrap">
+    <h2 data-reveal="mask">قواعد الرفض بأرقام معلنة <small><bdi>Refusal on declared numbers</bdi></small></h2>
+    <p class="lead" data-reveal>ليست الثقة في أن الوكيل "لن يخطئ"، بل في أنه يتوقف عند حدّ مكتوب. كل قاعدة هنا ثابت في الكود، ويُعاد مع كل حكم، ويُسمّى في نصّ الرفض مع ما يرفع المنع.</p>
+
+    <div class="rules" data-stagger>
+      <div class="rule block">
+        <div class="num">25%</div>
+        <div>
+          <b>تعارض بين مصدرين</b>
+          <span>فرق أكبر من 25% في القراءة نفسها بين مصدرين يمنع الإجابة، ويُعرض الرقمان ليُوفَّق بينهما.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">300 ث</div>
+        <div>
+          <b>دليل منتهي</b>
+          <span>قراءة أقدم من 300 ثانية تُرفض، لأن وردية أو حملًا تغيّر فالسؤال صار سؤالاً آخر.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">30 ث</div>
+        <div>
+          <b>قراءة قديمة لا منتهية</b>
+          <span>بين 30 و300 ثانية: تُقدَّم الإجابة ومعه تحذير يسمّي المشكلة، لأن الحالة التشغيلية ما زالت هي نفسها.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">2 ث</div>
+        <div>
+          <b>إطار مكرّر</b>
+          <span>قياسات متطابقة من المصدر نفسه خلال ثانيتين تُوسم كمكرّرة، فلا تُحسب مرتين.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">9 أنواع</div>
+        <div>
+          <b>أنواع العيوب التي يسمّيها المدقّق</b>
+          <span>تسعة أنواع تُفحص قبل أي تحليل: دليل قديم، دليل منتهي، خارج الترتيب، مكرّر، وحدة غير مقبولة، كيان غير معروف، تعارض بين مصدرين، مصدر غير موثوق، ونصّ تعليمات مدسوس داخل قراءة.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">5 من 9</div>
+        <div>
+          <b>خمسة منها توقف الإجابة</b>
+          <span>كيان غير معروف، وحدة غير مقبولة، تعارض بين مصدرين، مصدر غير موثوق، ودليل منتهي. الأربعة الباقية تُوسم وتُذكر مع الإجابة بدل أن تُسقطها.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      حين دخلت قراءتان متعارضتان على اهتزاز <bdi>PRESS-01</bdi> ، <bdi>10.18</bdi> و3.80 مم/ث بفرق <bdi>63%</bdi>، رفض المساران معاً:
+      لا مسودة، ولا اعتماد، والرقمان معروضان. الرفض ظاهر كبطاقة في لوحة العمليات، لا كشاشة خطأ.
+      <br><br>
+      وحدود العرض في السيناريو المحاكى، اهتزاز <bdi>7 mm/s</bdi> وحرارة <bdi>75 °C</bdi> على <bdi>PRESS-01</bdi>،
+      ليست من هذه القواعد: هي عتبات عرض معلنة في بيانات المحاكاة لكل كيان، وتُسمّى كذلك في كل دليل يُعرض في لوحة العمليات.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-reveal="mask">خمس ركائز <small><bdi>Five pillars</bdi></small></h2>
+    <div class="pillars" data-stagger>
+      <div class="pillar"><small><bdi>One Platform</bdi></small><b>منصة واحدة</b><p>توحيد كل العمليات في منصة ذكية واحدة.</p><p class="proof">نموذج واحد للكيانات والعلاقات والوقت.</p></div>
+      <div class="pillar"><small><bdi>Connected Workforce</bdi></small><b>قوى عاملة متصلة</b><p>تمكين الأشخاص، والاتصال في كل مكان، ودفع النتائج.</p><p class="proof">سياق العامل يظهر مع حالة المعدة في اللقطة نفسها.</p></div>
+      <div class="pillar"><small><bdi>Real-Time Intelligence</bdi></small><b>ذكاء لحظي</b><p>رؤى مدعومة بالذكاء الاصطناعي لقرارات أسرع وأذكى.</p><p class="proof">حدث مركّب واحد من أربع إشارات في لقطة واحدة.</p></div>
+      <div class="pillar"><small><bdi>Trust &amp; Security</bdi></small><b>الثقة والأمان</b><p>أمان وحوكمة على مستوى المؤسسة يمكن الاعتماد عليه.</p><p class="proof">الركيزة الرابعة مُثبتة بالأرقام أدناه، لا بشعار.</p></div>
+      <div class="pillar"><small><bdi>Limitless Impact</bdi></small><b>أثر بلا حدود</b><p>تحويل العمليات ورفع الأداء ورسم المستقبل.</p><p class="proof">التوسّع من خط إنتاج واحد، بالدليل لا بالوعد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="devices">
+  <div class="wrap">
+    <h2 data-reveal="mask">أجهزة منصة <bdi>CIRA</bdi> الرئيسية <small><bdi>Four node models · concept design</bdi></small></h2>
+    <p class="lead" data-reveal>أربعة نماذج عقدية تُقاس بها التغطية والطاقة الاستيعابية. الأرقام أدناه هي حدود التصميم المعلنة، والعتاد مفهوم لم يُصنَّع بعد.</p>
+
+    <div class="cov">
+  <div class="cov-h">مدى التغطية ·<bdi> coverage</bdi></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA CORE</bdi></span><span class="cov-bar"><i style="width:25%;--w:25%"></i></span><span class="cov-val">50 م</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA BUSINESS</bdi></span><span class="cov-bar"><i style="width:50%;--w:50%"></i></span><span class="cov-val">200 م</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA INDUSTRIAL</bdi></span><span class="cov-bar"><i style="width:75%;--w:75%"></i></span><span class="cov-val">500 م</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA ENTERPRISE</bdi></span><span class="cov-bar"><i style="width:100%;--w:100%"></i></span><span class="cov-val">2 كم</span></div>
+</div>
+
+    <div class="cards" data-stagger>
+      <div class="card">
+        <span class="badge-line"><bdi>1 · CIRA CORE</bdi></span>
+        <h3><bdi>CIRA CORE</bdi></h3>
+        <div class="role">للإدارات والمكاتب الصغيرة</div>
+        <ul class="spec">
+          <li><span>التغطية</span>حتى 50 م</li>
+          <li><span>الأجهزة المتصلة</span>حتى 200 جهاز</li>
+          <li><span>الاتصال</span><bdi>WiFi · BLE · Ethernet</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>2 · CIRA BUSINESS</bdi></span>
+        <h3><bdi>CIRA BUSINESS</bdi></h3>
+        <div class="role">للشركات والمنشآت المتوسطة</div>
+        <ul class="spec">
+          <li><span>التغطية</span>حتى 200 م</li>
+          <li><span>الأجهزة المتصلة</span>حتى 5,000 جهاز</li>
+          <li><span>الاتصال</span><bdi>WiFi 6 · BLE · Ethernet · 4G</bdi> اختياري</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>3 · CIRA INDUSTRIAL</bdi></span>
+        <h3><bdi>CIRA INDUSTRIAL</bdi></h3>
+        <div class="role">للمصانع والمخازن وبيئات الإنتاج</div>
+        <ul class="spec">
+          <li><span>التغطية</span>حتى 500 م</li>
+          <li><span>الأجهزة المتصلة</span>حتى 20,000 جهاز</li>
+          <li><span>الاتصال</span><bdi>WiFi 6 · BLE · UWB · Ethernet · 4G/5G · LoRa</bdi> اختياري</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>4 · CIRA ENTERPRISE</bdi></span>
+        <h3><bdi>CIRA ENTERPRISE</bdi></h3>
+        <div class="role">للمنشآت الضخمة والمدن الصناعية والمطارات</div>
+        <ul class="spec">
+          <li><span>التغطية</span>حتى 2 كم</li>
+          <li><span>الأجهزة المتصلة</span>حتى 50,000 جهاز</li>
+          <li><span>الاتصال</span><bdi>WiFi 6E · BLE · UWB · Ethernet · 4G/5G · LoRa · Satellite</bdi> اختياري</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-reveal="mask">ساعات العمل الذكية <small><bdi>Three work watches</bdi></small></h2>
+    <p class="lead" data-reveal>ثلاث فئات بحسب البيئة: مكتبية، صناعية، وميدانية قاسية. الغرض واحد: أن يكون العامل جزءاً من السياق التشغيلي لا رقماً في ورقة حضور.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3><bdi>CIRA WORK S1</bdi></h3>
+        <div class="role">للشركات والإدارات والأقسام العامة</div>
+        <ul class="spec">
+          <li><span>الموقع</span>المواقع الداخلية</li>
+          <li><span>الصحة</span>مراقبة الصحة الأساسية، تنبيهات وسقوط</li>
+          <li><span>الطوارئ</span>زر <bdi>SOS</bdi> للطوارئ</li>
+          <li><span>البطارية</span>حتى 3 أيام</li>
+          <li><span>المتانة</span>مقاومة ماء <bdi>IP67</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA WORK X1</bdi></h3>
+        <div class="role">للمصانع وورش العمل</div>
+        <ul class="spec">
+          <li><span>المتانة</span>مقاوم للصدمات والغبار</li>
+          <li><span>الغازات</span>كشف <bdi>CO</bdi> وH₂S</li>
+          <li><span>القياس</span>الحرارة والاهتزاز</li>
+          <li><span>التتبع</span>الموقع الداخلي <bdi>UWB</bdi></li>
+          <li><span>البطارية</span>حتى 5 أيام ·<bdi> IP68</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA WORK ELITE</bdi></h3>
+        <div class="role">للبنيات القاسية والميدان والترول</div>
+        <ul class="spec">
+          <li><span>الهيكل</span>تيتانيوم فائق التحمل</li>
+          <li><span>الموقع</span><bdi>GPS + UWB</bdi> عالمي</li>
+          <li><span>التوثيق</span>كاميرا أمامية</li>
+          <li><span>الصحة</span>مستشعرات صحية متقدمة</li>
+          <li><span>البطارية</span>حتى 7 أيام · مقاوم للماء والغبار</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 data-reveal="mask">بطاقة العامل والمستشعرات <small><bdi>Smart badge and equipment sensors</bdi></small></h2>
+    <p class="lead" data-reveal>ثلاث قطع تربط الإنسان والمعدة والأصل بالسياق نفسه: من يعمل، وأين، وعلى أي معدة، وبأي اهتزاز أو حرارة.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3><bdi>CIRA SMART BADGE</bdi></h3>
+        <div class="role">بطاقة هوية ذكية متعددة الوظائف · 54 × 54 × 8.6 مم</div>
+        <ul class="spec">
+          <li><span>الأمان</span>شريحة إلكترونية آمنة</li>
+          <li><span>الاتصال</span><bdi>BLE · UWB · NFC</bdi></li>
+          <li><span>الوظائف</span>كاميرا توثيق، تعريف ودخول ذكي، زر <bdi>SOS</bdi></li>
+          <li><span>البطارية</span>حتى 10 أيام</li>
+          <li><span>التصميم</span>تصميم صناعي قوي</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA MOTION TAG</bdi></h3>
+        <div class="role">لاستشعار حركة المعدات · 42 × 42 × 8 مم</div>
+        <ul class="spec">
+          <li><span>القياس</span>الحركة والاهتزاز</li>
+          <li><span>التحليل</span>ساعات التشغيل، كشف التشغيل والإيقاف</li>
+          <li><span>البطارية</span>حتى 3 سنوات</li>
+          <li><span>التركيب</span>لاصق قوي</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA VIBRATION PRO</bdi></h3>
+        <div class="role">لاستشعار الاهتزاز وتحليل الأداء · 48 × 48 × 14 مم</div>
+        <ul class="spec">
+          <li><span>القياس</span>اهتزاز 3 محاور، درجة الحرارة</li>
+          <li><span>التحليل</span>حالة المعدات، التنبيه بالأعطال</li>
+          <li><span>البطارية</span>حتى 5 سنوات</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sectors">
+  <div class="wrap">
+    <h2 data-reveal="mask">قطاعات الاستخدام <small><bdi>Sectors</bdi></small></h2>
+    <p class="lead" data-reveal>البداية بخط إنتاج واحد في مصنع، لأن السؤال هناك محدد: هل الحالة تستحق تدخلاً، ومن يجيزه؟ ثم تتوسّع المنصة بالدليل نفسه.</p>
+    <div class="sectors" data-stagger>
+      <div class="sector">المصانع والمنشآت الصناعية</div>
+      <div class="sector">النفط والغاز والطاقة</div>
+      <div class="sector">التعدين والمحاجر</div>
+      <div class="sector">المطارات والطيران</div>
+      <div class="sector">الخدمات اللوجستية والمستودعات</div>
+      <div class="sector">المنشآت الحكومية والمؤسسات</div>
+    </div>
+    <p class="lead" style="margin-top:20px">نموذج العمل: بيع الأجهزة والمنتجات، اشتراكات المنصة، تحليلات متقدمة وتقارير، تكامل وتخصيص، ودعم وصيانة مستمرة.</p>
+  </div>
+</section>
+
+<section class="soft" id="trust">
+  <div class="wrap">
+    <h2 data-reveal="mask">الثقة والأمان <small><bdi>Trust &amp; Security — pillar four</bdi></small></h2>
+    <p class="lead" data-reveal>في هذا النموذج الأولي، الركيزة الرابعة ليست شعاراً. هي سلسلة أدلة، وبوابة موافقة، وسجل تدقيق يمكن اختباره.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3>سلسلة الأدلة</h3>
+        <div class="role">كل ادعاء يحمل دليله</div>
+        <p class="lead" style="margin:0;font-size:13px">كل نتيجة في لوحة العمليات تحمل الأدلة التي استُخدمت وبصمة رقمية لما تمت الموافقة عليه. وإذا تحرّك أي قياس بعد العرض، تحرّكت البصمة ورُفض الاعتماد.</p>
+      </div>
+      <div class="card">
+        <h3>بوابة الموافقة</h3>
+        <div class="role">لا شيء يُنفَّذ تلقائياً</div>
+        <p class="lead" style="margin:0;font-size:13px">المسودات تنتظر قرار شخص بدور اعتماد، عبر جلسة مشغّل موقّعة، ولا يستطيع الوكيل اعتماد أي شيء بنفسه. مسودة بصيغة أمر تُرفض قبل أن تُنشأ.</p>
+      </div>
+      <div class="card">
+        <h3>سجل التدقيق</h3>
+        <div class="role">قرار لا يُعدَّل بصمت</div>
+        <p class="lead" style="margin:0;font-size:13px">كل قرار يُكتب في سجل متسلسل بالتجزئة يبقى بعد إعادة التشغيل، وأي تعديل يكسر السلسلة ويُكشف عند أول تحقق. المفتاح يأتي من متغيّر بيئة يضعه المشغّل خارج الشجرة؛ وفي هذا العرض التجريبي لا يُضبط المفتاح، فتكتشف السلسلة التعديل العابر ولا تكتشف إعادة كتابة مقصودة للسجل.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:22px">
+      في هذا النموذج الأولي، الوكيل عرض مسودة تطالب بإيقاف مكبس وإبلاغ مقاول، فرفضتها البوابة لأن
+      المسودة لا يجوز أن تُصاغ كأمر. الرفض والسبب محفوظان في سجل الأدوات داخل لوحة العمليات.
+    </p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 data-reveal="mask">ما هو مثبت اليوم <small><bdi>What is proven today</bdi></small></h2>
+    <p class="lead" data-reveal>الأرقام تُنتَج ببوابة واحدة، وقد مرّت مرتين من بداية باردة. كل رقم هنا مأخوذ من مخرج البوابة لا من تقدير.</p>
+    <div class="proof-grid" data-stagger>
+      <div class="prow"><b>19 / 19</b><span>خطوة بوابة ناجحة</span></div>
+      <div class="prow"><b>226 / 226</b><span>اختبار وحدة</span></div>
+      <div class="prow"><b>6 / 6</b><span>فحص قبول للسيناريوهات</span></div>
+      <div class="prow"><b>16 / 16</b><span>فحص واجهة برمجية (<bdi>API</bdi>)</span></div>
+      <div class="prow"><b>15 / 15</b><span>فحص أمني عدائي</span></div>
+      <div class="prow"><b>10 / 10</b><span>فحص سلوك الوكيل</span></div>
+      <div class="prow"><b>8 / 8</b><span>مشهد عرض عبر الواجهة الحقيقية</span></div>
+      <div class="prow"><b>9</b><span>خطوات إعادة تشغيل بلا شبكة</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">ما لا يقوله هذا الجدول: لا يوجد جهاز، ولا اتصال بمصنع، ولا نموذج تنبؤ مدرَّب، ولا عميل. الجدول يقيس البرمجية وحدودها، لا دقة تنبؤية ولا وفورات.</p>
+    <a class="btn primary" href="/console">افتح لوحة العمليات واختبر الرفض بنفسك</a>
+  </div>
+</section>
+
+<section class="soft" id="standards">
+  <div class="wrap">
+    <h2 data-reveal="mask">المعايير التي صُمّم حولها <small><bdi>Named, verified, not certified</bdi></small></h2>
+    <p class="lead" data-reveal>خمسة معايير، بأرقامها وتواريخها كما تنشرها جهاتها. لا شيء في هذا القسم شهادة: النظام لم يُختبر ضد أي منها، ولا يدّعي مطابقة أي جزء منها.</p>
+    <ol class="std">
+      <li>
+        <bdi class="num">ISO 13374-1:2003</bdi>
+        <div class="body"><h3>مراقبة حالة المعدات وتشخيصها: معالجة البيانات وعرضها</h3>
+        <p>كيف تُعالَج قراءة المعدة وتُعرض. النظام يفصل المعالجة عن العرض، وكل إجابة تحمل القراءات التي استندت إليها.</p></div>
+        <span class="no">لا مطابقة معلنة</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 55000:2024</bdi>
+        <div class="body"><h3>إدارة الأصول: المصطلحات والمبادئ</h3>
+        <p>الأصول هنا كيانات قائمة بذاتها، بعلاقاتها: موقع، خط أو خلية، أصل، مستشعر. هذه البنية ما تحتاجه محادثة إدارة الأصول.</p></div>
+        <span class="no">لا تقييم مواءمة</span>
+      </li>
+      <li>
+        <bdi class="num">IEC 62443</bdi>
+        <div class="body"><h3>سلسلة تأمين أنظمة التحكم الصناعي عبر دورة حياتها</h3>
+        <p>المنتج للقراءة فقط: لا مسار تحكم، ولا طريق إلى مُشغّل، وكل مسودة تحتاج اعتماد شخص معروف الدور، وسجل التدقيق سلسلة تجزئة مفتاحها خارج الشيفرة.</p></div>
+        <span class="no">لا شهادة أمنية</span>
+      </li>
+      <li>
+        <bdi class="num">OPC UA · IEC 62541</bdi>
+        <div class="body"><h3>تبادل معلومات التشغيل بين أنظمة المصنع</h3>
+        <p>مذكورة كواجهة يُقرأ منها الخط عند التركيب. لا يوجد عميل لهذه الواجهة في هذا المستودع، ولم تُقرأ إشارة واحدة من خادم.</p></div>
+        <span class="no">غير منفَّذ بعد</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 20816-1:2026</bdi>
+        <div class="body"><h3>قياس اهتزاز المعدات وتقييمه</h3>
+        <p>القيم 7.0 مم/ث و75 °م على الموقع التجريبي قيم عرض توضيحية، وليست حدود المناطق في هذا المعيار. حدود كل معدة تُضبط عند التركيب، بمعرفة من يملك المعدة.</p></div>
+        <span class="no">القيم توضيحية</span>
+      </li>
+    </ol>
+    <p class="lead" style="margin-top:22px">حدّان يظهران في هذا القسم كما هما: لا عميل للواجهة موجود، وقيم العتبة في العرض توضيحية لا معيارية.</p>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <h2 data-reveal="mask">المعمارية في سطر واحد <small><bdi>One door in</bdi></small></h2>
+    <p class="lead" data-reveal>كل سطح في المنتج يسأل عبر باب واحد: النطاق، ثم الأدلة، ثم المدقق، ثم إجابة أو امتناع، ثم السجل. لا يستطيع سطح أن يقرأ النموذج أو سجل الحوادث من حول ذلك الباب.</p>
+    <div class="proof-grid" data-stagger>
+      <div class="prow"><b><span data-route-count="routes">22</span></b><span>مساراً يسجّلها التطبيق</span></div>
+      <div class="prow"><b><span data-route-count="direct">3</span></b><span>منها يلمس عضواً مباشرة</span></div>
+      <div class="prow"><b>1</b><span>باب واحد للسؤال والسجل</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">المسارات الثلاثة الباقية مقصودة ومعلنة: التحكم في العرض التوضيحي الذي يغيّر حالة اصطناعية، وتسجيل الدخول إلى بوابة الاعتماد. ولوحة العمليات تقرأ حالة المصنع وسلسلة الاعتماد وسجل الحوادث عبر الباب نفسه.</p>
+  </div>
+</section>
+
+<section class="soft" id="console">
+  <div class="wrap">
+    <h2 data-reveal="mask">لوحة العمليات <small><bdi>Operations console (simulation)</bdi></small></h2>
+    <p class="lead" data-reveal>اللوحة تعمل على بيانات محاكاة كاملة: كل نتيجة تحمل دليلها، وكل مسودة تنتظر شخصاً باسمه قبل أي تنفيذ. لا يوجد جهاز ولا موقع ولا عميل متصل.</p>
+    <img class="console-shot shot-ar" src="/web/brand/console-ar.png" alt="لوحة العمليات (محاكاة)">
+    <img class="console-shot shot-en" src="/web/brand/console-en.png" alt="Operations console (simulation)">
+    <p class="lead" style="margin-top:18px">اللوحة الحية متاحة عند الطلب عبر بوابة التحكيم.</p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 data-reveal="mask">حدود الأمانة <small><bdi>Honest boundary</bdi></small></h2>
+    <p class="lead" data-reveal>
+      هذا عمل ما قبل التأسيس. الأجهزة الموصوفة أعلاه مفهوم تصميمي وليست مُصنَّعة ولا مُتحقَّقٌ منها.
+      البيانات في لوحة العمليات محاكاة كاملة، ولا يوجد جهاز أو موقع أو عميل متصل. العتبات المستخدمة
+      توضيحية وليست معتمدة من أي مصنع أو موقع. لا ندّعي دقة تنبؤية ولا وفورات ولا اعتماد سلامة.
+    </p>
+    <p class="lead" data-reveal>
+      ونعرف ما لا تلتقطه قواعد الرفض، ونقوله قبل أن يُقال لنا: مصدران يتفقان على قيمة خاطئة يمرّان،
+      وانحراف المعايرة غير ممثَّل، وعتبات 7.0 مم/ث و75 °س قيم عرض معلنة لا حدود موقع معتمدة، وفحص
+      العمر يعمل على ساعة المحاكاة لا على مصدر وقت موثوق.
+    </p>
+    <a class="btn primary" href="/console">افتح لوحة العمليات (محاكاة)</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand"><img src="/web/brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129"><bdi>Intelligent Operations. Connected Workforce. Limitless Impact.</bdi></span>
+    <span dir="ltr"><bdi>© 2026 CIRA X AI · pre-incorporation · concept hardware, simulated data, nothing connected</bdi></span>
+  </div>
+</footer>
+
+<script src="/site/site.js" defer></script>
+</body>
+</html>

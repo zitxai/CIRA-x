@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ciraXai synthetic facility telemetry event",
+  "type": "object",
+  "required": ["timestamp", "source_id", "entity_id", "measurements", "simulation_only"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "source_id": {"type": "string"},
+    "entity_id": {"type": "string"},
+    "measurements": {"type": "object", "additionalProperties": {"type": ["number", "string", "boolean"]}},
+    "simulation_only": {"const": true},
+    "correlation_id": {"type": "string"}
+  },
+  "additionalProperties": false
+}

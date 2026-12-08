@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRA X AI — لوحة العمليات | Operations Console</title>
+<link rel="icon" href="/web/brand/favicon.ico">
+<link rel="stylesheet" href="/web/console.css">
+</head>
+<body>
+<header>
+  <img class="mark" src="/web/brand/cx-mark-128.png" alt="CIRA X AI">
+  <div class="brand">
+    <div class="name"><bdi>CIRA X AI</bdi></div>
+    <div class="line"><bdi>CONTEXT LAYER FOR INDUSTRIAL OPERATIONS</bdi></div>
+    <div class="sub"><bdi>Synthetic data · nothing connected · pre-incorporation</bdi></div>
+  </div>
+  <div class="badges">
+    <span class="badge synth"><bdi>SIMULATED </bdi>· محاكاة</span>
+    <span class="badge read"><bdi>READ ONLY </bdi>· قراءة فقط</span>
+    <span class="badge draft"><bdi>DRAFT ONLY </bdi>· مسودة فقط</span>
+    <span class="badge nolive"><bdi>NO LIVE DEVICE </bdi>· لا يوجد جهاز متصل</span>
+  </div>
+</header>
+
+<nav class="pillars">
+  <div><bdi>One Platform </bdi>· منصة واحدة</div>
+  <div><bdi>Connected Workforce </bdi>· قوى عاملة متصلة</div>
+  <div><bdi>Real-Time Intelligence </bdi>· ذكاء لحظي</div>
+  <div class="active"><bdi>Trust &amp; Security </bdi>· الثقة والأمان</div>
+  <div><bdi>Limitless Impact </bdi>· أثر بلا حدود</div>
+</nav>
+
+<div id="offline" class="offline" hidden>
+  <div class="offline-card">
+    <h3>الاتصال بالخدمة انقطع ·<bdi> the service is not answering</bdi></h3>
+    <p>هذه محاكاة محلية، ولا شيء فُقد. البيانات المعروضة قد تكون قديمة.</p>
+    <p class="muted"><bdi>This is a local synthetic demo. Nothing was lost; the values on screen may be stale.
+      No device, site or customer is connected.</bdi></p>
+    <button class="primary" id="btn-retry">إعادة المحاولة ·<bdi> Retry</bdi></button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <label>السيناريو ·<bdi> scenario</bdi>
+    <select id="scenario-select"></select>
+  </label>
+  <button class="primary" id="btn-run">تشغيل ·<bdi> Run</bdi></button>
+  <button class="ghost" id="btn-reset">إعادة الضبط ·<bdi> Reset</bdi></button>
+  <span class="small muted" id="toolbar-note">كل السيناريوهات محاكاة · إعادة الضبط والسيناريو مساران مفتوحان بلا تسجيل دخول ·<bdi> every scenario is synthetic</bdi>; <bdi>reset and scenario are open demo routes, no sign-in</bdi></span>
+</div>
+
+<main>
+  <section class="col-8">
+    <h2><bdi>Simulated operations </bdi>· العمليات الآن <span class="ar" id="scenario"></span></h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tiles" id="tiles" style="margin-top:12px"></div>
+    <div class="small muted" id="freshness" style="margin-top:10px"></div>
+  </section>
+
+  <section class="col-4">
+    <h2><bdi>Draft awaiting approval </bdi><span class="ar-sub">مسودة بانتظار موافقة بشرية</span></h2>
+    <div id="draft"></div>
+  </section>
+
+  <section class="col-7">
+    <h2><bdi>Evidence </bdi>· الأدلة المستخدمة</h2>
+    <div class="chips" id="evidence"></div>
+    <div class="small muted" style="margin-top:10px" id="evidence-note"></div>
+  </section>
+
+  <section class="col-5">
+    <h2><bdi>Agent reasoning </bdi>· تعليل الوكيل</h2>
+    <div class="reasoning" id="reasoning"></div>
+  </section>
+
+  <section class="col-12">
+    <h2><bdi>Ask the agent </bdi>· اسأل الوكيل <span class="ar"><bdi>evidence, or an abstention</bdi></span></h2>
+    <div style="display:flex;gap:8px">
+      <input id="ask-input" type="text" placeholder="اسأل عن المكبس أو العامل أو خط الإنتاج…"
+             style="flex:1;padding:9px 11px;border-radius:8px;border:1px solid #d5dbe6;font:inherit" />
+      <button class="primary" id="btn-ask">اسأل ·<bdi> Ask</bdi></button>
+    </div>
+    <div id="ask-answer" class="small" style="margin-top:10px"></div>
+  </section>
+
+  <section class="col-12">
+    <h2><bdi>Incident record </bdi>· سجل الحوادث <span class="ar"><bdi>every answer is recorded with its decision state</bdi></span></h2>
+    <table>
+      <thead><tr><th>الوقت ·<bdi> time</bdi></th><th>السؤال ·<bdi> question</bdi></th><th>النتيجة ·<bdi> outcome</bdi></th><th>القرار ·<bdi> decision</bdi></th></tr></thead>
+      <tbody id="incidents"></tbody>
+    </table>
+    <div class="small muted" style="margin-top:8px" id="incidents-note"></div>
+  </section>
+
+  <section class="col-12">
+    <h2><bdi>Model tool log </bdi>· سجل أدوات النموذج <span class="ar" id="model-meta"></span></h2>
+    <div id="model-calls" class="small"></div>
+  </section>
+
+  <section class="col-12">
+    <h2><bdi>Trust &amp; Security </bdi>· الثقة والأمان — <bdi>evidence digest, approver identity, audit chain</bdi></h2>
+    <div class="tiles" id="trust" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    <table style="margin-top:12px">
+      <thead><tr><th>الوقت ·<bdi> time</bdi></th><th>القرار ·<bdi> decision</bdi></th><th>المعتمِد ·<bdi> approver</bdi></th><th>الدور ·<bdi> role</bdi></th><th><bdi>evidence digest</bdi></th></tr></thead>
+      <tbody id="decisions"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <span><bdi>Intelligent Operations. Connected Workforce. Limitless Impact.</bdi></span>
+  <span dir="rtl">العتاد مفهوم · البيانات محاكاة · لا شيء متصل</span>
+</footer>
+
+<script src="/web/console.js"></script>
+</body>
+</html>

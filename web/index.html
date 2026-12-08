@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ciraXai | Physical-World Intelligence</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">c<span>X</span></div><div><strong>ciraXai</strong><small>PHYSICAL-WORLD INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="overview"><span>◫</span> Operations overview</button>
+    <button class="nav" data-view="twin"><span>⌘</span> Digital environment</button>
+    <button class="nav" data-view="agent"><span>✳</span> AI agent desk</button>
+    <button class="nav" data-view="data"><span>⌁</span> Data streams</button>
+    <button class="nav" data-view="traces"><span>≋</span> Evidence & traces</button>
+    <div class="sidebar-bottom"><div class="connection-dot"></div><div><b>EDGE-01</b><small>Simulated gateway online</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">INTELLIGENCE IN CONTEXT</div><h1 id="page-title">Operations overview</h1></div><div class="top-actions"><span class="demo-pill"><i></i> SYNTHETIC DATA · DEMO</span><span class="avatar">CX</span></div></header>
+    <div class="notice"><b>SIMULATION ENVIRONMENT</b><span>All readings, entities and workflows on this screen are synthetic. No physical factory, wearable or machine is connected.</span></div>
+
+    <section class="view active" id="view-overview">
+      <div class="intro-row"><div><h2>Alpha Manufacturing Facility</h2><p>One connected view of people, machines, assets and operating conditions.</p></div><div class="scenario-control"><label for="scenario">DEMO SCENARIO</label><select id="scenario"><option value="normal">Normal operations</option><option value="machine_condition_anomaly">Machine condition anomaly</option><option value="worker_proximity_event">Worker proximity event</option><option value="environmental_stress">Environmental stress</option><option value="combined_multi_signal">Combined multi-signal event</option><option value="edge_disconnect">Edge gateway disconnect</option></select></div></div>
+      <div class="kpi-grid">
+        <div class="kpi"><span>CONNECTED SOURCES</span><strong id="kpi-sources">5</strong><small><i class="green-dot"></i> Edge gateway online</small></div>
+        <div class="kpi"><span>MONITORED ENTITIES</span><strong id="kpi-assets">13</strong><small>People · machines · assets · sensors</small></div>
+        <div class="kpi"><span>OPEN ALERTS</span><strong id="kpi-alerts">0</strong><small id="kpi-alert-note">No active threshold events</small></div>
+        <div class="kpi"><span>AGENT STATUS</span><strong class="status-ready">READY</strong><small>Context analysis available</small></div>
+      </div>
+      <div class="content-grid">
+        <div class="panel twin-panel"><div class="panel-head"><div><span class="eyebrow">LIVE DIGITAL REPRESENTATION</span><h3>Factory environment map</h3></div><span class="live-tag"><i></i> LIVE SIMULATION</span></div>
+          <div class="factory-map">
+            <div class="map-top"><span class="map-chip">SITE-ALPHA</span><span class="map-chip muted">SHIFT A · LINE A</span></div>
+            <div class="line-label">PRODUCTION LINE A</div>
+            <div class="machine-node" id="press-node"><div class="node-icon">⚙</div><b>PRESS-01</b><small>Hydraulic Press</small><em id="press-node-state">RUNNING</em></div>
+            <div class="sensor-node"><div>⌁</div><b>VIB + TEMP</b><small>SENSOR-01</small></div>
+            <div class="worker-node" id="worker-node"><div>◉</div><b>WORKER-07</b><small>Safety wearable</small><em id="worker-node-state">IN ZONE</em></div>
+            <div class="asset-node"><div>▣</div><b>ASSET-17</b><small>Tooling cart</small></div>
+            <div class="gateway-node"><span>▤</span> EDGE-01 · ciraXai gateway</div>
+            <div class="map-caption">Relationships are modeled in the digital environment layer.</div>
+          </div>
+          <div class="legend"><span><i class="legend-machine"></i> Machine</span><span><i class="legend-sensor"></i> Sensor</span><span><i class="legend-person"></i> Person / wearable</span><span><i class="legend-asset"></i> Asset</span></div>
+        </div>
+        <div class="panel agent-summary"><div class="panel-head"><div><span class="eyebrow">CONTEXTUAL INTELLIGENCE</span><h3>ciraXai agent insight</h3></div><span class="agent-orb">CX</span></div>
+          <div id="agent-insight" class="insight-body"><div class="insight-empty">Reading the latest environment state…</div></div>
+          <button class="primary-btn full" id="analyze-btn">Analyze environment <span>→</span></button>
+          <small class="guardrail-note">Recommendations only · Human approval required for workflow actions.</small>
+        </div>
+      </div>
+      <div class="content-grid lower-grid">
+        <div class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">SENSOR TELEMETRY</span><h3>Machine condition trends</h3></div><span class="unit-label">Last 90 samples</span></div><div class="chart-legend"><span><i class="chart-vib"></i> Vibration (mm/s)</span><span><i class="chart-temp"></i> Temperature (°C)</span></div><canvas id="trend-chart" height="190"></canvas></div>
+        <div class="panel feed-panel"><div class="panel-head"><div><span class="eyebrow">EVENT MONITOR</span><h3>Environment activity</h3></div><span class="unit-label">Recent events</span></div><div id="event-feed" class="event-feed"><div class="feed-empty">Waiting for events…</div></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-twin">
+      <div class="section-intro"><span class="eyebrow">ENTITY GRAPH · RELATIONSHIPS · STATE</span><h2>A living model of the operating environment</h2><p>The digital environment connects entity identity, current state and operational relationships—not just isolated sensor readings.</p></div>
+      <div class="twin-graph" id="twin-graph"></div>
+      <div class="panel relationship-panel"><div class="panel-head"><div><span class="eyebrow">MODEL DEFINITION</span><h3>How context is connected</h3></div></div><div id="relationships" class="relationship-list"></div></div>
+    </section>
+
+    <section class="view" id="view-agent">
+      <div class="section-intro"><span class="eyebrow">AI AGENT · ANALYZE → RECOMMEND → REQUEST APPROVAL</span><h2>Operations intelligence desk</h2><p>Ask about the simulated facility. The agent receives a structured context snapshot and grounds its response in the available evidence.</p></div>
+      <div class="agent-layout"><div class="panel chat-panel"><div class="chat-header"><div class="agent-orb large">CX</div><div><b>ciraXai Context & Operations Agent</b><small>Context-aware · Evidence-grounded · Human-supervised</small></div><span class="live-tag">READY</span></div><div id="chat-messages" class="chat-messages"><div class="chat-bubble agent-bubble"><b>ciraXai Agent</b><p>I can explain current machine conditions, connect people and asset context, identify configured threshold events, and propose a review workflow. Try: “Why is this alert important?”</p></div></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="1200" placeholder="Ask about the facility, a machine, an alert or next steps…" autocomplete="off"><button class="primary-btn">Send ↗</button></form></div>
+      <div class="panel workflow-panel"><div class="panel-head"><div><span class="eyebrow">CONTROLLED ORCHESTRATION</span><h3>Proposed workflow actions</h3></div></div><div id="workflow-actions"><div class="feed-empty">No proposed actions yet. Trigger a demo scenario and analyze.</div></div><div class="workflow-rule"><b>Human-in-the-loop policy</b><p>Approvals are recorded in this demo only. No CMMS, messaging service, PLC or machine command is connected.</p></div></div></div>
+    </section>
+
+    <section class="view" id="view-traces">
+      <div class="section-intro"><span class="eyebrow">EVIDENCE · DECISION TRACE · HUMAN REVIEW</span><h2>Inspect what the agent used and proposed</h2><p>Every analysis should be traceable to a snapshot, evaluated rule, selected evidence and a simulation-only draft. This is the prototype audit view.</p></div>
+      <div class="data-grid" id="trace-metrics"></div>
+      <div class="panel raw-panel"><div class="panel-head"><div><span class="eyebrow">AGENT RUN HISTORY</span><h3>Analysis traces</h3></div><button class="ghost-btn" id="refresh-traces">Refresh traces</button></div><div id="trace-list" class="trace-list"><div class="feed-empty">Run an analysis to create a trace.</div></div></div>
+      <div class="panel relationship-panel"><div class="panel-head"><div><span class="eyebrow">EVALUATION PLAN</span><h3>What must be measured before real deployment</h3></div></div><div id="evaluation-checklist" class="relationship-list"></div></div>
+    </section>
+
+    <section class="view" id="view-data">
+      <div class="section-intro"><span class="eyebrow">SYNTHETIC TELEMETRY · ENTITY FEATURES · EVENT LOG</span><h2>Data streams and observed state</h2><p>Machine sensors, a worker safety wearable, asset tracking and environmental sensing are simulated as separate sources, then unified into one context.</p></div>
+      <div class="data-grid" id="data-cards"></div>
+      <div class="panel raw-panel"><div class="panel-head"><div><span class="eyebrow">LATEST SNAPSHOT</span><h3>Structured environment state</h3></div><button class="ghost-btn" id="copy-json">Copy JSON</button></div><pre id="raw-json"></pre></div>
+    </section>
+    <footer>ciraXai · Transforming complex environments into connected intelligence <span>Prototype 0.3 · Synthetic data only</span></footer>
+  </main>
+</div>
+<script src="/web/app.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRA X AI — the site, the signals and the agent</title>
+<link rel="icon" href="/web/brand/favicon.ico">
+<link rel="stylesheet" href="/web/factory.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="/web/brand/cx-mark-128.png" alt="CIRA X AI">
+  <div class="brand"><b>CIRA X AI</b><span>INDUSTRIAL OPERATIONS · SIMULATION</span></div>
+  <div class="spacer"></div>
+  <span class="badge sim">SYNTHETIC SITE · NO LIVE DEVICE</span>
+  <a class="badge link" href="/console">Technical console</a>
+</div></header>
+
+<main class="wrap">
+  <h1 id="site-name">Alpha Manufacturing Facility</h1>
+  <p class="sub">A simulated factory. Every number on this page is produced by the simulator and read through the same
+    gated tools the agent uses. Nothing here is a live site, a customer, or a real machine.</p>
+  <p class="lead">One plant, read the way a supervisor reads it: what each machine is doing, who is working where, and the reading behind every number, so a decision can be traced back to what was true when it was made.</p>
+  <p class="mono" id="stamp"></p>
+  <section class="verdict" id="verdict" hidden>
+    <div class="vk" id="verdict-kind"></div>
+    <p class="vline" id="verdict-line"></p>
+    <div class="vpair" id="verdict-pair"></div>
+    <p class="vfoot" id="verdict-foot"></p>
+  </section>
+
+
+  <div class="grid">
+    <section class="panel">
+      <h2>The site, as a place</h2>
+      <div id="zones"></div>
+      <p class="note">Readings carry the device that produced them. Thresholds are demonstration thresholds, not
+        safety limits.</p>
+    </section>
+
+    <div class="col">
+      <section class="panel stream-panel">
+        <h2>Signals arriving from the plant</h2>
+        <p class="note" style="margin:0 0 10px">Newest first. Each row is one reading, the device that sent it, and the time it arrived.</p>
+        <div class="feed" id="feed"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Environment</h2>
+        <div class="env" id="env"></div>
+        <p class="note">From the site's own environmental devices: air, humidity, air quality and how loud the press cell is.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel ask">
+    <h2>Ask about this site</h2>
+    <div class="bar2">
+      <input type="text" id="q" placeholder="Ask in plain words, for example: what is happening with the press right now?">
+      <button class="primary" id="send">Ask</button>
+    </div>
+    <div class="bar2" id="chips"></div>
+    <div id="answer"></div>
+    <p class="note">Demo controls, open on purpose so a juror can reach them without an account:
+      <button class="ghost" data-scenario="normal">Normal shift</button>
+      <button class="ghost" data-scenario="machine_condition_anomaly">Machine anomaly</button>
+      <button class="ghost" data-scenario="quality_source_conflict">Two readings disagree</button>
+    </p>
+  </section>
+</main>
+<script src="/web/factory.js"></script>
+</body>
+</html>

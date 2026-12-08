@@ -1,0 +1,377 @@
+{
+  "simulation_only": true,
+  "schema_version": "0.3",
+  "site": {
+    "id": "SITE-ALPHA",
+    "name": "Alpha Manufacturing Facility",
+    "type": "manufacturing_facility",
+    "description": "Synthetic demonstration environment representing one bounded manufacturing site."
+  },
+  "entities": [
+    {
+      "id": "LINE-A",
+      "type": "production_line",
+      "name": "Production Line A",
+      "zone": "PRESS-CELL-A"
+    },
+    {
+      "id": "PRESS-01",
+      "type": "machine",
+      "name": "Hydraulic Press 01",
+      "line": "LINE-A",
+      "status": "running",
+      "criticality": "high"
+    },
+    {
+      "id": "UTILITIES",
+      "type": "operational_area",
+      "name": "Utilities Area",
+      "zone": "UTILITIES"
+    },
+    {
+      "id": "PUMP-204",
+      "type": "machine",
+      "name": "Cooling Pump 204",
+      "line": "UTILITIES",
+      "status": "running",
+      "criticality": "medium"
+    },
+    {
+      "id": "SENSOR-VIB-01",
+      "type": "machine_sensor",
+      "name": "Condition Sensor 01",
+      "measures": [
+        "vibration_mm_s",
+        "temperature_c",
+        "current_a"
+      ],
+      "mounted_on": "PRESS-01"
+    },
+    {
+      "id": "SENSOR-PUMP-02",
+      "type": "machine_sensor",
+      "name": "Condition Sensor 02",
+      "measures": [
+        "vibration_mm_s",
+        "temperature_c",
+        "current_a"
+      ],
+      "mounted_on": "PUMP-204"
+    },
+    {
+      "id": "WORKER-07",
+      "type": "person",
+      "name": "K. Saleh",
+      "assignment": "LINE-A",
+      "zone": "PRESS-CELL-A",
+      "role": "Machine operator",
+      "shift": "A"
+    },
+    {
+      "id": "WORK-TAG-07",
+      "type": "wearable",
+      "name": "Worker Safety Tag 07",
+      "reports_for": "WORKER-07",
+      "measures": [
+        "zone",
+        "distance_to_press_m",
+        "motion_state",
+        "sos"
+      ]
+    },
+    {
+      "id": "ASSET-17",
+      "type": "asset",
+      "name": "Tooling Cart 17",
+      "zone": "LINE-A",
+      "supports": "PRESS-01"
+    },
+    {
+      "id": "ASSET-TAG-17",
+      "type": "asset_tracker",
+      "name": "Asset Tracker 17",
+      "reports_for": "ASSET-17",
+      "measures": [
+        "zone",
+        "location_status"
+      ]
+    },
+    {
+      "id": "ENV-01",
+      "type": "environment_sensor",
+      "name": "Environmental Sensor 01",
+      "measures": [
+        "ambient_temperature_c",
+        "humidity_pct",
+        "air_quality_index"
+      ]
+    },
+    {
+      "id": "EDGE-01",
+      "type": "edge_gateway",
+      "name": "ciraXai Edge Intelligence Node",
+      "aggregates": [
+        "SENSOR-VIB-01",
+        "SENSOR-PUMP-02",
+        "WORK-TAG-07",
+        "ASSET-TAG-17",
+        "ENV-01"
+      ]
+    },
+    {
+      "id": "LINE-B",
+      "type": "production_line",
+      "name": "Packing Line B",
+      "zone": "PACK-CELL-B"
+    },
+    {
+      "id": "CONVEYOR-01",
+      "type": "machine",
+      "name": "Outfeed Conveyor 01",
+      "line": "LINE-B",
+      "status": "running",
+      "criticality": "medium"
+    },
+    {
+      "id": "COMPRESSOR-01",
+      "type": "machine",
+      "name": "Air Compressor 01",
+      "line": "UTILITIES",
+      "status": "running",
+      "criticality": "high"
+    },
+    {
+      "id": "SENSOR-CONV-03",
+      "type": "machine_sensor",
+      "name": "Condition Sensor 03",
+      "measures": [
+        "vibration_mm_s",
+        "current_a",
+        "temperature_c",
+        "speed_mps"
+      ],
+      "mounted_on": "CONVEYOR-01"
+    },
+    {
+      "id": "SENSOR-COMP-04",
+      "type": "machine_sensor",
+      "name": "Condition Sensor 04",
+      "measures": [
+        "pressure_bar",
+        "temperature_c",
+        "current_a"
+      ],
+      "mounted_on": "COMPRESSOR-01"
+    },
+    {
+      "id": "NOISE-01",
+      "type": "environment_sensor",
+      "name": "Cell Noise Meter 01",
+      "measures": [
+        "noise_db"
+      ],
+      "zone": "PRESS-CELL-A"
+    },
+    {
+      "id": "WORKER-12",
+      "type": "person",
+      "name": "M. Adel",
+      "role": "Maintenance technician",
+      "shift": "A",
+      "assignment": "LINE-B",
+      "zone": "PACK-CELL-B"
+    },
+    {
+      "id": "WORK-TAG-12",
+      "type": "wearable",
+      "name": "Worker Safety Tag 12",
+      "reports_for": "WORKER-12",
+      "measures": [
+        "zone",
+        "motion_state",
+        "sos"
+      ]
+    },
+    {
+      "id": "WORKER-03",
+      "type": "person",
+      "name": "H. Fathy",
+      "role": "Shift supervisor",
+      "shift": "A",
+      "assignment": "SITE-ALPHA",
+      "zone": "CONTROL-ROOM"
+    }
+  ],
+  "relationships": [
+    [
+      "SITE-ALPHA",
+      "contains",
+      "LINE-A"
+    ],
+    [
+      "SITE-ALPHA",
+      "contains",
+      "UTILITIES"
+    ],
+    [
+      "LINE-A",
+      "contains",
+      "PRESS-01"
+    ],
+    [
+      "UTILITIES",
+      "contains",
+      "PUMP-204"
+    ],
+    [
+      "SENSOR-VIB-01",
+      "monitors",
+      "PRESS-01"
+    ],
+    [
+      "SENSOR-PUMP-02",
+      "monitors",
+      "PUMP-204"
+    ],
+    [
+      "WORKER-07",
+      "assigned_to",
+      "LINE-A"
+    ],
+    [
+      "WORK-TAG-07",
+      "reports_context_for",
+      "WORKER-07"
+    ],
+    [
+      "ASSET-17",
+      "supports",
+      "PRESS-01"
+    ],
+    [
+      "ASSET-TAG-17",
+      "tracks",
+      "ASSET-17"
+    ],
+    [
+      "ENV-01",
+      "monitors",
+      "SITE-ALPHA"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "SENSOR-VIB-01"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "SENSOR-PUMP-02"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "WORK-TAG-07"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "ASSET-TAG-17"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "ENV-01"
+    ],
+    [
+      "SITE-ALPHA",
+      "contains",
+      "LINE-B"
+    ],
+    [
+      "LINE-B",
+      "contains",
+      "CONVEYOR-01"
+    ],
+    [
+      "UTILITIES",
+      "contains",
+      "COMPRESSOR-01"
+    ],
+    [
+      "SENSOR-CONV-03",
+      "monitors",
+      "CONVEYOR-01"
+    ],
+    [
+      "SENSOR-COMP-04",
+      "monitors",
+      "COMPRESSOR-01"
+    ],
+    [
+      "NOISE-01",
+      "monitors",
+      "SITE-ALPHA"
+    ],
+    [
+      "WORKER-12",
+      "assigned_to",
+      "LINE-B"
+    ],
+    [
+      "WORK-TAG-12",
+      "reports_context_for",
+      "WORKER-12"
+    ],
+    [
+      "WORKER-03",
+      "supervises",
+      "SITE-ALPHA"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "SENSOR-CONV-03"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "SENSOR-COMP-04"
+    ],
+    [
+      "EDGE-01",
+      "aggregates",
+      "NOISE-01"
+    ]
+  ],
+  "demonstration_thresholds": {
+    "PRESS-01": {
+      "temperature_c": 75.0,
+      "vibration_mm_s": 7.0,
+      "current_a": 23.5
+    },
+    "PUMP-204": {
+      "temperature_c": 72.0,
+      "vibration_mm_s": 6.5
+    },
+    "WORK-TAG-07": {
+      "distance_to_press_m": 1.2
+    },
+    "ENV-01": {
+      "ambient_temperature_c": 38.0
+    },
+    "CONVEYOR-01": {
+      "vibration_mm_s": 4.5,
+      "current_a": 12.0,
+      "temperature_c": 62.0
+    },
+    "COMPRESSOR-01": {
+      "pressure_bar": 8.6,
+      "temperature_c": 95.0,
+      "current_a": 19.0
+    },
+    "NOISE-01": {
+      "noise_db": 88.0
+    }
+  }
+}
