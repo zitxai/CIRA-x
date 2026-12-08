@@ -150,3 +150,18 @@ button:disabled{opacity:.5;cursor:default}
 .demo{font-size:13.5px}
 
 .recordlink{display:inline-block;margin-top:10px;font-size:12px;color:#c9b6ff;text-decoration:none;border-bottom:1px solid rgba(90,26,234,.6)}
+
+/* the approval demo: the draft, the two digests side by side, and what the gate said */
+.ap-row{flex-wrap:wrap}
+.ap-card{margin-top:14px;border:1px solid rgba(124,92,255,.35);border-radius:12px;padding:14px;background:rgba(90,26,234,.07)}
+.ap-title{font-size:15px;font-weight:650}
+.ap-meta{font-size:12px;color:#9aa7ba;margin-top:4px}
+.ap-ev{margin:10px 0 8px;padding-inline-start:18px}
+.ap-ev li{font-size:12px;color:#cfd8e6;margin:3px 0}
+.ap-dig{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8c98ab;margin-top:10px}
+.ap-digest{word-break:break-all;color:#9ec8ff}
+.ap-digest.old{color:#ffb4a8}
+.ap-line{font-size:12px;line-height:1.55;margin-top:10px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.ap-line.ok{border-color:rgba(15,123,79,.5);background:rgba(15,123,79,.10);color:#b8f0cf}
+.ap-line.bad{border-color:rgba(180,35,24,.5);background:rgba(180,35,24,.10);color:#ffb4a8}
+.ap-line.warn{border-color:rgba(180,105,14,.5);background:rgba(180,105,14,.10);color:#f2c98a}

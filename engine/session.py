@@ -16,6 +16,20 @@ from datetime import datetime, timedelta, timezone
 from engine.audit import APPROVER_ROLES
 
 DEFAULT_TTL_MINUTES = 30
+DEMO_ACTOR = "DEMO-SHIFT-SUPERVISOR (the demo page)"
+DEMO_ROLE = "shift_supervisor"
+
+
+def demo_sessions_allowed(operators: dict) -> tuple[bool, str]:
+    """A page may open its own supervisor session only where no operator credential exists.
+
+    The demo has to be watchable without handing anyone a published credential. The moment a host is
+    configured with real operators, the door closes: a session then comes from a credential, and the
+    page cannot mint one.
+    """
+    if operators:
+        return False, "this host has operator credentials: a session comes from one, not from the page"
+    return True, ""
 
 
 def _now() -> datetime:
@@ -71,6 +85,18 @@ class SessionStore:
         token = secrets.token_urlsafe(32)
         now = _now()
         session = Session(token, record["actor_id"], record["role"], now, now + self.ttl)
+        self._sessions[token] = session
+        return {"ok": True, "status": 200, "session_token": token, **session.public()}
+
+    def demo_session(self) -> dict:
+        """A session the demo page opens for the visitor watching it.
+
+        The actor name says it is the demo page, so the audit record never claims that a person
+        signed. Only reached when demo_sessions_allowed() says this host has no operators.
+        """
+        token = secrets.token_urlsafe(32)
+        now = _now()
+        session = Session(token, DEMO_ACTOR, DEMO_ROLE, now, now + self.ttl)
         self._sessions[token] = session
         return {"ok": True, "status": 200, "session_token": token, **session.public()}
 

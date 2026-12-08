@@ -18,7 +18,7 @@ from engine.audit import ApprovalGate, ApprovalRefused, AuditStore, action_diges
 from engine.model_adapter import ModelAdapter
 from engine.planner import PlanGate, Planner, unsafe_answer
 from engine.ratelimit import GET_LIMIT, POST_LIMITS, ModelBudget, RateLimiter, post_class
-from engine.session import SessionStore
+from engine.session import SessionStore, demo_sessions_allowed
 from engine.scope import in_scope, refusal
 from engine.lang import detect
 from engine.i18n import localize_answer, UNSAFE
@@ -297,6 +297,14 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/auth/login":
             result = SESSIONS.login(str(body.get("credential", "")).strip(), GATE.operators)
             return send_json(self, result, result.get("status", 200))
+        if path == "/api/auth/demo-session":
+            allowed, why = demo_sessions_allowed(GATE.operators)
+            if not allowed:
+                return send_json(self, {"ok": False, "status": 409, "reasons": [why]}, 409)
+            opened = SESSIONS.demo_session()
+            return send_json(self, {**opened, "demo_session": True, "simulation_only": True,
+                                    "note": "the page opened this session so you can watch the gate work; "
+                                            "the actor name says it is the demo page, and the record shows it"})
         if path == "/api/auth/logout":
             auth = self.headers.get("Authorization", "")
             token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""

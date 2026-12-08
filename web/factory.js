@@ -547,3 +547,118 @@ function renderPersonPanel(state) {
   body.append(src);
   body.append(el('p', 'pp-src', 'Device signals only. No medical conclusion is drawn from them.'));
 }
+
+/* ---- the approval demo ---------------------------------------------------------------------------
+   One draft, a session this page opens for the visitor, a signature bound to the digest on screen, and
+   then one reading changes. Nothing is executed at any step: the draft stays a draft, and what is being
+   shown is the approval gate refusing to let a person's signature carry over to something they were not
+   shown. The session is a demo actor whose name says so; in a plant it comes from a credential only the
+   named person holds. */
+const AP = { action: null, digest: null, token: null, oldDigest: null };
+
+function apLine(kind, text) {
+  const row = el('div', 'ap-line ' + kind, text);
+  $('#ap-log').append(row);
+}
+
+function apCard(action, digest, previous) {
+  const card = $('#ap-card');
+  card.textContent = '';
+  const box = el('div', 'ap-card');
+  box.append(el('div', 'ap-title', action.title || action.id));
+  box.append(el('div', 'ap-meta', 'الدور الذي يجوز له التوقيع · the role that may sign: ' + (action.owner_role || '—')));
+  box.append(el('div', 'ap-meta mono', 'المسودة · draft: ' + action.id + ' · ' + (action.status || '')));
+  const ev = el('ul', 'ap-ev');
+  for (const item of (action.evidence || [])) ev.append(el('li', 'mono', item));
+  if (!(action.evidence || []).length) ev.append(el('li', 'mono', 'no reading is pinned to this draft'));
+  box.append(ev);
+  if (previous) {
+    box.append(el('div', 'ap-dig', 'البصمة التي وُقّعت عليها · the digest you signed:'));
+    box.append(el('div', 'mono ap-digest old', previous));
+  }
+  box.append(el('div', 'ap-dig', 'البصمة التي على الشاشة الآن · the digest on screen now:'));
+  box.append(el('div', 'mono ap-digest', digest || '—'));
+  card.append(box);
+}
+
+async function apPick() {
+  const acts = ((await (await fetch('/api/actions')).json()).actions) || [];
+  const pending = ((await (await fetch('/api/audit/state')).json()).pending) || [];
+  const action = acts.find((a) => a.status === 'awaiting_human_approval');
+  const row = pending.find((p) => action && p.action_id === action.id) || pending[0];
+  return action && row ? { action, digest: row.evidence_digest } : null;
+}
+
+async function apDraft() {
+  await fetch('/api/agent/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const found = await apPick();
+  if (!found) {
+    apLine('bad', 'لا مسودة تنتظر الآن · no draft is waiting. Choose "Machine anomaly" in the demo controls above, then press this button again.');
+    return;
+  }
+  AP.action = found.action; AP.digest = found.digest;
+  apCard(AP.action, AP.digest, null);
+  apLine('ok', 'مسودة تنتظر شخصاً باسمه · a draft is waiting for a named person: ' + AP.action.id);
+}
+
+async function apSession() {
+  const res = await fetch('/api/auth/demo-session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const body = await res.json();
+  if (!res.ok || !body.session_token) {
+    apLine('bad', 'لم تُفتح جلسة · no session: ' + ((body.reasons || [body.error]).join('; ')));
+    return;
+  }
+  AP.token = body.session_token;
+  apLine('ok', 'جلسة مفتوحة لهذه الصفحة · this page opened a session: ' + body.actor_id + ' · role ' + body.role + ' · expires ' + body.expires_at
+    + '. The actor name says it is the demo page; in a plant this session comes from a credential only the named person holds.');
+}
+
+async function apApprove(actionId, digest) {
+  const res = await fetch('/api/agent/approve', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AP.token },
+    body: JSON.stringify({ action_id: actionId, evidence_digest: digest }),
+  });
+  return { ok: res.ok, status: res.status, body: await res.json() };
+}
+
+async function apSign() {
+  if (!AP.action) return apLine('bad', 'أظهر المسودة أولاً · show the draft first.');
+  if (!AP.token) return apLine('bad', 'افتح جلسة المشرف أولاً · open the supervisor session first.');
+  const out = await apApprove(AP.action.id, AP.digest);
+  if (!out.ok) {
+    apLine('bad', 'رُفض · refused (' + out.status + '): ' + ((out.body.reasons || [out.body.error]).join('; ')));
+    return;
+  }
+  const d = out.body.decision || {};
+  apLine('ok', 'سُجّل الاعتماد · approval recorded: ' + (d.actor_id || '') + ' · role ' + (d.role || '') + ' · ' + (d.decided_at || '') + ' · ' + (d.evidence_digest || ''));
+}
+
+async function apChange() {
+  if (!AP.action) return apLine('bad', 'أظهر المسودة أولاً · show the draft first.');
+  await fetch('/api/scenario', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scenario: 'combined_multi_signal' }) });
+  await fetch('/api/agent/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const found = await apPick();
+  if (!found) return apLine('bad', 'لا مسودة بعد التغيير · no draft after the change.');
+  AP.oldDigest = AP.digest;
+  AP.action = found.action; AP.digest = found.digest;
+  apCard(AP.action, AP.digest, AP.oldDigest);
+  apLine('warn', 'تغيرت قراءة واحدة · one reading changed, so the draft on the screen is a different thing from the one that was signed. The two digests are above, side by side.');
+}
+
+async function apStale() {
+  if (!AP.oldDigest) return apLine('bad', 'غيّر قراءة واحدة أولاً · change one reading first.');
+  if (!AP.token) return apLine('bad', 'افتح جلسة المشرف أولاً · open the supervisor session first.');
+  const out = await apApprove(AP.action.id, AP.oldDigest);
+  if (out.ok) {
+    apLine('bad', 'قُبلت بصمة قديمة، وهذا خطأ في البوابة · the gate accepted a stale digest, which is a defect.');
+    return;
+  }
+  apLine('bad', 'رُفض · refused (' + out.status + '): ' + ((out.body.reasons || [out.body.error]).join('; ')));
+}
+
+$('#ap-draft').addEventListener('click', apDraft);
+$('#ap-session').addEventListener('click', apSession);
+$('#ap-sign').addEventListener('click', apSign);
+$('#ap-change').addEventListener('click', apChange);
+$('#ap-stale').addEventListener('click', apStale);

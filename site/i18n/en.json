@@ -347,7 +347,7 @@
   "الدليل: خريطة المسارات في المستودع، و16 من 16 فحصاً لواجهة البرمجة، وفحص أمني عدائي على الباب نفسه.": "Evidence: the route map in the repository, 16 of 16 API checks, and an adversarial security check on the door itself.",
   "سلوك واحد يُختبر مرة واحدة: ما يفعله الوكيل في اللوحة هو ما يفعله في المحادثة، لأن الطريق واحد.": "One behaviour tested once: what the agent does in the console is what it does in the conversation, because the path is one.",
   "لا يستطيع سطح جديد أن يتجاوز القاعدة، ولا أن يفتح مساراً لم يُختبر.": "A new surface cannot step around the rule, and cannot open a path that was never tested.",
-  "ثلاثة مسارات معلنة خارج الباب ولا واحد منها يغيّر قراءة: التحكم في العرض التوضيحي، وتسجيل الدخول، والفحص الصحي.": "Three routes are declared outside the door and none of them can change a reading: the demo controls, the sign-in, and the health check.",
+  "ثلاثة مسارات معلنة خارج الباب ولا واحد منها يغيّر قراءة: التحكم في العرض التوضيحي، وتسجيل الدخول، والفحص الصحي.": "Four routes are declared outside that door and none of them changes a reading: the demo controls, the sign-in, the health check, and the demo session the page opens for itself so the approval gate can be watched.",
   "في المدقق الواحد خلف الباب؛ الواجهات تعرض ما يعود إليها ولا تقرر.": "In the one validator behind the door; the interfaces show what comes back to them and decide nothing.",
   "لا شيء يُنفَّذ: مسودة تنتظر شخصاً باسمه، وسجل يكسر نفسه إن عُدّل": "Nothing is executed: a draft waits for a named person, and the record breaks itself if it is edited",
   "آخر ما يصل إليه النظام مسودة. لا يوجد في المنتج أمر إيقاف أو ضبط، والاعتماد جلسة مشغّل بدور معتمد.": "The last thing the system produces is a draft. There is no stop or set command in the product, and approval is an operator session with an approving role.",
@@ -390,5 +390,6 @@
   "قبل أن يجيب، يفحص القراءة ويسمّي المشكلة باسمها": "Before it answers, it checks the reading and names the problem",
   "تسعة عيوب محتملة في القراءة تُفحص قبل أي تحليل: خمسة منها توقف الجواب، وأربعة تُوسم وتُذكر معه. لا يُطلب من المشرف أن يثق بلا اسم.": "Nine possible faults in a reading are checked before any analysis: five stop the answer, four are labelled and named beside it. Nobody is asked to trust without a name.",
   "مصنعك يرسل قراءة كل ثانية.": "Your plant sends a reading every second.",
-  "الوكيل يقول لك ما الذي يستحق انتباهك الآن، ومن أي جهاز جاء الرقم وفي أي وقت، ويتوقف إذا لم يكفِ الدليل.": "The agent tells you what deserves your attention now, which device the number came from and when, and stops when the evidence is not enough."
+  "الوكيل يقول لك ما الذي يستحق انتباهك الآن، ومن أي جهاز جاء الرقم وفي أي وقت، ويتوقف إذا لم يكفِ الدليل.": "The agent tells you what deserves your attention now, which device the number came from and when, and stops when the evidence is not enough.",
+  "أربعة مسارات معلنة خارج الباب ولا واحد منها يغيّر قراءة: التحكم في العرض التوضيحي، وتسجيل الدخول، والفحص الصحي، وجلسة العرض التي تفتحها الصفحة نفسها لتُشاهد بوابة الاعتماد.": "Four routes are declared outside that door and none of them changes a reading: the demo controls, the sign-in, the health check, and the demo session the page opens for itself so the approval gate can be watched."
 }

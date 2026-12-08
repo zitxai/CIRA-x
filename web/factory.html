@@ -127,6 +127,21 @@
       <button class="ghost" data-scenario="quality_source_conflict">Two readings disagree</button>
     </p>
   </section>
+
+  <section class="panel approve-panel" id="approval">
+    <h2>Sign a draft, then watch one reading change</h2>
+    <p class="note">وقّع مسودة بجلسة المشرف، فيُكتب الدور والوقت والبصمة في السجل. ثم تتغير قراءة واحدة، فتُرفض الموافقة لأنها لم تكن على ما على الشاشة الآن. لا شيء يُنفَّذ في أي خطوة: آخر ما يصل إليه النظام مسودة، والاعتماد نفسه هو ما يُختبر.</p>
+    <p class="note ap-own"><b>الجلسة هنا جلسة هذه الصفحة، لا توقيع شخص:</b> الصفحة تفتح جلسة باسم «DEMO-SHIFT-SUPERVISOR (the demo page)» لتُشاهد البوابة تعمل، والسجل يكتب هذا الاسم. في مصنع حقيقي تأتي الجلسة من بيانات اعتماد يحملها الشخص المسمّى وحده.</p>
+    <div class="bar2 ap-row">
+      <button class="ghost ap" id="ap-draft">١ · أظهر مسودة · show the draft</button>
+      <button class="ghost ap" id="ap-session">٢ · افتح جلسة المشرف · open the supervisor session</button>
+      <button class="ghost ap" id="ap-sign">٣ · وقّعها · sign it</button>
+      <button class="ghost ap" id="ap-change">٤ · غيّر قراءة واحدة · change one reading</button>
+      <button class="ghost ap" id="ap-stale">٥ · وقّع بالبصمة القديمة · sign the old digest</button>
+    </div>
+    <div id="ap-card"></div>
+    <div id="ap-log"></div>
+  </section>
 </main>
 <script src="/web/factory.js"></script>
 </body>
