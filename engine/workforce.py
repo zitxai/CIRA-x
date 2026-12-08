@@ -36,10 +36,11 @@ NEXT = re.compile(r"(?i)what should i do|\bwhat next\b|\bnext step\b|\bwhat do i
 MACHINES = re.compile(r"(?i)\bvibrat|\bdanger\b|\bhazard\b|\bmachine status\b|\brunning\b|"
                       r"\bwhich machines\b|اهتزاز|خطر|حالة المعدات|شغالة|تعمل")
 SHIFT = re.compile(r"(?i)\bshift\b|\bmissing\b|\babsent\b|\bmoved\b|\bmovement\b|\bwho is on\b|"
-                   r"وردية|غايب|غائب|ناقص|اتحرك|تحركوا|انتقال")
+                   r"وردية|غايب|غائب|ناقص|مش موجود|مشموجود|اتحرك|تحركوا|انتقال")
 ZONES = re.compile(r"(?i)(\bwhere\b.{0,48}\b(workers?|people|operators?|team|staff|everyone)\b)|"
                    r"\bhow many\b|\bzone\b|\bzones\b|\bbreak room\b|\bengine room\b|"
-                   r"فين العمال|أين العمال|كام واحد|كم واحد|منطقة|مناطق|غرفة المحركات|غرفة الاستراحة")
+                   r"فين العمال|أين العمال|كام واحد|كم واحد|كام عامل|كم عامل|كام شخص|منطقة|مناطق|"
+                   r"غرفة المحركات|غرفة الاستراحة")
 ACTIVITY = re.compile(r"(?i)\bdoing\b|\bwhat are they\b|\bwhat is everyone\b|\bactivity\b|"
                       r"بيعملوا|يعملون|بيشتغلوا|نشاط")
 
