@@ -172,7 +172,7 @@
           <p class="sub">${esc(L.question)} · ${when(inc.created_at)}</p>
         </div>
         <div class="head-right">
-          ${verdictBadge(inc)}
+          ${verdictBadge(inc, true)}
           <a class="small" href="?lang=${LANG}">${esc(L.back)}</a>
         </div>
       </div>
