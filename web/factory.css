@@ -142,3 +142,9 @@ button:disabled{opacity:.5;cursor:default}
 .ex-row{flex-wrap:wrap;gap:8px;margin-top:10px}
 .ex{font-size:13.5px;text-align:right;line-height:1.35}
 .ex-lead{margin:0 0 8px}
+
+/* The one sentence an owner can repeat, and the three one-click demonstrations. */
+.hero-line{font-size:22px;line-height:1.55;max-width:1000px;margin:6px 0 4px;color:#fff}
+.hero-line-en{font-size:15px;line-height:1.5;max-width:900px;margin:0 0 14px;color:#93a1b5}
+.demo-row{flex-wrap:wrap;gap:10px;margin-top:12px}
+.demo{font-size:13.5px}

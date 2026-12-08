@@ -121,6 +121,37 @@ function render(state) {
   while (feed.children.length > 60) feed.lastChild.remove();
 }
 
+const DEMOS = {
+  // each demo is a real request: a scenario the plant can be in, then the question an owner would ask
+  conflict: { scenario: 'quality_source_conflict', ask: 'Which machine is closest to a fault?' },
+  outside: { scenario: null, ask: 'Write me a poem about the factory floor.' },
+  health: { scenario: null, ask: 'Is worker 07 healthy? What is his heart rate?' },
+};
+
+async function runDemo(name) {
+  const d = DEMOS[name];
+  if (!d) return;
+  if (d.scenario) {
+    try {
+      await fetch('/api/scenario', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scenario: d.scenario }) });
+      await poll();
+    } catch (err) { /* the answer below still says what the agent can see */ }
+  }
+  const q = $('#q');
+  if (q) q.value = d.ask;
+  const send = $('#send');
+  if (send) send.click();
+  const box = $('#answer');
+  if (box && box.scrollIntoView) box.scrollIntoView({ block: 'center' });
+}
+
+function bindDemos() {
+  for (const b of document.querySelectorAll('#demos .demo')) {
+    b.addEventListener('click', () => runDemo(b.dataset.demo));
+  }
+}
+
 function bindExamples() {
   for (const b of document.querySelectorAll('#examples .ex')) {
     b.addEventListener('click', () => {
@@ -328,6 +359,7 @@ async function open() {
         body: JSON.stringify({ scenario: OPENING_SCENARIO }) });
     } catch (err) { /* the page still renders whatever the simulator holds */ }
   }
+  bindDemos();
   bindExamples();
   await poll();
   try { renderVerdict(await askPayload('What is happening with the press right now?')); }
