@@ -19,7 +19,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(5,6,11,.92);color:#e
 .top .name{font-weight:700;letter-spacing:.18em;font-size:15px;color:#fff}
 .top .tag{font-size:10.5px;letter-spacing:.14em;color:#9fb0c9;text-transform:uppercase;overflow:visible;white-space:nowrap;padding-inline-start:.2em;padding-inline-end:.1em} /* LOCKUP-NOCLIP */
 .top .wrap{overflow:visible}
-.top nav{margin-inline-start:auto;display:flex;gap:16px;font-size:13.5px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+.top nav{margin-inline-start:auto;display:flex;gap:15px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
 .top nav::-webkit-scrollbar{display:none}
 @media (max-width:1240px){.top nav{gap:12px;font-size:12px}}
 @media (max-width:1080px){.top nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:14px;scrollbar-width:none;-ms-overflow-style:none}.top nav::-webkit-scrollbar{display:none}}
