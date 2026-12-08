@@ -43,11 +43,11 @@
   <div class="wrap inner">
     <h1>Answers about your environment <span>that are only given when the evidence carries them</span></h1>
     <p class="sub">It reads what the equipment, sensors and people report in any operating environment: a plant, a hospital, a building or a company. It points at the reading behind every number and stops instead of guessing. The factory here is one example of those environments, not the whole story.</p>
-    <p class="sub">Every answer ends in a decision a person can act on, with the device that produced each figure named next to it.</p>
+    
     <div class="stats">
       <div class="stat"><b data-count="0">0</b><span>actions it can take on its own</span></div>
       <div class="stat"><b data-count="7">7</b><span>ways bad data is caught before it answers</span></div>
-      <div class="stat"><b data-count="226">226</b><span>automated tests behind it</span></div>
+      <div class="stat"><b data-count="231">231</b><span>automated tests behind it</span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://ciraxai.pythonanywhere.com/factory">See the worked example</a>
@@ -62,32 +62,56 @@
   </div>
 </section>
 
-<section id="claims">
+<section id="innovation-refusal">
   <div class="wrap">
-    <h2 data-reveal="mask">Four claims, each with its evidence</h2>
-    <p class="lead" data-reveal>Not one large claim. Four, each read on its own, with what proves it today in this prototype.</p>
+    <h2 data-reveal="mask">A number is never stated without its reading, and a condition is never stated when the readings disagree</h2>
+    <p class="lead" data-reveal>The rule is written as a number before anything is asked: a spread above 25% on the same reading from the same machine stops the answer, and both numbers are shown so they can be reconciled.</p>
     <div class="claims">
-      <article class="claim">
-        <h3>Innovation</h3>
-        <p>It answers from a reading it can point at, and refuses when readings disagree instead of picking one.</p>
-        <p class="ev">In the demo: two sensors on the same press differed by 41%, so it showed both numbers and drafted nothing.</p>
-      </article>
-      <article class="claim">
-        <h3>Value</h3>
-        <p>Instead of a supervisor searching between the machine screen, the maintenance record and the memory of the shift, the answer arrives with its readings on one screen.</p>
-        <p class="ev">In the demo: every answer is stored as an incident with a trace id, and each number is read next to the device that produced it.</p>
-      </article>
-      <article class="claim">
-        <h3>Impact</h3>
-        <p>A decision a supervisor can defend after the shift, because the approval is tied to the readings that were on the screen.</p>
-        <p class="ev">In the demo: a named person approves, and nothing starts, stops or changes on any machine.</p>
-      </article>
-      <article class="claim">
-        <h3>Precision and intelligence</h3>
-        <p>Seven kinds of bad data can be injected in this demonstration, and every one of them is caught before any answer: stale, out of order, duplicate, an unacceptable unit, an unknown entity, two sources that disagree, and instructions planted in the data.</p>
-        <p class="ev">In this build: unit tests and adversarial security checks, and every figure is read from the gate output.</p>
-      </article>
+        <article class="claim"><h3>Value</h3><p>Instead of hunting across the machine screen, the maintenance log and the shift's memory, the answer arrives with the readings it was built on, on one screen.</p></article>
+        <article class="claim"><h3>Impact</h3><p>A decision the supervisor can defend after the shift, because what was approved is what was on the screen.</p></article>
+        <article class="claim"><h3>Precision</h3><p>Two sensors on the same press reported 3.78 and 6.40 mm/s, a spread of 41% of the higher reading: both numbers were shown and nothing was drafted.</p></article>
+        <article class="claim"><h3>Where the intelligence sits</h3><p>In a fixed rule in the code, read with every judgement, not in a model's estimate; the device that produced each number is written beside it.</p></article>
     </div>
+    <p class="evline">Evidence: the thresholds are declared in the code, 25% for conflict, 300 seconds for expired evidence, 30 seconds for a warning and two seconds for a duplicate frame, and every refusal case has a test. The demo is measured around ISO 20816-1 for vibration evaluation, with no conformance claimed.</p>
+  </div>
+</section>
+<section id="innovation-one-door">
+  <div class="wrap">
+    <h2 data-reveal="mask">Every surface in the product asks through one door</h2>
+    <p class="lead" data-reveal>Scope, then evidence, then the validator, then an answer or an abstention, then the record. No surface carries a rule of its own.</p>
+    <div class="claims">
+        <article class="claim"><h3>Value</h3><p>One behaviour tested once: what the agent does in the console is what it does in the conversation, because the path is one.</p></article>
+        <article class="claim"><h3>Impact</h3><p>A new surface cannot step around the rule, and cannot open a path that was never tested.</p></article>
+        <article class="claim"><h3>Precision</h3><p>Three routes are declared outside the door and none of them can change a reading: the demo controls, the sign-in, and the health check.</p></article>
+        <article class="claim"><h3>Where the intelligence sits</h3><p>In the one validator behind the door; the interfaces show what comes back to them and decide nothing.</p></article>
+    </div>
+    <p class="evline">Evidence: the route map in the repository, 16 of 16 API checks, and an adversarial security check on the door itself. The read-only boundary is designed around IEC 62443, with no security certificate claimed.</p>
+  </div>
+</section>
+<section id="innovation-record">
+  <div class="wrap">
+    <h2 data-reveal="mask">Nothing is executed: a draft waits for a named person, and the record breaks itself if it is edited</h2>
+    <p class="lead" data-reveal>The last thing the system produces is a draft. There is no stop or set command in the product, and approval is an operator session with an approving role.</p>
+    <div class="claims">
+        <article class="claim"><h3>Value</h3><p>Every result carries the evidence it used and a digest of what was approved, so the decision is never rebuilt from memory.</p></article>
+        <article class="claim"><h3>Impact</h3><p>After the shift it stays checkable: who approved, on which readings, and at what moment.</p></article>
+        <article class="claim"><h3>Precision</h3><p>A hash chain that survives a restart, and any edit breaks it and is caught at the first verification; nine offline replay steps prove it.</p></article>
+        <article class="claim"><h3>Where the intelligence sits</h3><p>In the approval gate and the record, not in the agent; the agent cannot approve anything itself.</p></article>
+    </div>
+    <p class="evline">Evidence: 15 of 15 adversarial security checks and 10 of 10 agent behaviour checks, every number taken from the gate's own output. The asset model follows the terms of ISO 55000, with no alignment assessment claimed.</p>
+  </div>
+</section>
+<section id="innovation-validator">
+  <div class="wrap">
+    <h2 data-reveal="mask">The validator names every class of invalid data before any answer</h2>
+    <p class="lead" data-reveal>Nine classes are checked before analysis, five of them stop the answer and four are flagged and carried with it, and the supervisor is never asked to trust without a name.</p>
+    <div class="claims">
+        <article class="claim"><h3>Value</h3><p>Instead of finding out after the shift that a reading was stale or duplicated, the refusal or the warning arrives with the problem's name before any number is built.</p></article>
+        <article class="claim"><h3>Impact</h3><p>The fault becomes arguable by name: a conflict between two sources, an unacceptable unit, or instructions buried inside a reading.</p></article>
+        <article class="claim"><h3>Precision</h3><p>Five classes stop the answer: unknown entity, unacceptable unit, conflict between two sources, untrusted source, and expired evidence. The other four are flagged and carried with the answer instead of dropping it.</p></article>
+        <article class="claim"><h3>Where the intelligence sits</h3><p>In the validator, before any analysis, with a name for each class that appears in the refusal text together with what lifts the block.</p></article>
+    </div>
+    <p class="evline">Evidence: the refusal rules are declared in the code with their numbers, every one of the nine classes has a test case, and 15 of 15 adversarial security checks cover the inputs. Readings are processed and presented along the lines ISO 13374-1 describes, with no conformance claimed.</p>
   </div>
 </section>
 <section id="levels">
@@ -503,7 +527,7 @@
     <p class="lead" data-reveal>The numbers come from one gate, run twice from a cold start. Every figure here is read from that gate's output, not estimated.</p>
     <div class="proof-grid" data-stagger>
       <div class="prow"><b>19 / 19</b><span>gate steps passed</span></div>
-      <div class="prow"><b>226 / 226</b><span>unit tests</span></div>
+      <div class="prow"><b>231 / 231</b><span>unit tests</span></div>
       <div class="prow"><b>6 / 6</b><span>scenario acceptance checks</span></div>
       <div class="prow"><b>16 / 16</b><span>API checks (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>adversarial security checks</span></div>
