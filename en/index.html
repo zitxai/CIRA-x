@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIRA X AI — a context layer for industrial operations</title>
+<title>CIRA X AI — answers about a plant, only from evidence</title>
 <meta name="description" content="CIRA X AI — منصة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد، ووكيل لا ينفّذ: يجيب من دليل، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور. عتاد مفهوم، بيانات محاكاة، لا شيء متصل.">
 <link rel="icon" href="../brand/favicon.ico">
 <link rel="stylesheet" href="../styles.css">
@@ -17,15 +17,17 @@
     <img src="../brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129">
     <div>
       <div class="name"><bdi>CIRA X AI</bdi></div>
-      <div class="tag"><bdi>CONTEXT LAYER FOR INDUSTRIAL OPERATIONS</bdi></div>
+      <div class="tag"><bdi>ANY OPERATING ENVIRONMENT</bdi></div>
     </div>
     <nav>
-      <a href="#how">How it works</a>
-      <a href="#rules">Refusal rules</a>
-      <a href="#devices">Devices</a>
-      <a href="#trust">Trust and security</a>
-      <a href="#proof">What is proven</a>
-      <a href="#console">Operations console</a>
+      <a href="#how">What it does</a>
+      <a href="../story">A night on the line</a>
+      <a href="#rules">The refusal</a>
+      <a href="#proof">Proof and limits</a>
+      <a href="#devices">Hardware roadmap</a>
+      <a href="#trust">Trust</a>
+      <a href="../factory">Worked example</a>
+      <a href="#console">Technical console</a>
     
     <div class="lang-switch" role="group" aria-label="Language"><a href="../ar/" hreflang="ar" lang="ar">AR</a><span class="lang-current" aria-current="true">EN</span></div>
     </nav>
@@ -39,27 +41,67 @@
   <canvas class="fx" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap inner">
-    <h1>A context layer <span>for industrial operations</span></h1>
-    <p class="sub"><bdi>A context layer for industrial operations</bdi></p>
-    <p class="sub">One platform that connects assets, equipment, people and the operational environment into a single context. Its agent executes nothing: it answers from evidence it can cite, refuses when the evidence is not enough, and drafts an action that a named person approves.</p>
+    <h1>Answers about your environment <span>that are only given when the evidence carries them</span></h1>
+    <p class="sub">It reads what the equipment, sensors and people report in any operating environment: a plant, a hospital, a building or a company. It points at the reading behind every number and stops instead of guessing. The factory here is one example of those environments, not the whole story.</p>
+    <p class="sub">Every answer ends in a decision a person can act on, with the device that produced each figure named next to it.</p>
     <div class="stats">
-      <div class="stat"><b data-count="202">202</b><span><bdi> unit tests</bdi></span></div>
-      <div class="stat"><b data-count="15">15</b><span><bdi> adversarial checks</bdi></span></div>
-      <div class="stat"><b data-count="0">0</b><span><bdi> execution tools</bdi></span></div>
+      <div class="stat"><b data-count="0">0</b><span>actions it can take on its own</span></div>
+      <div class="stat"><b data-count="7">7</b><span>ways bad data is caught before it answers</span></div>
+      <div class="stat"><b data-count="216">216</b><span>automated tests behind it</span></div>
     </div>
     <div class="cta">
-      <a class="btn primary" href="#how">How it works</a>
-      <a class="btn ghost" href="#console" style="color:#fff;border-color:rgba(255,255,255,.4)">Operations console (simulation)</a>
+      <a class="btn primary" href="../factory">Watch it work on a simulated factory</a>
+      <a class="btn ghost" href="#how" style="color:#fff;border-color:rgba(255,255,255,.4)">What it does</a>
     </div>
     <div class="boundary">
-      <span><bdi> Concept hardware</bdi></span>
-      <span><bdi> Simulated data</bdi></span>
-      <span><bdi> Nothing connected</bdi></span>
-      <span><bdi> Pre-incorporation</bdi></span>
+      <span>Simulated data</span>
+      <span>Nothing connected</span>
+      <span>Concept hardware</span>
+      <span>Pre-incorporation</span>
     </div>
   </div>
 </section>
 
+<section id="claims">
+  <div class="wrap">
+    <h2 data-reveal="mask">Four claims, each with its evidence</h2>
+    <p class="lead" data-reveal>Not one large claim. Four, each read on its own, with what proves it today in this prototype.</p>
+    <div class="claims">
+      <article class="claim">
+        <h3>Innovation</h3>
+        <p>It answers from a reading it can point at, and refuses when readings disagree instead of picking one.</p>
+        <p class="ev">In the demo: two sensors on the same press differed by 41%, so it showed both numbers and drafted nothing.</p>
+      </article>
+      <article class="claim">
+        <h3>Value</h3>
+        <p>Instead of a supervisor searching between the machine screen, the maintenance record and the memory of the shift, the answer arrives with its readings on one screen.</p>
+        <p class="ev">In the demo: every answer is stored as an incident with a trace id, and each number is read next to the device that produced it.</p>
+      </article>
+      <article class="claim">
+        <h3>Impact</h3>
+        <p>A decision a supervisor can defend after the shift, because the approval is tied to the readings that were on the screen.</p>
+        <p class="ev">In the demo: a named person approves, and nothing starts, stops or changes on any machine.</p>
+      </article>
+      <article class="claim">
+        <h3>Precision and intelligence</h3>
+        <p>Seven kinds of bad data can be injected in this demonstration, and every one of them is caught before any answer: stale, out of order, duplicate, an unacceptable unit, an unknown entity, two sources that disagree, and instructions planted in the data.</p>
+        <p class="ev">In this build: unit tests and adversarial security checks, and every figure is read from the gate output.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="levels">
+  <div class="wrap">
+    <h2 data-reveal="mask">Four levels, one idea in all of them</h2>
+    <p class="lead" data-reveal>The same question repeats from the asset to the institution: what was true before the decision, and can we stand behind it? This demo runs on one level only, the site.</p>
+    <ol class="levels">
+      <li><span class="num">1</span><h3>The asset</h3><p>One machine and its readings: a press, a pump, a compressor.</p></li>
+      <li><span class="num">2</span><h3>The line or cell</h3><p>Several assets working together, and one question that concerns them all.</p></li>
+      <li class="on"><span class="num">3</span><h3>The site</h3><p>A plant, a hospital or a building: this demo runs here, with a shift, a supervisor and an environment.</p></li>
+      <li><span class="num">4</span><h3>The institution</h3><p>Several sites in one question: which deserves attention first, and who authorises it.</p></li>
+    </ol>
+  </div>
+</section>
 <section id="how">
   <div class="wrap">
     <h2 data-reveal="mask">How it works <small><bdi>From signal to a decision a person signs</bdi></small></h2>
@@ -144,11 +186,11 @@
 <!-- graph:start -->
 <section class="soft" id="graph">
   <div class="wrap">
-    <h2 data-reveal="mask">Context map <small><bdi>Thirteen entities, sixteen relationships</bdi></small></h2>
+    <h2 data-reveal="mask">Context map <small><bdi>The press cell: 13 entities, 16 relationships</bdi></small></h2>
     <p class="lead" data-reveal>The model is one: site, production line, machine, sensor, person, asset, environment and gateway, in a single drawing instead of four separate panels. Hover over any entity, or select it, to read its relationships.</p>
     <div class="graph-panel">
       <div class="graph-wrap"><div class="flow-scroll">
-<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="Context map: thirteen entities, sixteen relationships">
+<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="Context map: the press cell, 13 entities and 16 relationships">
 <defs><marker id="garw" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#a7b2c6"></path></marker></defs>
 <g class="edges">
 <path class="edge" data-from="SITE-ALPHA" data-to="LINE-A" data-verb="contains" d="M866,262.5 H842 V80.5 H816" marker-end="url(#garw)"></path>
@@ -169,7 +211,7 @@
 <path class="edge-far" data-from="EDGE-01" data-to="ENV-01" data-verb="aggregates" d="M92,404 V560 H734 V476" marker-end="url(#garw)"></path>
 </g>
 <g class="nodes">
-<g class="node root" data-id="SITE-ALPHA" aria-label="SITE-ALPHA — site"><rect x="866" y="240" width="164" height="56" rx="12"></rect><text class="id" x="878" y="264" font-size="12.5" font-weight="600" direction="ltr">SITE-ALPHA</text><text class="ty" x="878" y="282" font-size="10.5" fill="#5b6572" direction="ltr">site</text></g>
+<g class="node root" data-id="SITE-ALPHA" aria-label="SITE-ALPHA — site"><rect x="866" y="240" width="164" height="56" rx="12"></rect><text class="id" x="878" y="264" font-size="12.5" font-weight="600" direction="ltr">SITE-ALPHA</text><text class="ty" x="878" y="282" font-size="10.5" fill="#5b6572" direction="ltr">The site</text></g>
 <g class="node" data-id="LINE-A" aria-label="LINE-A — production line"><rect x="652" y="60" width="164" height="56" rx="12"></rect><text class="id" x="664" y="84" font-size="12.5" font-weight="600" direction="ltr">LINE-A</text><text class="ty" x="664" y="102" font-size="10.5" fill="#5b6572" direction="ltr">production line</text></g>
 <g class="node" data-id="UTILITIES" aria-label="UTILITIES — operational area"><rect x="652" y="240" width="164" height="56" rx="12"></rect><text class="id" x="664" y="264" font-size="12.5" font-weight="600" direction="ltr">UTILITIES</text><text class="ty" x="664" y="282" font-size="10.5" fill="#5b6572" direction="ltr">operational area</text></g>
 <g class="node" data-id="ENV-01" aria-label="ENV-01 — environmental sensor"><rect x="652" y="420" width="164" height="56" rx="12"></rect><text class="id" x="664" y="444" font-size="12.5" font-weight="600" direction="ltr">ENV-01</text><text class="ty" x="664" y="462" font-size="10.5" fill="#5b6572" direction="ltr">environmental sensor</text></g>
@@ -186,13 +228,13 @@
 </svg>
       </div>
 <ol class="graph-tree" role="img" aria-label="Context map: thirteen entities, sixteen relationships">
-<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>SITE-ALPHA</bdi></span><span class="gt-ty">site</span></div><ul class="gt-kids"><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>LINE-A</bdi></span><span class="gt-ty">production line</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PRESS-01</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-VIB-01</bdi></span><span class="gt-ty">machine sensor</span></div></li><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">supports</span><span class="gt-id"><bdi>ASSET-17</bdi></span><span class="gt-ty">asset</span></div><ul class="gt-kids"><li class="gt-row" data-depth="4"><div class="gt-line"><span class="gt-verb">tracks</span><span class="gt-id"><bdi>ASSET-TAG-17</bdi></span><span class="gt-ty">asset tracker</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">assigned to</span><span class="gt-id"><bdi>WORKER-07</bdi></span><span class="gt-ty">person</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">reports context for</span><span class="gt-id"><bdi>WORK-TAG-07</bdi></span><span class="gt-ty">worker badge</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>UTILITIES</bdi></span><span class="gt-ty">operational area</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PUMP-204</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-PUMP-02</bdi></span><span class="gt-ty">machine sensor</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>ENV-01</bdi></span><span class="gt-ty">environmental sensor</span></div></li></ul></li>
+<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>SITE-ALPHA</bdi></span><span class="gt-ty">The site</span></div><ul class="gt-kids"><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>LINE-A</bdi></span><span class="gt-ty">production line</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PRESS-01</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-VIB-01</bdi></span><span class="gt-ty">machine sensor</span></div></li><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">supports</span><span class="gt-id"><bdi>ASSET-17</bdi></span><span class="gt-ty">asset</span></div><ul class="gt-kids"><li class="gt-row" data-depth="4"><div class="gt-line"><span class="gt-verb">tracks</span><span class="gt-id"><bdi>ASSET-TAG-17</bdi></span><span class="gt-ty">asset tracker</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">assigned to</span><span class="gt-id"><bdi>WORKER-07</bdi></span><span class="gt-ty">person</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">reports context for</span><span class="gt-id"><bdi>WORK-TAG-07</bdi></span><span class="gt-ty">worker badge</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>UTILITIES</bdi></span><span class="gt-ty">operational area</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PUMP-204</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-PUMP-02</bdi></span><span class="gt-ty">machine sensor</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>ENV-01</bdi></span><span class="gt-ty">environmental sensor</span></div></li></ul></li>
 <li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>EDGE-01</bdi></span><span class="gt-ty">edge gateway</span><span class="gt-agg">aggregates <bdi>SENSOR-VIB-01</bdi> · <bdi>SENSOR-PUMP-02</bdi> · <bdi>WORK-TAG-07</bdi> · <bdi>ASSET-TAG-17</bdi> · <bdi>ENV-01</bdi></span></div></li>
 </ol>
       </div>
       <aside class="graph-read" data-reveal aria-live="polite">
         <div class="g-id"><bdi>SITE-ALPHA</bdi></div>
-        <div class="g-ty">site</div>
+        <div class="g-ty">The site</div>
         <ul><li><b>contains</b><span><bdi>LINE-A</bdi></span></li><li><b>contains</b><span><bdi>UTILITIES</bdi></span></li><li><b>monitored by</b><span><bdi>ENV-01</bdi></span></li></ul>
         <p class="hint">Hover over any entity, or select it, to read its relationships.</p>
       </aside>
@@ -340,7 +382,7 @@
         <h3><bdi>CIRA WORK S1</bdi></h3>
         <div class="role">For companies, departments and public offices</div>
         <ul class="spec">
-          <li><span>site</span>Indoor location</li>
+          <li><span>The site</span>Indoor location</li>
           <li><span>Health</span>basic health monitoring, alerts and falls</li>
           <li><span>Emergency</span>button <bdi>SOS</bdi> for emergencies</li>
           <li><span>Battery</span>up to 3 days</li>
@@ -363,7 +405,7 @@
         <div class="role">For harsh structures, field work and trolleys</div>
         <ul class="spec">
           <li><span>Build</span>high-strength titanium</li>
-          <li><span>site</span><bdi>GPS + UWB</bdi> Global</li>
+          <li><span>The site</span><bdi>GPS + UWB</bdi> Global</li>
           <li><span>Documentation</span>front camera</li>
           <li><span>Health</span>advanced health sensors</li>
           <li><span>Battery</span>up to 7 days · water and dust resistant</li>
@@ -458,10 +500,10 @@
 <section id="proof">
   <div class="wrap">
     <h2 data-reveal="mask">What is proven today <small><bdi>What is proven today</bdi></small></h2>
-    <p class="lead" data-reveal>The figures are produced by one gate command of eighteen steps, and it has passed twice from a cold start. Every number here comes from the gate's output, not from an estimate.</p>
+    <p class="lead" data-reveal>The numbers come from one gate, run twice from a cold start. Every figure here is read from that gate's output, not estimated.</p>
     <div class="proof-grid" data-stagger>
-      <div class="prow"><b>18 / 18</b><span>gate steps passed</span></div>
-      <div class="prow"><b>202 / 202</b><span>unit tests</span></div>
+      <div class="prow"><b>19 / 19</b><span>gate steps passed</span></div>
+      <div class="prow"><b>216 / 216</b><span>unit tests</span></div>
       <div class="prow"><b>6 / 6</b><span>scenario acceptance checks</span></div>
       <div class="prow"><b>16 / 16</b><span>API checks (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>adversarial security checks</span></div>
@@ -474,7 +516,47 @@
   </div>
 </section>
 
-<section class="soft" id="architecture">
+<section class="soft" id="standards">
+  <div class="wrap">
+    <h2 data-reveal="mask">The standards it is designed around <small><bdi>Named, verified, not certified</bdi></small></h2>
+    <p class="lead" data-reveal>Five standards, with the numbers and editions their publishers print. Nothing in this section is a certificate: the system has not been tested against any of them, and claims no part of any of them.</p>
+    <ol class="std">
+      <li>
+        <bdi class="num">ISO 13374-1:2003</bdi>
+        <div class="body"><h3>Condition monitoring and diagnostics of machines: processing the data and presenting it</h3>
+        <p>How a machine reading is processed and shown. The system keeps processing separate from presentation, and every answer carries the readings it relied on.</p></div>
+        <span class="no">No conformance claimed</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 55000:2024</bdi>
+        <div class="body"><h3>Asset management: vocabulary and principles</h3>
+        <p>Assets here are entities in their own right, with their relationships: site, line or cell, asset, sensor. That structure is what an asset-management conversation needs.</p></div>
+        <span class="no">No alignment assessment</span>
+      </li>
+      <li>
+        <bdi class="num">IEC 62443</bdi>
+        <div class="body"><h3>The series that secures industrial control systems across their lifecycle</h3>
+        <p>The product is read-only: no control path, no route to an actuator, every draft needs the approval of a named person, and the audit log is a hash chain keyed outside the code.</p></div>
+        <span class="no">No security certificate</span>
+      </li>
+      <li>
+        <bdi class="num">OPC UA · IEC 62541</bdi>
+        <div class="body"><h3>Exchanging operating information between plant systems</h3>
+        <p>Named as the interface a line would be read through at deployment. No client for this interface exists in this repository, and not one signal has been read from a server.</p></div>
+        <span class="no">Not implemented yet</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 20816-1:2026</bdi>
+        <div class="body"><h3>Measuring and evaluating machine vibration</h3>
+        <p>The 7.0 mm/s and 75 °C values on the demonstration site are illustrative display values, not this standard's zone boundaries. Each machine's boundaries are set at deployment, by the people who own the machine.</p></div>
+        <span class="no">Values are illustrative</span>
+      </li>
+    </ol>
+    <p class="lead" style="margin-top:22px">Two limits are stated here as they are: no client for that interface exists, and the thresholds in the demonstration are illustrative, not standard values.</p>
+  </div>
+</section>
+
+<section id="architecture">
   <div class="wrap">
     <h2 data-reveal="mask">The architecture in one line <small><bdi>One door in</bdi></small></h2>
     <p class="lead" data-reveal>Every surface in the product asks through one door: scope, then evidence, then the validator, then an answer or an abstention, then the record. No surface can read the site model or the incident record around that door.</p>
@@ -493,7 +575,7 @@
     <p class="lead" data-reveal>The console runs on fully simulated data: every result carries its evidence, and every draft waits for a named person before anything happens. No device, site or customer is connected.</p>
     <img class="console-shot shot-ar" src="../brand/console-ar.png" alt="Operations console (simulation)">
     <img class="console-shot shot-en" src="../brand/console-en.png" alt="Operations console (simulation)">
-    <p class="lead" style="margin-top:18px">The live console is available on request.</p>
+    <p class="lead" style="margin-top:18px">The live console is available on request through the jury portal.</p>
   </div>
 </section>
 

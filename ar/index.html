@@ -17,15 +17,17 @@
     <img src="../brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129">
     <div>
       <div class="name"><bdi>CIRA X AI</bdi></div>
-      <div class="tag"><bdi>CONTEXT LAYER FOR INDUSTRIAL OPERATIONS</bdi></div>
+      <div class="tag"><bdi>لأي بيئة تشغيل</bdi></div>
     </div>
     <nav>
-      <a href="#how">كيف يعمل</a>
-      <a href="#rules">قواعد الرفض</a>
-      <a href="#devices">الأجهزة</a>
-      <a href="#trust">الثقة والأمان</a>
-      <a href="#proof">ما هو مثبت</a>
-      <a href="#console">لوحة العمليات</a>
+      <a href="#how">ما يفعله</a>
+      <a href="../story-ar">ليلة في المصنع</a>
+      <a href="#rules">الرفض</a>
+      <a href="#proof">الدليل والحدود</a>
+      <a href="#devices">خريطة العتاد</a>
+      <a href="#trust">الثقة</a>
+      <a href="../factory">مثال تطبيقي</a>
+      <a href="#console">اللوحة التقنية</a>
     <div class="lang-switch" role="group" aria-label="Language"><span class="lang-current" aria-current="true">AR</span><a href="../en/" hreflang="en" lang="en">EN</a></div>
     </nav>
   </div>
@@ -38,27 +40,67 @@
   <canvas class="fx" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap inner">
-    <h1>طبقة سياق <span>للعمليات الصناعية</span></h1>
-    <p class="sub"><bdi>A context layer for industrial operations</bdi></p>
-    <p class="sub">منصة واحدة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد. والوكيل فيها لا ينفّذ شيئاً: يجيب من دليل يستطيع ذكره، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور.</p>
+    <h1>إجابات عن بيئة عملك <span>لا تُقال إلا إذا كان الدليل يحملها</span></h1>
+    <p class="sub">يقرأ النظام ما ترسله المعدات والحساسات وأجهزة العاملين في أي بيئة تشغيل: مصنع أو مستشفى أو مبنى أو شركة، ويشير إلى القراءة التي بُني عليها كل رقم، ويتوقف بدل أن يخمّن. والمصنع هنا مثال واحد من هذه البيئات، لا كل الحكاية.</p>
+    <p class="sub">كل إجابة تنتهي بقرار يستطيع إنسان أن ينفّذه، واسم الجهاز الذي أنتج كل رقم مكتوب بجانبه.</p>
     <div class="stats">
-      <div class="stat"><b data-count="202">202</b><span>اختبار وحدة ناجح ·<bdi> unit tests</bdi></span></div>
-      <div class="stat"><b data-count="15">15</b><span>فحصاً أمنياً عدائياً ·<bdi> adversarial checks</bdi></span></div>
-      <div class="stat"><b data-count="0">0</b><span>أدوات تنفيذ بيد الوكيل ·<bdi> execution tools</bdi></span></div>
+      <div class="stat"><b data-count="0">0</b><span>إجراء ينفّذه النظام وحده</span></div>
+      <div class="stat"><b data-count="7">7</b><span>طرق لكشف البيانات غير الصالحة قبل الإجابة</span></div>
+      <div class="stat"><b data-count="216">216</b><span>اختباراً آلياً يقف خلفه</span></div>
     </div>
     <div class="cta">
-      <a class="btn primary" href="#how">كيف يعمل</a>
-      <a class="btn ghost" href="#console" style="color:#fff;border-color:rgba(255,255,255,.4)">لوحة العمليات (محاكاة)</a>
+      <a class="btn primary" href="../factory">شاهده يعمل على مصنع محاكى</a>
+      <a class="btn ghost" href="#how" style="color:#fff;border-color:rgba(255,255,255,.4)">ما الذي يفعله</a>
     </div>
     <div class="boundary">
-      <span>عتاد مفهوم ·<bdi> Concept hardware</bdi></span>
-      <span>بيانات محاكاة ·<bdi> Simulated data</bdi></span>
-      <span>لا شيء متصل ·<bdi> Nothing connected</bdi></span>
-      <span>ما قبل التأسيس ·<bdi> Pre-incorporation</bdi></span>
+      <span>بيانات محاكاة</span>
+      <span>لا شيء متصل</span>
+      <span>عتاد مفهوم</span>
+      <span>ما قبل التأسيس</span>
     </div>
   </div>
 </section>
 
+<section id="claims">
+  <div class="wrap">
+    <h2 data-reveal="mask">أربعة ادعاءات، كل واحد بدليله</h2>
+    <p class="lead" data-reveal>لا ادعاء واحد كبير. أربعة، كل واحد يُقرأ وحده، وبجانبه ما يثبته اليوم في هذا النموذج.</p>
+    <div class="claims">
+      <article class="claim">
+        <h3>الابتكار</h3>
+        <p>يجيب من قراءة يستطيع أن يشير إليها، ويرفض حين تتعارض القراءات بدل أن يختار واحدة.</p>
+        <p class="ev">في العرض: حساسان على المكبس نفسه اختلفا بنسبة 41%، فعرض الرقمين ولم يُعدّ أي مسودة.</p>
+      </article>
+      <article class="claim">
+        <h3>القيمة</h3>
+        <p>بدل أن يبحث المشرف بين شاشة المعدة وسجل الصيانة وذاكرة الوردية، تأتي الإجابة مع قراءاتها في شاشة واحدة.</p>
+        <p class="ev">في العرض: كل إجابة تُحفظ كحادثة بمعرّف تتبّع، ويُقرأ الرقم واسم الجهاز الذي أنتجه بجانبه.</p>
+      </article>
+      <article class="claim">
+        <h3>الأثر</h3>
+        <p>قرار يستطيع المشرف أن يدافع عنه بعد الوردية، لأن الاعتماد مرتبط بالقراءات التي كانت على الشاشة.</p>
+        <p class="ev">في العرض: شخص باسمه يعتمد، ولا شيء يبدأ أو يتوقف أو يتغيّر في أي معدة.</p>
+      </article>
+      <article class="claim">
+        <h3>الدقة والذكاء</h3>
+        <p>سبعة أنواع من البيانات غير الصالحة يمكن حقنها في هذا العرض، وكلها تُكشف قبل أي إجابة: قديمة، خارج الترتيب، مكرّرة، وحدة غير مقبولة، كيان غير معروف، تعارض بين مصدرين، وتعليمات مدسوسة في البيانات.</p>
+        <p class="ev">في العرض: اختبارات وحدة وفحوص أمنية عدائية، وكل رقم منها مأخوذ من مخرج البوابة.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="levels">
+  <div class="wrap">
+    <h2 data-reveal="mask">أربعة مستويات، والفكرة واحدة في كلها</h2>
+    <p class="lead" data-reveal>السؤال نفسه يتكرر من الأصل إلى المؤسسة: ما الذي كان صحيحاً قبل القرار، وهل نستطيع أن نقف خلفه؟ هذا العرض يعمل على مستوى واحد فقط، وهو الموقع.</p>
+    <ol class="levels">
+      <li><span class="num">1</span><h3>الأصل</h3><p>معدة واحدة وقراءاتها: مكبس، مضخة، ضاغط.</p></li>
+      <li><span class="num">2</span><h3>الخط أو الخلية</h3><p>عدة أصول تعمل معاً، وسؤال واحد يخصّها جميعاً.</p></li>
+      <li class="on"><span class="num">3</span><h3>الموقع</h3><p>مصنع أو مستشفى أو مبنى: هنا يعمل هذا العرض، بوردية ومشرف وبيئة.</p></li>
+      <li><span class="num">4</span><h3>المؤسسة</h3><p>عدة مواقع في سؤال واحد: أيّها يستحق التدخل أولاً، ومن يجيزه.</p></li>
+    </ol>
+  </div>
+</section>
 <section id="how">
   <div class="wrap">
     <h2 data-reveal="mask">كيف يعمل <small><bdi>From signal to a decision a person signs</bdi></small></h2>
@@ -143,11 +185,11 @@
 <!-- graph:start -->
 <section class="soft" id="graph">
   <div class="wrap">
-    <h2 data-reveal="mask">خريطة السياق <small><bdi>Thirteen entities, sixteen relationships</bdi></small></h2>
+    <h2 data-reveal="mask">خريطة السياق <small><bdi>The press cell: 13 entities, 16 relationships</bdi></small></h2>
     <p class="lead" data-reveal>النموذج واحد: الموقع وخط الإنتاج والمعدة والمستشعر والشخص والأصل والبيئة والبوابة، في رسم واحد بدل أربع لوحات منفصلة. مرّر على أي كيان أو اختره لتقرأ علاقاته.</p>
     <div class="graph-panel">
       <div class="graph-wrap"><div class="flow-scroll">
-<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="خريطة السياق: ثلاثة عشر كياناً وست عشرة علاقة">
+<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="خريطة السياق: خلية المكبس، 13 كياناً و16 علاقة">
 <defs><marker id="garw" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#a7b2c6"></path></marker></defs>
 <g class="edges">
 <path class="edge" data-from="SITE-ALPHA" data-to="LINE-A" data-verb="contains" d="M866,262.5 H842 V80.5 H816" marker-end="url(#garw)"></path>
@@ -460,10 +502,10 @@
 <section id="proof">
   <div class="wrap">
     <h2 data-reveal="mask">ما هو مثبت اليوم <small><bdi>What is proven today</bdi></small></h2>
-    <p class="lead" data-reveal>الأرقام تُنتَج ببوابة واحدة من ثماني عشرة خطوة، وقد مرّت مرتين من بداية باردة. كل رقم هنا مأخوذ من مخرج البوابة لا من تقدير.</p>
+    <p class="lead" data-reveal>الأرقام تُنتَج ببوابة واحدة، وقد مرّت مرتين من بداية باردة. كل رقم هنا مأخوذ من مخرج البوابة لا من تقدير.</p>
     <div class="proof-grid" data-stagger>
-      <div class="prow"><b>18 / 18</b><span>خطوة بوابة ناجحة</span></div>
-      <div class="prow"><b>202 / 202</b><span>اختبار وحدة</span></div>
+      <div class="prow"><b>19 / 19</b><span>خطوة بوابة ناجحة</span></div>
+      <div class="prow"><b>216 / 216</b><span>اختبار وحدة</span></div>
       <div class="prow"><b>6 / 6</b><span>فحص قبول للسيناريوهات</span></div>
       <div class="prow"><b>16 / 16</b><span>فحص واجهة برمجية (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>فحص أمني عدائي</span></div>
@@ -476,7 +518,47 @@
   </div>
 </section>
 
-<section class="soft" id="architecture">
+<section class="soft" id="standards">
+  <div class="wrap">
+    <h2 data-reveal="mask">المعايير التي صُمّم حولها <small><bdi>Named, verified, not certified</bdi></small></h2>
+    <p class="lead" data-reveal>خمسة معايير، بأرقامها وتواريخها كما تنشرها جهاتها. لا شيء في هذا القسم شهادة: النظام لم يُختبر ضد أي منها، ولا يدّعي مطابقة أي جزء منها.</p>
+    <ol class="std">
+      <li>
+        <bdi class="num">ISO 13374-1:2003</bdi>
+        <div class="body"><h3>مراقبة حالة المعدات وتشخيصها: معالجة البيانات وعرضها</h3>
+        <p>كيف تُعالَج قراءة المعدة وتُعرض. النظام يفصل المعالجة عن العرض، وكل إجابة تحمل القراءات التي استندت إليها.</p></div>
+        <span class="no">لا مطابقة معلنة</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 55000:2024</bdi>
+        <div class="body"><h3>إدارة الأصول: المصطلحات والمبادئ</h3>
+        <p>الأصول هنا كيانات قائمة بذاتها، بعلاقاتها: موقع، خط أو خلية، أصل، مستشعر. هذه البنية ما تحتاجه محادثة إدارة الأصول.</p></div>
+        <span class="no">لا تقييم مواءمة</span>
+      </li>
+      <li>
+        <bdi class="num">IEC 62443</bdi>
+        <div class="body"><h3>سلسلة تأمين أنظمة التحكم الصناعي عبر دورة حياتها</h3>
+        <p>المنتج للقراءة فقط: لا مسار تحكم، ولا طريق إلى مُشغّل، وكل مسودة تحتاج اعتماد شخص معروف الدور، وسجل التدقيق سلسلة تجزئة مفتاحها خارج الشيفرة.</p></div>
+        <span class="no">لا شهادة أمنية</span>
+      </li>
+      <li>
+        <bdi class="num">OPC UA · IEC 62541</bdi>
+        <div class="body"><h3>تبادل معلومات التشغيل بين أنظمة المصنع</h3>
+        <p>مذكورة كواجهة يُقرأ منها الخط عند التركيب. لا يوجد عميل لهذه الواجهة في هذا المستودع، ولم تُقرأ إشارة واحدة من خادم.</p></div>
+        <span class="no">غير منفَّذ بعد</span>
+      </li>
+      <li>
+        <bdi class="num">ISO 20816-1:2026</bdi>
+        <div class="body"><h3>قياس اهتزاز المعدات وتقييمه</h3>
+        <p>القيم 7.0 مم/ث و75 °م على الموقع التجريبي قيم عرض توضيحية، وليست حدود المناطق في هذا المعيار. حدود كل معدة تُضبط عند التركيب، بمعرفة من يملك المعدة.</p></div>
+        <span class="no">القيم توضيحية</span>
+      </li>
+    </ol>
+    <p class="lead" style="margin-top:22px">حدّان يظهران في هذا القسم كما هما: لا عميل للواجهة موجود، وقيم العتبة في العرض توضيحية لا معيارية.</p>
+  </div>
+</section>
+
+<section id="architecture">
   <div class="wrap">
     <h2 data-reveal="mask">المعمارية في سطر واحد <small><bdi>One door in</bdi></small></h2>
     <p class="lead" data-reveal>كل سطح في المنتج يسأل عبر باب واحد: النطاق، ثم الأدلة، ثم المدقق، ثم إجابة أو امتناع، ثم السجل. لا يستطيع سطح أن يقرأ النموذج أو سجل الحوادث من حول ذلك الباب.</p>
@@ -495,7 +577,7 @@
     <p class="lead" data-reveal>اللوحة تعمل على بيانات محاكاة كاملة: كل نتيجة تحمل دليلها، وكل مسودة تنتظر شخصاً باسمه قبل أي تنفيذ. لا يوجد جهاز ولا موقع ولا عميل متصل.</p>
     <img class="console-shot shot-ar" src="../brand/console-ar.png" alt="لوحة العمليات (محاكاة)">
     <img class="console-shot shot-en" src="../brand/console-en.png" alt="Operations console (simulation)">
-    <p class="lead" style="margin-top:18px">اللوحة الحية متاحة عند الطلب.</p>
+    <p class="lead" style="margin-top:18px">اللوحة الحية متاحة عند الطلب عبر بوابة التحكيم.</p>
   </div>
 </section>
 
