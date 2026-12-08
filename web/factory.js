@@ -350,16 +350,20 @@ function svgEl(tag, attrs) {
 function seeded(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
-function personSpot(person, tick) {
+function personSpot(person, tick, index, count) {
   const plan = PLAN[person.zone];
   if (!plan) return null;
   const h = seeded(person.id);
-  const drift = Math.sin((tick + (h % 19)) / 2.7) * (plan.w / 9);
-  const drift2 = Math.cos((tick + (h % 29)) / 3.3) * (plan.h / 11);
-  return {
-    x: clamp(plan.x + 24 + (h % Math.max(24, plan.w - 76)) + drift, plan.x + 16, plan.x + plan.w - 16),
-    y: clamp(plan.y + 52 + ((h >> 5) % Math.max(24, plan.h - 108)) + drift2, plan.y + 44, plan.y + plan.h - 44),
-  };
+  // a slot per person so two people in one zone never hide each other, then a small drift with the tick
+  const cols = Math.max(1, Math.min(3, Math.ceil(Math.sqrt(Math.max(1, count)))));
+  const rows = Math.max(1, Math.ceil(count / cols));
+  const cw = (plan.w - 32) / cols;
+  const ch = (plan.h - 104) / rows;
+  const col = index % cols;
+  const row = Math.floor(index / cols);
+  const drift = Math.sin((tick + (h % 19)) / 2.7) * Math.min(10, cw / 6);
+  const drift2 = Math.cos((tick + (h % 29)) / 3.3) * Math.min(8, ch / 6);
+  return { x: plan.x + 16 + cw * (col + 0.5) + drift, y: plan.y + 52 + ch * (row + 0.5) + drift2 };
 }
 
 function renderMap(state) {
@@ -414,9 +418,12 @@ function renderMap(state) {
     });
   }
 
-  for (const p of onSite) {
-    const spot = personSpot(p, tick);
-    if (!spot) continue;
+  const byZonePeople = {};
+  for (const p of onSite) { (byZonePeople[p.zone] = byZonePeople[p.zone] || []).push(p); }
+  for (const list of Object.values(byZonePeople)) {
+    list.forEach((p, i) => {
+    const spot = personSpot(p, tick, i, list.length);
+    if (!spot) return;
     const g = svgEl('g', { class: 'person' + (chosenPerson === p.id ? ' chosen' : ''), tabindex: '0', role: 'button',
       'aria-label': p.id + ', ' + (p.name || '') + ', in ' + (p.zone || '') + ', ' + (p.activity || '') });
     g.append(svgEl('circle', { cx: spot.x, cy: spot.y, r: 9 }));
@@ -427,6 +434,7 @@ function renderMap(state) {
     g.addEventListener('click', pick);
     g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
     svg.append(g);
+    });
   }
 
   const roster = state.roster || {};
@@ -463,18 +471,21 @@ function renderPersonPanel(state) {
   body.textContent = '';
   const zone = (state.zones || []).find((z) => z.id === p.zone) || {};
   body.append(el('h3', null, (p.name || p.id) + ' · ' + (p.role || 'person')));
-  body.append(el('div', 'pp-id', p.id + ' · shift ' + (p.shift || '—') + ' · tag ' + (p.wearable || '—')));
+  const tag = p.device || p.wearable || null;
+  body.append(el('div', 'pp-id', p.id + ' · shift ' + (p.shift || '—') + ' · tag ' + (tag || '—')));
   body.append(ppRow('Where', (zone.en || p.zone || 'off site') + ' (' + (p.zone || 'off site') + ')'));
-  body.append(ppRow('Since', p.since ? clock(p.since) + ' · ' + Math.round(p.time_in_zone_s) + ' s in this zone' : 'not on site'));
+  const sinceIso = p.since || (p.present && state.timestamp
+    ? new Date(new Date(state.timestamp).getTime() - (p.time_in_zone_s || 0) * 1000).toISOString() : null);
+  body.append(ppRow('Since', sinceIso ? clock(sinceIso) + ' · ' + Math.round(p.time_in_zone_s || 0) + ' s in this zone' : 'not on site'));
   body.append(ppRow('Doing', p.activity || '—'));
   body.append(ppRow('Movement', String(p.movement_m ?? '—') + ' m', true));
   body.append(ppRow('Attention signal', String(p.attention_pct ?? '—') + ' %', true));
   body.append(ppRow('Fatigue signal', String(p.fatigue_signal_pct ?? '—') + ' %', true));
   if (p.distance_to_press_m != null) body.append(ppRow('Distance to press', String(p.distance_to_press_m) + ' m', true));
-  const row = (state.telemetry || []).find((t) => t.source_id === p.wearable);
+  const row = (state.telemetry || []).find((t) => t.source_id === tag);
   const src = el('p', 'pp-src');
   src.append(document.createTextNode('Reading behind this: '));
-  src.append(el('b', null, p.wearable || 'no tag'));
+  src.append(el('b', null, tag || 'no tag'));
   src.append(document.createTextNode(row ? ' at ' + clock(row.timestamp) + ', snapshot ' + (state.snapshot_id || '—') : ' sent no row in this snapshot, and an absent reading is not evidence of calm'));
   body.append(src);
   body.append(el('p', 'pp-src', 'Device signals only. No medical conclusion is drawn from them.'));
