@@ -43,7 +43,7 @@
     <p class="sub"><bdi>A context layer for industrial operations</bdi></p>
     <p class="sub">One platform that connects assets, equipment, people and the operational environment into a single context. Its agent executes nothing: it answers from evidence it can cite, refuses when the evidence is not enough, and drafts an action that a named person approves.</p>
     <div class="stats">
-      <div class="stat"><b data-count="200">200</b><span><bdi> unit tests</bdi></span></div>
+      <div class="stat"><b data-count="202">202</b><span><bdi> unit tests</bdi></span></div>
       <div class="stat"><b data-count="15">15</b><span><bdi> adversarial checks</bdi></span></div>
       <div class="stat"><b data-count="0">0</b><span><bdi> execution tools</bdi></span></div>
     </div>
@@ -461,7 +461,7 @@
     <p class="lead" data-reveal>The figures are produced by one gate command of eighteen steps, and it has passed twice from a cold start. Every number here comes from the gate's output, not from an estimate.</p>
     <div class="proof-grid" data-stagger>
       <div class="prow"><b>18 / 18</b><span>gate steps passed</span></div>
-      <div class="prow"><b>200 / 200</b><span>unit tests</span></div>
+      <div class="prow"><b>202 / 202</b><span>unit tests</span></div>
       <div class="prow"><b>6 / 6</b><span>scenario acceptance checks</span></div>
       <div class="prow"><b>16 / 16</b><span>API checks (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>adversarial security checks</span></div>
@@ -471,6 +471,19 @@
     </div>
     <p class="lead" style="margin-top:22px">What this table does not say: there is no device, no connection to a factory, no trained predictive model, and no customer. The table measures the software and its limits, not predictive accuracy and not savings.</p>
     <a class="btn primary" href="#console">Open the operations console and test the refusal yourself</a>
+  </div>
+</section>
+
+<section class="soft" id="architecture">
+  <div class="wrap">
+    <h2 data-reveal="mask">The architecture in one line <small><bdi>One door in</bdi></small></h2>
+    <p class="lead" data-reveal>Every surface in the product asks through one door: scope, then evidence, then the validator, then an answer or an abstention, then the record. No surface can read the site model or the incident record around that door.</p>
+    <div class="proof-grid" data-stagger>
+      <div class="prow"><b><span data-route-count="routes">22</span></b><span>routes the app registers</span></div>
+      <div class="prow"><b><span data-route-count="direct">3</span></b><span>of them touch an organ directly</span></div>
+      <div class="prow"><b>1</b><span>one door for the question and the record</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">The three routes left are deliberate and stated: the demo controls that change synthetic state, and the sign-in that reaches the approval gate. The operations console reads the plant, the audit chain and the incident record through that same door.</p>
   </div>
 </section>
 

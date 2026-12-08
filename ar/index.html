@@ -42,7 +42,7 @@
     <p class="sub"><bdi>A context layer for industrial operations</bdi></p>
     <p class="sub">منصة واحدة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد. والوكيل فيها لا ينفّذ شيئاً: يجيب من دليل يستطيع ذكره، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور.</p>
     <div class="stats">
-      <div class="stat"><b data-count="200">200</b><span>اختبار وحدة ناجح ·<bdi> unit tests</bdi></span></div>
+      <div class="stat"><b data-count="202">202</b><span>اختبار وحدة ناجح ·<bdi> unit tests</bdi></span></div>
       <div class="stat"><b data-count="15">15</b><span>فحصاً أمنياً عدائياً ·<bdi> adversarial checks</bdi></span></div>
       <div class="stat"><b data-count="0">0</b><span>أدوات تنفيذ بيد الوكيل ·<bdi> execution tools</bdi></span></div>
     </div>
@@ -463,7 +463,7 @@
     <p class="lead" data-reveal>الأرقام تُنتَج ببوابة واحدة من ثماني عشرة خطوة، وقد مرّت مرتين من بداية باردة. كل رقم هنا مأخوذ من مخرج البوابة لا من تقدير.</p>
     <div class="proof-grid" data-stagger>
       <div class="prow"><b>18 / 18</b><span>خطوة بوابة ناجحة</span></div>
-      <div class="prow"><b>200 / 200</b><span>اختبار وحدة</span></div>
+      <div class="prow"><b>202 / 202</b><span>اختبار وحدة</span></div>
       <div class="prow"><b>6 / 6</b><span>فحص قبول للسيناريوهات</span></div>
       <div class="prow"><b>16 / 16</b><span>فحص واجهة برمجية (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>فحص أمني عدائي</span></div>
@@ -473,6 +473,19 @@
     </div>
     <p class="lead" style="margin-top:22px">ما لا يقوله هذا الجدول: لا يوجد جهاز، ولا اتصال بمصنع، ولا نموذج تنبؤ مدرَّب، ولا عميل. الجدول يقيس البرمجية وحدودها، لا دقة تنبؤية ولا وفورات.</p>
     <a class="btn primary" href="#console">افتح لوحة العمليات واختبر الرفض بنفسك</a>
+  </div>
+</section>
+
+<section class="soft" id="architecture">
+  <div class="wrap">
+    <h2 data-reveal="mask">المعمارية في سطر واحد <small><bdi>One door in</bdi></small></h2>
+    <p class="lead" data-reveal>كل سطح في المنتج يسأل عبر باب واحد: النطاق، ثم الأدلة، ثم المدقق، ثم إجابة أو امتناع، ثم السجل. لا يستطيع سطح أن يقرأ النموذج أو سجل الحوادث من حول ذلك الباب.</p>
+    <div class="proof-grid" data-stagger>
+      <div class="prow"><b><span data-route-count="routes">22</span></b><span>مساراً يسجّلها التطبيق</span></div>
+      <div class="prow"><b><span data-route-count="direct">3</span></b><span>منها يلمس عضواً مباشرة</span></div>
+      <div class="prow"><b>1</b><span>باب واحد للسؤال والسجل</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">المسارات الثلاثة الباقية مقصودة ومعلنة: التحكم في العرض التوضيحي الذي يغيّر حالة اصطناعية، وتسجيل الدخول إلى بوابة الاعتماد. ولوحة العمليات تقرأ حالة المصنع وسلسلة الاعتماد وسجل الحوادث عبر الباب نفسه.</p>
   </div>
 </section>
 
