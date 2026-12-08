@@ -148,3 +148,5 @@ button:disabled{opacity:.5;cursor:default}
 .hero-line-en{font-size:15px;line-height:1.5;max-width:900px;margin:0 0 14px;color:#93a1b5}
 .demo-row{flex-wrap:wrap;gap:10px;margin-top:12px}
 .demo{font-size:13.5px}
+
+.recordlink{display:inline-block;margin-top:10px;font-size:12px;color:#c9b6ff;text-decoration:none;border-bottom:1px solid rgba(90,26,234,.6)}

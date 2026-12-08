@@ -378,5 +378,17 @@
   "مين أقرب معدة لعطل؟": "Which machine is closest to a fault?",
   "فين التعارض؟": "Where is the disagreement?",
   "أعمل إيه بعد كده وليه؟": "What should I do next, and why?",
-  "لا شيء هنا يشغّل أو يوقف معدة. كل الأرقام محاكاة، والوكيل يقول ذلك في كل جواب. المضيف التجريبي: ciraxai.pythonanywhere.com": "Nothing here starts or stops a machine. Every number is simulated, and the agent says so in every answer. Test host: ciraxai.pythonanywhere.com"
+  "لا شيء هنا يشغّل أو يوقف معدة. كل الأرقام محاكاة، والوكيل يقول ذلك في كل جواب. المضيف التجريبي: ciraxai.pythonanywhere.com": "Nothing here starts or stops a machine. Every number is simulated, and the agent says so in every answer. Test host: ciraxai.pythonanywhere.com",
+  "CIRA X AI — وكيل يقرأ مصنعك ويقول لك ما الذي يستحق انتباهك": "CIRA X AI — an agent that reads your plant and tells you what deserves your attention",
+  "مصنعك يرسل قراءة كل ثانية. الوكيل يقول لك ما الذي يستحق انتباهك الآن، ومن أي جهاز جاء الرقم وفي أي وقت، ويتوقف إذا لم يكفِ الدليل.": "Your plant sends a reading every second. The agent tells you what deserves your attention now, which device the number came from and when, and stops when the evidence is not enough.",
+  "اكتب سؤالك بالعربي، واقرأ الجواب مع القراءة والجهاز والوقت الذي جاءت منه. لا شيء يُنفَّذ من هنا: كل ما يقترحه الوكيل مسودة ينتظر شخصاً باسمه. وهذا المصنع محاكاة كاملة، لا جهاز ولا موقع متصل.": "Type your question in Arabic and read the answer with the reading, the device and the time it came from. Nothing is executed from here: every proposal is a draft waiting for a named person. This plant is a full simulation, no device and no site connected.",
+  "بالمصطلح المفهوم: «الفحص» قراءة آلية لكل قراءة قبل استخدامها، و«كيان» معدة أو حساس أو شخص أو أصل في المصنع، و«التوقف عن الإجابة» أن يمتنع الوكيل بدل أن يخمّن.": "In plain words: \"the check\" is an automatic read of every reading before it is used, \"entity\" is a machine, a sensor, a person or an asset in the plant, and \"stopping the answer\" is the agent refusing instead of guessing.",
+  "فحوص توقف الجواب قبل أن يُقال": "checks that stop an answer before it is given",
+  "فحص آلي يعمل قبل كل نشر": "automated checks that run before every release",
+  "سؤال واحد، طريق واحد: ما يقوله الوكيل في المحادثة هو ما يقوله في اللوحة": "One question, one road: what the agent says in the chat is what it says on the console",
+  "كل سؤال يمشي في الطريق نفسه: هل هو عن المصنع؟ ثم ما القراءات؟ ثم هل تصلح؟ ثم جواب أو توقف. ثم يُكتب في السجل. لا شاشة في المنتج لها قاعدة خاصة بها.": "Every question takes the same road: is it about this plant? then what are the readings? then are they usable? then an answer or a stop. Then it is written to the record. No screen in the product has a rule of its own.",
+  "قبل أن يجيب، يفحص القراءة ويسمّي المشكلة باسمها": "Before it answers, it checks the reading and names the problem",
+  "تسعة عيوب محتملة في القراءة تُفحص قبل أي تحليل: خمسة منها توقف الجواب، وأربعة تُوسم وتُذكر معه. لا يُطلب من المشرف أن يثق بلا اسم.": "Nine possible faults in a reading are checked before any analysis: five stop the answer, four are labelled and named beside it. Nobody is asked to trust without a name.",
+  "مصنعك يرسل قراءة كل ثانية.": "Your plant sends a reading every second.",
+  "الوكيل يقول لك ما الذي يستحق انتباهك الآن، ومن أي جهاز جاء الرقم وفي أي وقت، ويتوقف إذا لم يكفِ الدليل.": "The agent tells you what deserves your attention now, which device the number came from and when, and stops when the evidence is not enough."
 }

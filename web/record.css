@@ -1,0 +1,64 @@
+/* The record page keeps the same identity as the console: dark ground, one accent, mono for anything
+   a plant would quote (ids, devices, digests). Nothing decorative, because the page is evidence. */
+:root{
+  --ink:#0a0d14; --paper:#ffffff; --muted:#5b6572; --line:#e3e7ee; --soft:#f6f8fb;
+  --blue:#1b33df; --deep:#07128f; --violet:#5a1aea; --cyan:#3d95f7;
+  --amber:#b4690e; --red:#b42318; --ok:#0f7b4f;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#05070c;color:#e9edf5;font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header.top{border-bottom:1px solid rgba(255,255,255,.09);background:#05070c;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:66px;flex-wrap:wrap}
+header.top img{width:34px;height:34px}
+.brand b{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:10.5px;letter-spacing:.18em;color:#8c98ab;margin-top:2px}
+.spacer{flex:1}
+.badge{font-size:11px;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#cfd8e6;text-decoration:none}
+.badge.sim{border-color:rgba(61,149,247,.5);color:#9ec8ff}
+.badge.link{border-color:rgba(90,26,234,.6);color:#c9b6ff}
+main{padding:26px 0 70px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:#93a1b5;margin:0 0 12px;font-weight:600}
+h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93a1b5;margin:18px 0 8px;font-weight:600}
+.sub{color:#9aa7ba;margin:0 0 4px;font-size:12px}
+.lead{font-size:15px;line-height:1.6;color:#cfd8e6;margin:8px 0 18px;max-width:900px}
+.head{display:flex;align-items:flex-start;gap:16px;justify-content:space-between;margin:8px 0 16px}
+.head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.q{margin:0 0 10px;padding:16px 18px;border-inline-start:3px solid var(--violet);background:rgba(90,26,234,.10);
+   border-radius:0 12px 12px 0;font-size:22px;line-height:1.4;font-weight:600}
+[dir="rtl"] .q{border-radius:12px 0 0 12px}
+.panel{background:#0b0f18;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:18px;margin:0 0 16px}
+.verdict{font-size:17px;margin:0 0 8px}
+.answer{white-space:pre-wrap;font-size:15px;line-height:1.65;color:#e9edf5;background:rgba(61,149,247,.07);
+        border:1px solid rgba(61,149,247,.22);border-radius:12px;padding:14px}
+.mono{font-family:var(--mono);font-size:12px}
+.small{font-size:12px;line-height:1.6}
+.muted{color:#93a1b5}
+.tz{color:#6f7c90;font-family:var(--mono);font-size:10.5px;margin-inline-start:6px}
+table.t{width:100%;border-collapse:collapse;margin-top:6px}
+table.t th{text-align:start;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8c98ab;
+           font-weight:600;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+table.t td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+table.t td.v{color:#9ec8ff;font-weight:650}
+.pill{display:inline-block;font-size:11px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;border:1px solid}
+.pill.ok{color:#7ee2b0;border-color:rgba(15,123,79,.6);background:rgba(15,123,79,.14)}
+.pill.stop{color:#ffb4a8;border-color:rgba(180,35,24,.6);background:rgba(180,35,24,.14)}
+.road{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.road li{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.road li.ok{border-color:rgba(15,123,79,.35)}
+.road li.stop{border-color:rgba(180,35,24,.45);background:rgba(180,35,24,.07)}
+.row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.reason{color:#ffb4a8}
+.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.list a{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;text-decoration:none;padding:12px 14px;
+        border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#0b0f18}
+.list a:hover{border-color:rgba(90,26,234,.55)}
+.qline{font-size:15px;flex:1;min-width:220px}
+@media (max-width:720px){
+  h1{font-size:22px}
+  .q{font-size:17px}
+  .head{flex-direction:column}
+}

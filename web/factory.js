@@ -195,6 +195,16 @@ function deviceFor(metric) {
   return t ? t.source_id : '';
 }
 
+function recordHref(id) {
+  const lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  return '/record?lang=' + lang + '&id=' + encodeURIComponent(id || '');
+}
+function recordAnchor(id) {
+  const a = el('a', 'recordlink', 'the record of this question · سجل هذا السؤال');
+  a.href = recordHref(id);
+  return a;
+}
+
 function renderAnswer(d) {
   const box = $('#answer'); box.textContent = '';
   const card = el('div', 'answer ' + (d.abstained ? 'refused' : 'ok'));
@@ -223,6 +233,7 @@ function renderAnswer(d) {
     card.append(el('div', 'lbl', 'What would settle it'));
     card.append(el('div', 'rule', ab.what_would_help || 'reconcile the two sources'));
     card.append(el('div', 'foot', 'Nothing was drafted. No action was taken. The pair of readings varies per run. trace ' + (d.trace_id || '') + ' · incident ' + (d.incident_id || '')));
+    if (d.incident_id) card.append(recordAnchor(d.incident_id));
     box.append(card);
     return;
   }
@@ -271,6 +282,7 @@ function renderAnswer(d) {
     card.append(ul3);
   }
   card.append(el('div', 'foot', (d.guardrail || 'Nothing here can start, stop or change a machine.') + ' · trace ' + (d.trace_id || '') + ' · incident ' + (d.incident_id || '')));
+  if (d.incident_id) card.append(recordAnchor(d.incident_id));
   box.append(card);
 }
 

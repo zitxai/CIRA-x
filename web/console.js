@@ -258,7 +258,7 @@ async function ask() {
         : '<span class="chip ok"><bdi>answered from evidence</bdi> · جواب من الأدلة</span>'}
       <span class="chip"><bdi>${(result.steps || []).length} gated steps</bdi> · خطوات</span>
       <span class="chip"><bdi>${(result.citations || []).length} citations</bdi> · مصادر</span>
-      <span class="chip"><bdi>incident ${esc(incident.id || "")}</bdi></span>
+      <a class="chip" target="_blank" rel="noopener" href="/record?lang=ar&id=${encodeURIComponent(incident.id || "")}"><bdi>سجل السؤال · the record of this question</bdi></a>
     </div>
     <table style="margin-top:10px">
       <thead><tr><th>#</th><th>الأداة ·<bdi> tool</bdi></th><th>الحكم ·<bdi> verdict</bdi></th><th><bdi>why</bdi></th></tr></thead>
@@ -275,7 +275,7 @@ async function loadIncidents() {
   const rows = (data.incidents || []).map(i => `
     <tr>
       <td class="small muted">${esc((i.created_at || "").replace("T", " ").slice(0, 19))}</td>
-      <td class="small">${bdi((i.question || "").slice(0, 90))}</td>
+      <td class="small"><a target="_blank" rel="noopener" href="/record?lang=ar&id=${encodeURIComponent(i.id || "")}">${bdi((i.question || "").slice(0, 90))}</a></td>
       <td class="small">${i.abstained ? '<span class="chip bad"><bdi>abstained</bdi></span>'
                                      : '<span class="chip ok"><bdi>answered</bdi></span>'}</td>
       <td class="small">${esc(i.decision || "pending")}${i.decided_by ? ` · ${esc(i.decided_by)}` : ""}</td>
