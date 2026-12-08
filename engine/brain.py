@@ -23,6 +23,7 @@ Three doors exist, and each one closes the same way:
 """
 from __future__ import annotations
 
+import time
 from typing import Any
 
 from engine.abstention import guard, guard_answer
@@ -33,9 +34,20 @@ from engine.lang import detect
 from engine.planner import PlanGate, unsafe_answer
 from engine.scope import in_scope, refusal
 from engine.task_engine import TaskEngine
+from engine.value import METER
 
 
 class Brain:
+    # The five question groups the people layer answers, asked once on this host so the two measured
+    # numbers exist from the first page load instead of reading zero until someone happens to ask.
+    SELF_CHECK = (
+        "Where are the workers, and how many are in each zone?",
+        "What are they doing right now?",
+        "Machine status: which are running, the vibration readings, where is the danger?",
+        "Who is on shift now, who is missing, where have people moved?",
+        "What is the physical state of the worker on the press cell, and what is the device reading?",
+    )
+
     def __init__(self, tasks: TaskEngine, incidents: IncidentStore, planner=None,
                  agent=None, audit=None) -> None:
         self.tasks = tasks
@@ -43,9 +55,11 @@ class Brain:
         self.planner = planner
         self.agent = agent
         self.audit = audit
+        self._self_checked = False
 
     def answer(self, question: str, *, surface: str, entity_id: str | None = None) -> dict[str, Any]:
         """Answer one question and record it. The only supported way in."""
+        t0 = time.perf_counter()
         question = (question or "").strip()
         allowed, why = in_scope(question)
         if not allowed:
@@ -65,10 +79,12 @@ class Brain:
             result["surface"] = surface
         incident = self.incidents.record(result, self.tasks.simulator.snapshot(),
                                          self.tasks.simulator.site_model())
+        self._meter(result, t0, surface)
         return {"result": result, "incident": incident, "simulation_only": True}
 
     def chat(self, question: str, *, surface: str = "chat") -> dict[str, Any]:
         """Answer one turn of conversation, guarded, in the asker's language, and record it."""
+        t0 = time.perf_counter()
         question = (question or "").strip()[:1200]
         language = detect(question)
         allowed, why = in_scope(question)
@@ -81,11 +97,13 @@ class Brain:
             incident = self.incidents.record(result, self.tasks.simulator.snapshot(),
                                              self.tasks.simulator.site_model())
             result["incident_id"] = incident.get("id")
+            self._meter(result, t0, surface)
             return {"result": result, "incident": incident, "simulation_only": True}
         if self.agent is None:
             raise RuntimeError("the brain has no agent wired; chat() cannot run")
         snapshot = self.tasks.simulator.snapshot()
-        result = localize_answer(guard_answer(self.agent.answer(question), snapshot.get("quality")),
+        result = localize_answer(guard_answer(self.agent.answer(question, language=language),
+                                              snapshot.get("quality")),
                                  language)
         result["language"] = language
         result["question"] = question
@@ -96,7 +114,31 @@ class Brain:
         result["surface"] = surface
         incident = self.incidents.record(result, snapshot, self.tasks.simulator.site_model())
         result["incident_id"] = incident.get("id")
+        self._meter(result, t0, surface)
         return {"result": result, "incident": incident, "simulation_only": True}
+
+    @staticmethod
+    def _meter(result: dict[str, Any], t0: float, surface: str) -> None:
+        """Record one answered question: how long it took, and whether the answer names evidence."""
+        METER.record(surface=surface, language=str(result.get("language") or "en"),
+                     elapsed_ms=(time.perf_counter() - t0) * 1000,
+                     evidence_count=len(result.get("evidence") or []),
+                     refused=bool(result.get("abstained") or result.get("answer_refused")
+                                  or result.get("mode") == "out-of-scope"),
+                     intent=result.get("intent"))
+
+    def value(self) -> dict[str, Any]:
+        """The two numbers, measured on this host. The five groups are asked once so they are real."""
+        if not self._self_checked and self.agent is not None:
+            self._self_checked = True
+            for question in self.SELF_CHECK:
+                try:
+                    self.chat(question, surface="self-check")
+                except Exception:  # a self-check must never stop the page from opening
+                    continue
+        return {**METER.summary(),
+                "source": "measured on this host by the same chat path this page uses",
+                "groups": list(self.SELF_CHECK), "simulation_only": True}
 
     def reason(self, question: str, *, surface: str, allow_model: bool = True) -> dict[str, Any]:
         """Answer through the planner, which is the model-facing path. Same door, different organ.

@@ -89,6 +89,8 @@ function render(state) {
     z.append(box);
   }
 
+  renderMap(state);
+
   const env = state.environment || {};
   const e = $('#env'); e.textContent = '';
   for (const [k, v] of Object.entries(env)) {
@@ -117,6 +119,25 @@ function render(state) {
   }
   for (const row of fresh.reverse()) feed.prepend(row);
   while (feed.children.length > 60) feed.lastChild.remove();
+}
+
+async function renderMeasure() {
+  try {
+    const r = await fetch('/api/value', { cache: 'no-store' });
+    if (!r.ok) return;
+    const v = await r.json();
+    const med = $('#m-median'), noev = $('#m-noev');
+    if (!med || !noev || !v.measured) return;
+    med.textContent = String(v.median_ms);
+    $('#m-median-sub').textContent = 'median of ' + v.with_evidence + ' answers that named evidence · slowest ' +
+      v.slowest_ms + ' ms · fastest ' + v.fastest_ms + ' ms · p90 ' + v.p90_ms + ' ms';
+    noev.textContent = String(v.without_evidence);
+    $('#m-noev-of').textContent = ' of ' + v.measured + ' answers';
+    $('#m-noev-sub').textContent = v.without_evidence === 0
+      ? 'every answer on this host named the reading behind it'
+      : (v.without_evidence + ' of ' + v.measured + ' answered without a reading, ' + v.refusals +
+         ' of them a refusal that says why');
+  } catch (err) { /* the page keeps the last measurement */ }
 }
 
 async function poll() {
@@ -212,6 +233,7 @@ function renderAnswer(d) {
 
 async function askPayload(text) {
   const r = await fetch('/api/agent/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) });
+  renderMeasure();
   return r.json();
 }
 
@@ -305,3 +327,155 @@ setInterval(poll, 2000);
 const params = new URLSearchParams(location.search);
 const autoAsk = params.get('q');
 if (autoAsk) { $('#q').value = autoAsk; setTimeout(() => ask(autoAsk), 900); }
+
+
+// ---- The site from above -------------------------------------------------------------------
+// One dot per person on site, drawn from the same snapshot the cards read. Positions are seeded
+// from the person's id and drift with the tick, so a dot visibly moves when the plant moves.
+const PLAN = {
+  'ENGINE-ROOM': { x: 18, y: 14, w: 250, h: 190, label: 'Engine room' },
+  'LINE-A': { x: 286, y: 14, w: 392, h: 190, label: 'Line A' },
+  'PACKING': { x: 696, y: 14, w: 186, h: 190, label: 'Packing' },
+  'BREAK-ROOM': { x: 18, y: 232, w: 250, h: 224, label: 'Break room' },
+  'CONTROL-ROOM': { x: 696, y: 232, w: 186, h: 224, label: 'Control room' },
+};
+const MACHINE_ZONE = { 'LINE-A': 'LINE-A', 'LINE-B': 'PACKING', 'UTILITIES': 'ENGINE-ROOM' };
+let chosenPerson = null;
+
+function svgEl(tag, attrs) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  return n;
+}
+function seeded(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function personSpot(person, tick) {
+  const plan = PLAN[person.zone];
+  if (!plan) return null;
+  const h = seeded(person.id);
+  const drift = Math.sin((tick + (h % 19)) / 2.7) * (plan.w / 9);
+  const drift2 = Math.cos((tick + (h % 29)) / 3.3) * (plan.h / 11);
+  return {
+    x: clamp(plan.x + 24 + (h % Math.max(24, plan.w - 76)) + drift, plan.x + 16, plan.x + plan.w - 16),
+    y: clamp(plan.y + 52 + ((h >> 5) % Math.max(24, plan.h - 108)) + drift2, plan.y + 44, plan.y + plan.h - 44),
+  };
+}
+
+function renderMap(state) {
+  const svg = $('#map');
+  if (!svg) return;
+  const tick = Number(state.tick ?? 0);
+  const people = state.workforce || [];
+  const onSite = people.filter((p) => p.present);
+  const machines = state.machines || [];
+  const alerts = state.alerts || [];
+  const dangerZones = new Set();
+  for (const a of alerts) {
+    const m = machines.find((x) => x.id === a.entity_id);
+    const z = m ? MACHINE_ZONE[m.line] : null;
+    if (z) dangerZones.add(z);
+  }
+  svg.textContent = '';
+  for (const [id, plan] of Object.entries(PLAN)) {
+    const zone = (state.zones || []).find((z) => z.id === id) || { count: 0 };
+    const rect = svgEl('rect', { x: plan.x, y: plan.y, width: plan.w, height: plan.h, class: 'zrect' + (dangerZones.has(id) ? ' danger' : '') });
+    svg.append(rect);
+    const name = svgEl('text', { x: plan.x + 14, y: plan.y + 26, class: 'zname' });
+    name.textContent = plan.label;
+    svg.append(name);
+    const count = svgEl('text', { x: plan.x + plan.w - 14, y: plan.y + 26, class: 'zcount', 'text-anchor': 'end' });
+    count.textContent = zone.count + (zone.count === 1 ? ' person' : ' people');
+    svg.append(count);
+  }
+  const walk = svgEl('rect', { x: 286, y: 232, width: 392, height: 224, class: 'walk', rx: 10 });
+  svg.append(walk);
+  const walkLabel = svgEl('text', { x: 482, y: 350, class: 'walk-label', 'text-anchor': 'middle' });
+  walkLabel.textContent = 'WALKWAY';
+  svg.append(walkLabel);
+
+  const byZone = {};
+  for (const m of machines) {
+    const z = MACHINE_ZONE[m.line];
+    if (!z || !PLAN[z]) continue;
+    (byZone[z] = byZone[z] || []).push(m);
+  }
+  for (const [zoneId, list] of Object.entries(byZone)) {
+    const plan = PLAN[zoneId];
+    list.forEach((m, i) => {
+      const w = Math.min(96, (plan.w - 28) / list.length - 8);
+      const x = plan.x + 14 + i * ((plan.w - 28) / list.length);
+      const y = plan.y + plan.h - 54;
+      const over = m.thresholds && m.vibration_mm_s != null && m.vibration_mm_s > m.thresholds.vibration_mm_s;
+      svg.append(svgEl('rect', { x, y, width: w, height: 30, class: 'mach' + (over ? ' warn' : ''), rx: 5 }));
+      const label = svgEl('text', { x: x + 7, y: y + 19, class: 'mach-label' });
+      label.textContent = m.id;
+      svg.append(label);
+    });
+  }
+
+  for (const p of onSite) {
+    const spot = personSpot(p, tick);
+    if (!spot) continue;
+    const g = svgEl('g', { class: 'person' + (chosenPerson === p.id ? ' chosen' : ''), tabindex: '0', role: 'button',
+      'aria-label': p.id + ', ' + (p.name || '') + ', in ' + (p.zone || '') + ', ' + (p.activity || '') });
+    g.append(svgEl('circle', { cx: spot.x, cy: spot.y, r: 9 }));
+    const label = svgEl('text', { x: spot.x, y: spot.y + 24, class: 'person-label', 'text-anchor': 'middle' });
+    label.textContent = p.id.replace('WORKER-', 'W');
+    g.append(label);
+    const pick = () => { chosenPerson = p.id; renderMap(last || state); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    svg.append(g);
+  }
+
+  const roster = state.roster || {};
+  const missing = (roster.missing || []).map((id) => {
+    const p = people.find((x) => x.id === id);
+    return p ? id + ' (' + (p.name || '') + ')' : id;
+  });
+  const rosterLine = $('#map-roster');
+  if (rosterLine) {
+    rosterLine.textContent = 'On site ' + (roster.on_site ?? onSite.length) + ' of ' + people.length +
+      ' · shift A ' + ((roster.shift_a || []).length) + ' · shift B ' + ((roster.shift_b || []).length) +
+      (missing.length ? ' · off site: ' + missing.join(', ') : '') +
+      ' · drawn at tick ' + tick + ', ' + clock(state.timestamp);
+  }
+  renderPersonPanel(state);
+}
+
+function ppRow(k, v, mono) {
+  const row = el('div', 'pp-row');
+  row.append(el('span', 'pp-k', k));
+  const val = el('span', 'pp-v');
+  if (mono) val.append(el('b', null, v)); else val.textContent = v;
+  row.append(val);
+  return row;
+}
+
+function renderPersonPanel(state) {
+  const body = $('#pp-body');
+  const empty = $('#pp-empty');
+  if (!body || !empty) return;
+  const p = (state.workforce || []).find((x) => x.id === chosenPerson);
+  if (!p) { body.hidden = true; empty.hidden = false; return; }
+  empty.hidden = true; body.hidden = false;
+  body.textContent = '';
+  const zone = (state.zones || []).find((z) => z.id === p.zone) || {};
+  body.append(el('h3', null, (p.name || p.id) + ' · ' + (p.role || 'person')));
+  body.append(el('div', 'pp-id', p.id + ' · shift ' + (p.shift || '—') + ' · tag ' + (p.wearable || '—')));
+  body.append(ppRow('Where', (zone.en || p.zone || 'off site') + ' (' + (p.zone || 'off site') + ')'));
+  body.append(ppRow('Since', p.since ? clock(p.since) + ' · ' + Math.round(p.time_in_zone_s) + ' s in this zone' : 'not on site'));
+  body.append(ppRow('Doing', p.activity || '—'));
+  body.append(ppRow('Movement', String(p.movement_m ?? '—') + ' m', true));
+  body.append(ppRow('Attention signal', String(p.attention_pct ?? '—') + ' %', true));
+  body.append(ppRow('Fatigue signal', String(p.fatigue_signal_pct ?? '—') + ' %', true));
+  if (p.distance_to_press_m != null) body.append(ppRow('Distance to press', String(p.distance_to_press_m) + ' m', true));
+  const row = (state.telemetry || []).find((t) => t.source_id === p.wearable);
+  const src = el('p', 'pp-src');
+  src.append(document.createTextNode('Reading behind this: '));
+  src.append(el('b', null, p.wearable || 'no tag'));
+  src.append(document.createTextNode(row ? ' at ' + clock(row.timestamp) + ', snapshot ' + (state.snapshot_id || '—') : ' sent no row in this snapshot, and an absent reading is not evidence of calm'));
+  body.append(src);
+  body.append(el('p', 'pp-src', 'Device signals only. No medical conclusion is drawn from them.'));
+}

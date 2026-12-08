@@ -30,6 +30,43 @@
   </section>
 
 
+  <section class="panel map-panel">
+    <h2>The site from above, right now</h2>
+    <p class="note map-lead">Five zones, the machines standing in them, and every person on site as one dot. The dots
+      move as the simulation ticks. Choose a person to see who they are, where they are, since when, what they are
+      doing, and the reading behind it.</p>
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 900 470" role="img"
+        aria-label="Top-down plan of the simulated site: five zones, the machines in them, and the people on site"></svg>
+      <aside class="person-panel" id="person-panel" aria-live="polite">
+        <p class="pp-empty" id="pp-empty">No one chosen yet. Choose a dot on the plan.</p>
+        <div id="pp-body" hidden></div>
+      </aside>
+    </div>
+    <p class="note" id="map-roster"></p>
+    <p class="note">Every dot is a person's own tag, and each reading carries the tag's id and the time it was read.
+      They are device signals, not a medical conclusion, and every number is synthetic.</p>
+  </section>
+
+  <section class="panel measure-panel">
+    <h2>What this measures</h2>
+    <p class="note">Two numbers this page measures about itself, on this host, from the questions it has answered
+      since the process started. They are counted, not estimated. The five question groups are asked once when the
+      page opens, so the numbers are already a run rather than a claim.</p>
+    <div class="mwrap">
+      <div class="mcell">
+        <div class="mk">Time from a question to an answer that names its evidence</div>
+        <div class="mv"><span id="m-median">—</span><small> ms</small></div>
+        <div class="ms" id="m-median-sub">reading the measurement…</div>
+      </div>
+      <div class="mcell">
+        <div class="mk">Answers produced without evidence</div>
+        <div class="mv"><span id="m-noev">—</span><small id="m-noev-of"></small></div>
+        <div class="ms" id="m-noev-sub">reading the measurement…</div>
+      </div>
+    </div>
+  </section>
+
   <div class="grid">
     <section class="panel">
       <h2>The site, as a place</h2>

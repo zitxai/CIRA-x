@@ -94,3 +94,46 @@ button:disabled{opacity:.5;cursor:default}
 .verdict .vpair .who{font-size:11px;letter-spacing:.1em;color:#9aa7ba;text-transform:uppercase}
 .verdict .vfoot{margin:12px 0 0;font-size:13.5px;color:#cfd8e6;max-width:980px}
 .verdict .vfoot b{color:#fff}
+
+/* The site from above: the same snapshot the cards below read, drawn as a place. */
+.map-panel{margin:16px 0 18px}
+.map-lead{max-width:900px}
+.map-wrap{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(280px,1fr);gap:16px;margin-top:14px;align-items:start}
+@media (max-width:980px){.map-wrap{grid-template-columns:1fr}}
+#map{width:100%;height:auto;background:#080c13;border:1px solid rgba(255,255,255,.10);border-radius:12px}
+#map .zrect{fill:rgba(255,255,255,.028);stroke:rgba(255,255,255,.16);stroke-width:1.2;rx:8}
+#map .zrect.danger{stroke:#ff6b5e;stroke-width:1.8;fill:rgba(255,107,94,.07)}
+#map .zname{fill:#e9edf5;font:600 15px/1 var(--sans,system-ui);letter-spacing:.02em}
+#map .zcount{fill:#93a1b5;font:500 11px var(--mono,ui-monospace)}
+#map .walk{fill:none;stroke:rgba(255,255,255,.10);stroke-dasharray:5 7}
+#map .walk-label{fill:#6f7c90;font:500 10.5px var(--mono,ui-monospace);letter-spacing:.14em}
+#map .mach{fill:rgba(61,149,247,.16);stroke:rgba(61,149,247,.55);stroke-width:1;rx:5}
+#map .mach.warn{fill:rgba(255,107,94,.20);stroke:#ff6b5e}
+#map .mach-label{fill:#cfd8e6;font:500 10px var(--mono,ui-monospace)}
+#map .person{cursor:pointer;outline:none}
+#map .person circle{fill:#3ddc97;stroke:#062015;stroke-width:1.5}
+#map .person.off{fill:#93a1b5}
+#map .person:focus circle,#map .person:hover circle{stroke:#fff;stroke-width:2.5}
+#map .person.chosen circle{fill:#fff;stroke:#3ddc97;stroke-width:3}
+#map .person-label{fill:#9fe8c8;font:600 9.5px var(--mono,ui-monospace);pointer-events:none}
+.person-panel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;min-height:150px}
+.person-panel .pp-empty{font-size:13.5px;color:#8c98ab;margin:0}
+.person-panel h3{margin:0 0 2px;font-size:15px;color:#fff}
+.person-panel .pp-id{font-family:var(--mono);font-size:11px;color:#93a1b5;letter-spacing:.08em}
+.person-panel .pp-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.person-panel .pp-row:last-child{border-bottom:0}
+.person-panel .pp-k{color:#8c98ab}
+.person-panel .pp-v{color:#e9edf5;text-align:right}
+.person-panel .pp-v b{font-family:var(--mono)}
+.person-panel .pp-src{margin-top:10px;font-size:12px;color:#8c98ab}
+.person-panel .pp-src b{font-family:var(--mono);color:#cfd8e6}
+
+/* The two numbers the demo measures about itself. */
+.measure-panel{margin:0 0 18px}
+.mwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media (max-width:820px){.mwrap{grid-template-columns:1fr}}
+.mcell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px}
+.mcell .mk{font-size:12px;color:#9aa7ba;max-width:420px}
+.mcell .mv{font-family:var(--mono);font-size:34px;color:#fff;margin-top:8px;line-height:1}
+.mcell .mv small{font-size:15px;color:#9aa7ba;margin-left:4px}
+.mcell .ms{margin-top:8px;font-size:12px;color:#8c98ab;font-family:var(--mono)}

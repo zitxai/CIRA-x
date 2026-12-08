@@ -5,6 +5,8 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
+from engine import workforce
+from engine.lang import detect
 from engine.evidence import parse_evidence
 
 
@@ -19,6 +21,7 @@ class CiraXaiAgent:
             "get_entity_relationships": self.tool_get_entity_relationships,
             "get_recent_telemetry": self.tool_get_recent_telemetry,
             "get_active_events": self.tool_get_active_events,
+            "get_workforce_state": self.tool_get_workforce_state,
             "draft_workflow_action": self.tool_draft_workflow_action,
         }
 
@@ -40,6 +43,17 @@ class CiraXaiAgent:
     def tool_get_recent_telemetry(self, limit: int = 15) -> dict:
         s = self.simulator.snapshot()
         return {"snapshot_id":s.get("snapshot_id"),"history":s.get("history",[])[-max(1,min(int(limit),60)):],"latest_telemetry":s.get("telemetry",[])}
+
+    def tool_get_workforce_state(self) -> dict:
+        """The people view: the roster, the zones, each person's tag row, and the machines they are near."""
+        s = self.simulator.snapshot()
+        people = s.get("workforce", [])
+        devices = {p["device"] for p in people}
+        return {"snapshot_id": s.get("snapshot_id"), "timestamp": s.get("timestamp"),
+                "workforce": people, "zones": s.get("zones", []), "roster": s.get("roster", {}),
+                "machines": s.get("machines", []), "alerts": s.get("alerts", []),
+                "quality": s.get("quality") or {},
+                "telemetry": [r for r in s.get("telemetry", []) if r.get("source_id") in devices]}
 
     def tool_get_active_events(self) -> dict:
         return {"alerts":self.simulator.snapshot().get("alerts",[])}
@@ -142,8 +156,29 @@ class CiraXaiAgent:
                 found.append(entity_id)
         return found
 
-    def answer(self, question: str, state: dict | None = None) -> dict:
+    def answer(self, question: str, state: dict | None = None, language: str = "") -> dict:
         s = state or self.simulator.snapshot()
+        people_view = self.tool_get_workforce_state()
+        resolved = language if str(language) in ("ar", "en") else detect(question)
+        people_answer = workforce.answer(question, people_view, resolved)
+        if people_answer:
+            trace = {"trace_id": f"TRC-{uuid.uuid4().hex[:10].upper()}", "timestamp": self._now(),
+                     "snapshot_id": people_view.get("snapshot_id"), "intent": people_answer["intent"],
+                     "tools_available": list(self.tool_registry.keys()),
+                     "tools_used": ["get_workforce_state"],
+                     "evidence_selected": people_answer["evidence"],
+                     "recommendation_count": 0, "action_draft_id": None,
+                     "approval_outcome": "pending_or_not_required", "simulation_only": True}
+            self.simulator.add_trace(trace)
+            people_answer["trace_id"] = trace["trace_id"]
+            people_answer["snapshot_id"] = people_view.get("snapshot_id")
+            people_answer["tool_calls"] = [{"tool": "get_workforce_state",
+                                            "result": {"workforce": len(people_view["workforce"]),
+                                                       "zones": people_view["zones"],
+                                                       "roster": people_view["roster"]}}]
+            people_answer["quality_issues"] = (people_view.get("quality") or {}).get("issues", [])
+            people_answer["evidence_detail"] = []
+            return people_answer
         calls = []
         entities = self.resolve_entities(question, s)
         for entity_id in entities:

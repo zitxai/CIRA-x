@@ -7,8 +7,9 @@ import threading
 import time
 import uuid
 from collections import deque
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
+from engine.people import PeopleModel
 from engine.quality import DEFECTS, inject, validate
 from engine.signals import Drivers, SignalModel, wear_ramp
 from pathlib import Path
@@ -45,6 +46,7 @@ class FactorySimulator:
         self._active_alert_keys: set[str] = set()
         self._site_model = json.loads((ROOT / "data" / "demo_site.json").read_text(encoding="utf-8"))
         self.signals = SignalModel(seed=seed)
+        self.people_model = PeopleModel(seed=seed, tick_seconds=tick_seconds)
         self.ramp_seconds = 0.0        # 0 = settle at once; >0 = develop the fault in real time
         self._scenario_t = 0.0
         self._thread = None
@@ -52,6 +54,13 @@ class FactorySimulator:
         if autostart:
             self._thread = threading.Thread(target=self._run, daemon=True, name="ciraXai-simulator")
             self._thread.start()
+
+    def _known_entities(self) -> set[str]:
+        """Every id the validator may see: the dataset, the site root, and the people layer."""
+        known = {e["id"] for e in self._site_model["entities"]} | {self._site_model["site"]["id"]}
+        known |= {p["id"] for p in self.people_model.people}
+        known |= {p["device"] for p in self.people_model.people}
+        return known
 
     @staticmethod
     def _iso() -> str:
@@ -97,9 +106,30 @@ class FactorySimulator:
             machine_pump = {"id":"PUMP-204","name":"Cooling Pump 204","line":"UTILITIES","status":"running","temperature_c":round(pump_temp,1),"vibration_mm_s":round(pump_vib,2),"current_a":round(truth["SENSOR-PUMP-02|current_a"],1),"thresholds":self._site_model["demonstration_thresholds"]["PUMP-204"]}
             machine_conveyor = {"id":"CONVEYOR-01","name":"Outfeed Conveyor 01","line":"LINE-B","status":"running","speed_mps":round(conv_speed,2),"vibration_mm_s":round(conv_vib,2),"temperature_c":round(conv_temp,1),"current_a":round(conv_current,1),"thresholds":self._site_model["demonstration_thresholds"]["CONVEYOR-01"]}
             machine_compressor = {"id":"COMPRESSOR-01","name":"Air Compressor 01","line":"UTILITIES","status":"running","pressure_bar":round(comp_pressure,2),"temperature_c":round(comp_temp,1),"current_a":round(comp_current,1),"thresholds":self._site_model["demonstration_thresholds"]["COMPRESSOR-01"]}
-            person = {"id":"WORKER-07","name":"K. Saleh","role":"Machine operator","shift":"A","assignment":"LINE-A","wearable":"WORK-TAG-07","zone":"PRESS-CELL-A","distance_to_press_m":round(worker_distance,2),"motion_state":"near-running-machine" if d.worker_near else "walking","sos":False}
-            technician = {"id":"WORKER-12","name":"M. Adel","role":"Maintenance technician","shift":"A","assignment":"LINE-B","wearable":"WORK-TAG-12","zone":"PACK-CELL-B","motion_state":"walking","sos":False}
-            supervisor = {"id":"WORKER-03","name":"H. Fathy","role":"Shift supervisor","shift":"A","assignment":"SITE-ALPHA","wearable":None,"zone":"CONTROL-ROOM","motion_state":"stationary","sos":False}
+            # one person, one record: the roster is the only source, and this view of it carries
+            # the fields the older panels read, so nothing sees two versions of the same worker
+            self.people_model.step(t)
+            workforce = self.people_model.snapshot(t)
+            zones = self.people_model.zone_counts(t)
+            roster = self.people_model.roster_status(t)
+            now_dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            people = []
+            for w in workforce:
+                since = None
+                if w["present"]:
+                    since = (now_dt - timedelta(seconds=w["time_in_zone_s"])).isoformat(timespec="seconds").replace("+00:00", "Z")
+                rec = {"id":w["id"],"name":w["name"],"ar":w["ar"],"role":w["role"],"role_ar":w["role_ar"],
+                       "shift":w["shift"],"assignment":w["zone"] or "off site","wearable":w["device"],
+                       "zone":w["zone"],"activity":w["activity"],"activity_ar":w["activity_ar"],
+                       "present":w["present"],"on_site":w["on_site"],"since":since,
+                       "time_in_zone_s":w["time_in_zone_s"],"attention_pct":w["attention_pct"],
+                       "fatigue_signal_pct":w["fatigue_signal_pct"],"movement_m":w["movement_m"],
+                       "motion_state":"moving between zones" if w["movement_m"] >= 2 else "stationary",
+                       "sos":False}
+                if w["id"] == "WORKER-07":
+                    rec["distance_to_press_m"] = round(worker_distance, 2)
+                people.append(rec)
+            person = next(r for r in people if r["id"] == "WORKER-07")
             asset = {"id":"ASSET-17","name":"Tooling Cart 17","zone":"LINE-A","tracker_status":"visible","linked_machine":"PRESS-01"}
             environment = {"ambient_temperature_c":round(ambient,1),"humidity_pct":round(humidity,1),"air_quality_index":round(aqi,0),"noise_db":round(cell_noise,1)}
             gateway = {"id":"EDGE-01","name":"ciraXai Edge Intelligence Node","status":"disconnected" if not d.gateway_up else "connected","last_seen":ts,"mode":"simulated"}
@@ -117,24 +147,32 @@ class FactorySimulator:
                 self._record("SENSOR-COMP-04","COMPRESSOR-01",ts,{"pressure_bar":machine_compressor["pressure_bar"],"temperature_c":machine_compressor["temperature_c"],"current_a":machine_compressor["current_a"]}),
                 self._record("NOISE-01","SITE-ALPHA",ts,{"noise_db":environment["noise_db"]}),
             ]
+            # every person on site reports through their own device; the press-cell tag is already
+            # recorded for its distance reading, so its other readings join that row
+            for device, entity, values in self.people_model.readings(t):
+                row = next((r for r in telemetry if r["source_id"] == device), None)
+                if row:
+                    row["measurements"].update(values)
+                else:
+                    telemetry.append(self._record(device, entity, ts, values))
             self._latest = {
                 "snapshot_id": f"SNAP-{t:06d}", "timestamp":ts,"tick":t,"scenario":scenario,
                 "mode":"SYNTHETIC SIMULATION","simulation_only":True,
                 "site":{"id":"SITE-ALPHA","name":"Alpha Manufacturing Facility","status":"operational"},
                 "gateway":gateway,"machines":[machine_press,machine_pump,machine_conveyor,machine_compressor],
-                "people":[person,technician,supervisor],"assets":[asset],
+                "people":people,"assets":[asset],
+                "workforce":workforce,"zones":zones,"roster":roster,
                 "environment":environment,"telemetry":telemetry,"alerts":[],"history":list(self.history),
                 "freshness":self.signals.freshness(self._scenario_t),
                 "events":list(self.events),"actions":list(self.actions),
             }
             defect = self._defect()
             if defect:
-                known = {e["id"] for e in self._site_model["entities"]} | {self._site_model["site"]["id"]}
+                known = self._known_entities()
                 self._latest["quality"] = validate(inject(telemetry, defect, seed=self.seed), known,
                                                    now=self._quality_clock())
             else:
-                known = {e["id"] for e in self._site_model["entities"]} | {self._site_model["site"]["id"]}
-                self._latest["quality"] = validate(telemetry, known, now=self._quality_clock())
+                self._latest["quality"] = validate(telemetry, self._known_entities(), now=self._quality_clock())
             alerts = self._derive_alerts(self._latest)
             self._latest["alerts"] = alerts
             self._emit_transition_events(alerts, ts)
@@ -150,7 +188,8 @@ class FactorySimulator:
         return {"event_id":f"TEL-{uuid.uuid4().hex[:10].upper()}","source_id":source_id,"entity_id":entity_id,"timestamp":ts,"measurements":measurements,"simulation_only":True}
 
     def _derive_alerts(self, state: dict) -> list[dict]:
-        p = state["machines"][0]; w = state["people"][0]; env = state["environment"]
+        p = state["machines"][0]; env = state["environment"]
+        w = next(x for x in state["people"] if x["id"] == "WORKER-07")
         limits = self._site_model["demonstration_thresholds"]
         alerts = []
         if p["vibration_mm_s"] > limits["PRESS-01"]["vibration_mm_s"] and p["temperature_c"] > limits["PRESS-01"]["temperature_c"]:

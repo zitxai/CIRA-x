@@ -125,6 +125,8 @@ class Handler(BaseHTTPRequestHandler):
             return send_json(self, {"incident": incident, "simulation_only": True})
         if path == "/api/health":
             return send_json(self, {"ok":True,"service":"ciraXai-simulation","version":"0.3","mode":"synthetic_simulation","simulation_only":True})
+        if path == "/api/value":
+            return send_json(self, BRAIN.value())
         if path == "/api/state":
             return send_json(self, BRAIN.state())
         if path == "/api/site-model":
