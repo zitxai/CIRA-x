@@ -234,7 +234,12 @@
 
     /* REVEAL-FAILSAFE: nothing may stay invisible because an observer, a transition or a slow
        machine did not finish. After a moment every reveal is shown, whatever happened. */
-    var showAll = function () { $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); }); };
+    // Nothing on this page may depend on a scroll event to become visible. The diagram nodes,
+    // the links between them and the section rules are all part of that promise.
+    var showAll = function () {
+      $$("[data-reveal], .flow .node, .flow .link-line, .flow .flow-note, .graph .node, .graph .edge, .rule-line")
+        .forEach(function (el) { el.classList.add("is-in"); });
+    };
     window.addEventListener("load", function () { setTimeout(showAll, 400); });
     setTimeout(showAll, 1200);
     var items = $$("[data-reveal]");

@@ -27,15 +27,17 @@ html.is-leaving .top{opacity:0;transition:opacity 180ms ease-out}
   transition-delay:calc(var(--i,0) * 65ms);
   will-change:opacity,transform;
 }
+/* A heading may fade and rise, but nothing is ever clipped: a clip-path on the heading cut the
+   sub-line under it in half. Visible to visible, and the no-JS state shows everything. */
 .js [data-reveal="mask"]{
-  opacity:1;
-  transform:none;
-  clip-path:inset(0 0 100% 0);
-  transition:clip-path 900ms var(--ease-out);
-  transition-delay:calc(var(--i,0) * 90ms);
+  opacity:0;
+  transform:translateY(8px);
+  clip-path:none;
+  transition:opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay:calc(var(--i,0) * 60ms);
 }
 .js [data-reveal="fade"]{transform:none}
-.js [data-reveal].is-in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.js [data-reveal].is-in{opacity:1;transform:none;clip-path:none}
 .js [data-reveal].is-in{will-change:auto}
 
 /* a hairline that draws itself across the section head */
@@ -152,15 +154,15 @@ html.is-leaving .top{opacity:0;transition:opacity 180ms ease-out}
 /* ---------- six-step flow ---------- */
 .flow .node,.flow .link-line,.flow .flow-note{transition:opacity var(--motion-mid) ease,
   stroke var(--motion-mid) ease}
-.js .flow .node{opacity:0;transform:translate3d(0,10px,0);
-  transition:opacity 620ms var(--ease-out),transform 620ms var(--ease-out),
-             stroke var(--motion-mid) ease,filter var(--motion-mid) ease;
-  transition-delay:calc(var(--i,0) * 90ms)}
+/* The diagram is drawn, not revealed: every node, link and note is visible from the first paint.
+   The only motion is the pulse that travels along it, so no scroll, no observer and no script can
+   leave a reader looking at an empty box. */
+.js .flow .node{opacity:1;transform:none;
+  transition:stroke var(--motion-mid) ease,filter var(--motion-mid) ease}
 .js .flow .node.is-in{opacity:1;transform:none}
-.js .flow .link-line{stroke-dasharray:var(--len,40);stroke-dashoffset:var(--len,40);
-  transition:stroke-dashoffset 520ms var(--ease-out) calc(var(--i,0) * 90ms + 220ms)}
+.js .flow .link-line{stroke-dasharray:none;stroke-dashoffset:0}
 .js .flow .link-line.is-in{stroke-dashoffset:0}
-.js .flow .flow-note{opacity:0;transition:opacity 700ms ease 900ms}
+.js .flow .flow-note{opacity:1}
 .js .flow .flow-note.is-in{opacity:1}
 .flow .node:hover rect{stroke:var(--violet);filter:drop-shadow(0 6px 16px rgba(var(--violet-rgb),.22))}
 .flow .node.is-hot rect{stroke:var(--violet)}
