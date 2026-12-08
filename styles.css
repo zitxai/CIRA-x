@@ -189,3 +189,6 @@ html[lang="en"] .shot-ar{display:none}
   padding:3px 9px;text-align:center;letter-spacing:.04em;justify-self:end;white-space:nowrap}
 @media (max-width:860px){.std li{grid-template-columns:1fr;gap:8px}.std .no{justify-self:start}}
 
+
+/* The plain-terms line: the one place the page explains the words it leans on. */
+.plain-terms{margin:14px 0 0;font-size:var(--fs-7);line-height:1.6;max-width:980px;color:rgba(255,255,255,.72);border-inline-start:2px solid rgba(90,26,234,.55);padding-inline-start:12px}

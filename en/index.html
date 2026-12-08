@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CIRA X AI — answers about a plant, only from evidence</title>
-<meta name="description" content="CIRA X AI — منصة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد، ووكيل لا ينفّذ: يجيب من دليل، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور. عتاد مفهوم، بيانات محاكاة، لا شيء متصل.">
+<title>CIRA X AI — an agent that reads your plant and tells you what deserves your attention</title>
+<meta name="description" content="CIRA X AI — وكيل يقرأ قراءات المعدات وبطاقات العاملين، ويجيب بالعربي مع الجهاز والوقت الذي جاء منه الرقم، ويتوقف إذا لم يكفِ الدليل. لا ينفّذ شيئاً: كل ما يقترحه مسودة يعتمدها شخص باسمه. بيانات محاكاة، لا شيء متصل.">
 <link rel="icon" href="../brand/favicon.ico">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../motion.css">
@@ -41,13 +41,14 @@
   <canvas class="fx" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap inner">
-    <h1>Answers about your environment <span>that are only given when the evidence carries them</span></h1>
-    <p class="sub">It reads what the equipment, sensors and people report in any operating environment: a plant, a hospital, a building or a company. It points at the reading behind every number and stops instead of guessing. The factory here is one example of those environments, not the whole story.</p>
+    <h1>Your plant sends a reading every second. <span>The agent tells you what deserves your attention now, which device the number came from and when, and stops when the evidence is not enough.</span></h1>
+    <p class="sub">Type your question in Arabic and read the answer with the reading, the device and the time it came from. Nothing is executed from here: every proposal is a draft waiting for a named person. This plant is a full simulation, no device and no site connected.</p>
+    <p class="plain-terms">In plain words: "the check" is an automatic read of every reading before it is used, "entity" is a machine, a sensor, a person or an asset in the plant, and "stopping the answer" is the agent refusing instead of guessing.</p>
     
     <div class="stats">
       <div class="stat"><b data-count="0">0</b><span>actions it can take on its own</span></div>
-      <div class="stat"><b data-count="7">7</b><span>ways bad data is caught before it answers</span></div>
-      <div class="stat"><b data-count="260">260</b><span>automated tests behind it</span></div>
+      <div class="stat"><b data-count="7">7</b><span>checks that stop an answer before it is given</span></div>
+      <div class="stat"><b data-count="260">260</b><span>automated checks that run before every release</span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://ciraxai.pythonanywhere.com/factory">See the worked example</a>
@@ -77,8 +78,8 @@
 </section>
 <section id="innovation-one-door">
   <div class="wrap">
-    <h2 data-reveal="mask">Every surface in the product asks through one door</h2>
-    <p class="lead" data-reveal>Scope, then evidence, then the validator, then an answer or an abstention, then the record. No surface carries a rule of its own.</p>
+    <h2 data-reveal="mask">One question, one road: what the agent says in the chat is what it says on the console</h2>
+    <p class="lead" data-reveal>Every question takes the same road: is it about this plant? then what are the readings? then are they usable? then an answer or a stop. Then it is written to the record. No screen in the product has a rule of its own.</p>
     <div class="claims">
         <article class="claim"><h3>Value</h3><p>One behaviour tested once: what the agent does in the console is what it does in the conversation, because the path is one.</p></article>
         <article class="claim"><h3>Impact</h3><p>A new surface cannot step around the rule, and cannot open a path that was never tested.</p></article>
@@ -103,8 +104,8 @@
 </section>
 <section id="innovation-validator">
   <div class="wrap">
-    <h2 data-reveal="mask">The validator names every class of invalid data before any answer</h2>
-    <p class="lead" data-reveal>Nine classes are checked before analysis, five of them stop the answer and four are flagged and carried with it, and the supervisor is never asked to trust without a name.</p>
+    <h2 data-reveal="mask">Before it answers, it checks the reading and names the problem</h2>
+    <p class="lead" data-reveal>Nine possible faults in a reading are checked before any analysis: five stop the answer, four are labelled and named beside it. Nobody is asked to trust without a name.</p>
     <div class="claims">
         <article class="claim"><h3>Value</h3><p>Instead of finding out after the shift that a reading was stale or duplicated, the refusal or the warning arrives with the problem's name before any number is built.</p></article>
         <article class="claim"><h3>Impact</h3><p>The fault becomes arguable by name: a conflict between two sources, an unacceptable unit, or instructions buried inside a reading.</p></article>
