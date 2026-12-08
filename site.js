@@ -232,6 +232,11 @@
       row.setAttribute("data-reveal", "fade");
     });
 
+    /* REVEAL-FAILSAFE: nothing may stay invisible because an observer, a transition or a slow
+       machine did not finish. After a moment every reveal is shown, whatever happened. */
+    var showAll = function () { $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); }); };
+    window.addEventListener("load", function () { setTimeout(showAll, 400); });
+    setTimeout(showAll, 1200);
     var items = $$("[data-reveal]");
     if (reduced || !("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("is-in"); });
