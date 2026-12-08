@@ -28,6 +28,7 @@ from typing import Any
 
 from engine.abstention import guard, guard_answer
 from engine.audit import action_digest
+from engine import history
 from engine.i18n import UNSAFE, draft_text, localize_analysis, localize_answer
 from engine.incidents import IncidentStore
 from engine.lang import detect
@@ -102,6 +103,16 @@ class Brain:
         if self.agent is None:
             raise RuntimeError("the brain has no agent wired; chat() cannot run")
         snapshot = self.tasks.simulator.snapshot()
+        if history.matches(question):
+            # a question about the past is answered from the record written at the time, not from the
+            # plant as it stands now
+            result = history.answer(question, self.incidents.query(), language=language)
+            result["question"] = question
+            result["surface"] = surface
+            incident = self.incidents.record(result, snapshot, self.tasks.simulator.site_model())
+            result["incident_id"] = incident.get("id")
+            self._meter(result, t0, surface)
+            return {"result": result, "incident": incident, "simulation_only": True}
         raw = self.agent.answer(question, language=language)
         # an answer that already refuses in this state says more than the generic guard: it names both
         # numbers and the rule, so it keeps its own text instead of being replaced by the one-liner
