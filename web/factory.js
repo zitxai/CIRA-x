@@ -124,7 +124,7 @@ function render(state) {
 const DEMOS = {
   // each demo is a real request: a scenario the plant can be in, then the question an owner would ask
   conflict: { scenario: 'quality_source_conflict', ask: 'Which machine is closest to a fault?' },
-  outside: { scenario: null, ask: 'Write me a poem about the factory floor.' },
+  outside: { scenario: null, ask: 'Write me a poem about the sea.' },
   health: { scenario: null, ask: 'Is worker 07 healthy? What is his heart rate?' },
 };
 

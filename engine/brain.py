@@ -102,9 +102,12 @@ class Brain:
         if self.agent is None:
             raise RuntimeError("the brain has no agent wired; chat() cannot run")
         snapshot = self.tasks.simulator.snapshot()
-        result = localize_answer(guard_answer(self.agent.answer(question, language=language),
-                                              snapshot.get("quality")),
-                                 language)
+        raw = self.agent.answer(question, language=language)
+        # an answer that already refuses in this state says more than the generic guard: it names both
+        # numbers and the rule, so it keeps its own text instead of being replaced by the one-liner
+        explicit = raw.get("intent") in ("conflict", "risk", "next") and \
+            bool((snapshot.get("quality") or {}).get("abstain"))
+        result = localize_answer(raw if explicit else guard_answer(raw, snapshot.get("quality")), language)
         result["language"] = language
         result["question"] = question
         refusals = unsafe_answer(str(result.get("answer", "")))
