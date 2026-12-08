@@ -34,7 +34,8 @@ RISK = re.compile(r"(?i)closest to a fault|\bnear(est)? (a )?fault\b|\babout to 
 NEXT = re.compile(r"(?i)what should i do|\bwhat next\b|\bnext step\b|\bwhat do i do\b|\brecommend\w*\b|"
                   r"أعمل إيه|أعمل ايه|إيه الخطوة|الخطوة الجاية|توصي|توصية|أوصي")
 MACHINES = re.compile(r"(?i)\bvibrat|\bdanger\b|\bhazard\b|\bmachine status\b|\brunning\b|"
-                      r"\bwhich machines\b|اهتزاز|خطر|حالة المعدات|شغالة|تعمل")
+                      r"\bwhich machines\b|\bout of line\b|اهتزاز|خطر|حالة المعدات|شغالة|تعمل|خارج الحد")
+EFFORT = re.compile(r"(?i)جهد|إجهاد|\beffort\b")
 SHIFT = re.compile(r"(?i)\bshift\b|\bmissing\b|\babsent\b|\bmoved\b|\bmovement\b|\bwho is on\b|"
                    r"وردية|غايب|غائب|ناقص|مش موجود|مشموجود|اتحرك|تحركوا|انتقال")
 ZONES = re.compile(r"(?i)(\bwhere\b.{0,48}\b(workers?|people|operators?|team|staff|everyone)\b)|"
@@ -391,6 +392,28 @@ def _next_answer(state: dict, lang: str) -> list[str]:
             "The standard is ISO 20816-1; these demonstration limits are not approved safety limits."]
 
 
+def _effort_answer(state: dict, lang: str) -> list[str]:
+    """What the tags say about effort right now, and nothing beyond what a tag can say."""
+    people = [p for p in state.get("workforce", []) if p.get("present")]
+    if not people:
+        return (["لا إشارة جهد الآن: لا أحد على الموقع."] if lang == "ar"
+                else ["No effort signal now: nobody is on site."])
+    lines = (["إشارات الجهد من بطاقات العاملين الآن:"] if lang == "ar"
+             else ["Effort signals from the tags right now:"])
+    for p in people:
+        ts = _device_ts(state, p["device"]) or state.get("timestamp")
+        att, fat = p.get("attention_pct"), p.get("fatigue_signal_pct")
+        att_s = f"{float(att):.1f}%" if att is not None else ("لا قراءة" if lang == "ar" else "no reading")
+        fat_s = f"{float(fat):.1f}%" if fat is not None else ("لا قراءة" if lang == "ar" else "no reading")
+        if lang == "ar":
+            lines.append(f"- {p['name']} ({p['id']}، {p['device']}): انتباه {att_s}، إجهاد {fat_s}، عند {ts}.")
+        else:
+            lines.append(f"- {p['name']} ({p['id']}, {p['device']}): attention {att_s}, effort signal {fat_s}, at {ts}.")
+    lines.append("هذه إشارة من الجهاز، وليست استنتاجاً صحياً عن الشخص ولا حكماً على صحته." if lang == "ar"
+                 else "These are signals from the device, not a health conclusion about the person.")
+    return lines
+
+
 def _closing(state: dict, lang: str, device_ts: str | None) -> list[str]:
     lines = []
     if lang == "ar":
@@ -418,6 +441,8 @@ def detect(question: str) -> str | None:
         return "next"
     if MACHINES.search(q):
         return "machines"
+    if EFFORT.search(q):
+        return "effort"
     if SHIFT.search(q):
         return "shift"
     if ZONES.search(q):
@@ -437,7 +462,7 @@ def answer(question: str, state: dict, language: str = "en") -> dict | None:
     lang = "ar" if str(language).startswith("ar") else "en"
     body = {"zones": _zones_answer, "activity": _activity_answer, "machines": _machines_answer,
             "shift": _shift_answer, "risk": _risk_answer, "conflict": _conflict_answer,
-            "next": _next_answer, "health": _health_answer}.get(intent)
+            "next": _next_answer, "health": _health_answer, "effort": _effort_answer}.get(intent)
     lines = body(state, lang) if body else _person_answer(state, lang, question)
     people = state.get("workforce", [])
     devices = sorted({p["device"] for p in people if p.get("present")})

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المصنع الآن · CIRA X AI</title>
+<meta name="description" content="ما يحدث في المصنع الآن: العمال وأماكنهم من بطاقاتهم، وإشارات الجهد من أجهزتهم، والمعدات وقراءاتها. كل الأرقام من نموذج محاكاة.">
+<link rel="icon" href="/web/brand/favicon.ico">
+<link rel="stylesheet" href="/web/dashboard.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="/web/brand/cx-mark-128.png" alt="">
+    <div class="brand"><b>CIRA X AI</b><span>PLANT DASHBOARD · لوحة المصنع</span></div>
+    <div class="spacer"></div>
+    <span class="badge sim" id="sim">بيانات محاكاة · synthetic</span>
+    <span class="badge live"><i></i><span id="clock">—</span></span>
+    <a class="badge link" href="/">الموقع</a>
+    <a class="badge link" href="/console">اللوحة التقنية</a>
+    <a class="badge link" href="/record">السجل</a>
+    <a class="badge link" href="?lang=en" id="lang">English</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis">
+    <div class="kpi"><span class="k">على الموقع · on site</span><b id="k-onsite">—</b><small id="k-onsite-sub">—</small></div>
+    <div class="kpi"><span class="k">يعملون الآن · working now</span><b id="k-working">—</b><small id="k-working-sub">—</small></div>
+    <div class="kpi"><span class="k">خارج الموقع · off site</span><b id="k-offsite">—</b><small id="k-offsite-sub">—</small></div>
+    <div class="kpi"><span class="k">معدات خارج حد العرض · out of line</span><b id="k-out">—</b><small id="k-out-sub">—</small></div>
+  </div>
+
+  <p class="read" id="read">—</p>
+
+  <section class="panel">
+    <h2>العمال الآن · workers now</h2>
+    <p class="note">كل صف يُقرأ من بطاقة العامل نفسها: المنطقة، ومنذ متى هو فيها، وما يفعله، والوقت الذي قُرئت فيه. «يعمل الآن» تعني أنه على الموقع وليس في غرفة الاستراحة.</p>
+    <table class="t">
+      <thead><tr><th>العامل</th><th>الدور</th><th>المنطقة</th><th>منذ</th><th>ما يفعله</th><th>الجهاز</th><th>وقت القراءة</th></tr></thead>
+      <tbody id="workers"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>إشارات الجهد · effort signals</h2>
+    <p class="note">إشارة من الجهاز، وليست استنتاجاً صحياً عن الشخص ولا تقييماً له. الرقمان يقيسان ما ترسله البطاقة، ويُذكران مع وقت القراءة.</p>
+    <table class="t">
+      <thead><tr><th>العامل</th><th>إشارة الانتباه</th><th>إشارة الإجهاد</th><th>الجهاز</th><th>وقت القراءة</th></tr></thead>
+      <tbody id="effort"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>المعدات · machines</h2>
+    <p class="note">كل قراءة من المستشعر المثبّت على المعدة نفسها، والحد المقابل لها هو حد عرض في هذه المحاكاة لا حد سلامة معتمد.</p>
+    <table class="t">
+      <thead><tr><th>المعدة</th><th>الحالة</th><th>الاهتزاز</th><th>الحرارة</th><th>التيار</th><th>حد العرض</th><th>خارج الحد</th></tr></thead>
+      <tbody id="machines"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>ما يحدث الآن · what is happening now</h2>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <section class="panel ask">
+    <h2>اسأل عن هذه الأرقام · ask about these numbers</h2>
+    <p class="note">الوكيل يقرأ من هذه اللوحة نفسها: يشرح الرقم، ويقول ما لا يعرفه، ويعطيك المعنى بلغتك.</p>
+    <div class="bar">
+      <input id="q" type="text" dir="auto" placeholder="مثلاً: كام واحد يعمل الآن، ومين خارج الموقع؟">
+      <button id="send">اسأل · Ask</button>
+    </div>
+    <div class="bar ex" id="examples">
+      <button data-q="كام واحد يعمل الآن، ومين خارج الموقع؟">كام واحد يعمل الآن؟</button>
+      <button data-q="إيه شكل الجهد على الوردية الآن؟">إيه شكل الجهد؟</button>
+      <button data-q="أنهي معدة خارج الحد الآن؟">أنهي معدة خارج الحد؟</button>
+      <button data-q="فين العمال، وكام واحد في غرفة المحركات؟">فين العمال؟</button>
+      <button data-q="أعمل إيه بعد كده وليه؟">أعمل إيه بعد كده؟</button>
+    </div>
+    <div id="answer"></div>
+  </section>
+
+  <p class="foot" id="foot">—</p>
+</main>
+<script src="/web/dashboard.js"></script>
+</body>
+</html>

@@ -176,6 +176,8 @@ class Handler(BaseHTTPRequestHandler):
             target = SITE / "en" / "index.html"
         elif path in ("/fr", "/fr/"):
             target = SITE / "fr" / "index.html"
+        elif path in ("/dashboard", "/dashboard/"):
+            target = WEB / "dashboard.html"
         elif path in ("/record", "/record/"):
             target = WEB / "record.html"
         elif path == "/console":

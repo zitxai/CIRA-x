@@ -1,0 +1,55 @@
+/* The plant dashboard: one screen a stranger can read in ten seconds. Numbers are the page; the
+   words around them say where each number came from. */
+:root{
+  --ink:#0a0d14; --paper:#ffffff; --muted:#5b6572; --line:#e3e7ee; --soft:#f6f8fb;
+  --blue:#1b33df; --deep:#07128f; --violet:#5a1aea; --cyan:#3d95f7;
+  --amber:#b4690e; --red:#b42318; --ok:#0f7b4f;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#05070c;color:#e9edf5;font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid rgba(255,255,255,.09);background:#05070c;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:66px;flex-wrap:wrap}
+header.top img{width:34px;height:34px}
+.brand b{font-size:15px;letter-spacing:.14em}
+.brand span{display:block;font-size:10.5px;letter-spacing:.18em;color:#8c98ab;margin-top:2px}
+.spacer{flex:1}
+.badge{font-size:11px;letter-spacing:.05em;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#cfd8e6;text-decoration:none}
+.badge.sim{border-color:rgba(61,149,247,.5);color:#9ec8ff}
+.badge.live{display:inline-flex;align-items:center;gap:6px;border-color:rgba(15,123,79,.5);color:#b8f0cf;font-family:var(--mono)}
+.badge.live i{width:7px;height:7px;border-radius:50%;background:#33d17a;box-shadow:0 0 0 3px rgba(51,209,122,.18)}
+.badge.link{border-color:rgba(90,26,234,.6);color:#c9b6ff}
+main{padding:20px 0 70px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:#0b0f18;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px}
+.kpi .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8c98ab}
+.kpi b{display:block;font-size:40px;line-height:1.1;margin:6px 0 2px}
+.kpi small{font-size:12px;color:#9aa7ba}
+.read{margin:14px 0 0;font-size:12px;color:#9aa7ba;font-family:var(--mono)}
+.panel{background:#0b0f18;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px;margin-top:16px}
+.panel h2{font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#93a1b5;margin:0 0 8px;font-weight:600}
+.note{font-size:12px;line-height:1.6;color:#93a1b5;margin:0 0 12px}
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:start;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#8c98ab;font-weight:600;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+table.t td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+table.t tr.out td{background:rgba(180,35,24,.08)}
+.mono{font-family:var(--mono);font-size:12px}
+.small{font-size:12px}
+.muted{color:#93a1b5}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.ask .bar{display:flex;gap:10px;margin-bottom:10px}
+.ask input{flex:1;background:#0a0f1a;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#e9edf5;padding:11px 13px;font-size:15px}
+.ask button{background:#5a1aea;border:0;border-radius:10px;color:#fff;padding:11px 16px;font-size:15px;cursor:pointer}
+.ask .ex{flex-wrap:wrap}
+.ask .ex button{background:transparent;border:1px solid rgba(255,255,255,.18);color:#cfd8e6;font-size:12px;padding:7px 11px;border-radius:999px}
+.card{margin-top:12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;background:#0a0f1a}
+.card.ok{border-color:rgba(15,123,79,.45)}
+.card.stop{border-color:rgba(180,35,24,.5);background:rgba(180,35,24,.07)}
+.card-head{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93a1b5;margin-bottom:8px}
+.card-body{white-space:pre-wrap;font-size:15px;line-height:1.6}
+.card-foot{display:inline-block;margin-top:10px;font-size:12px;color:#c9b6ff;text-decoration:none;border-bottom:1px solid rgba(90,26,234,.6)}
+.foot{font-size:12px;color:#93a1b5;margin-top:18px;line-height:1.6}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:30px}}
