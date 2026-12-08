@@ -137,3 +137,8 @@ bdi{unicode-bidi:isolate}
 .lang-en h2 small,
 .lang-en .pillar small,
 .lang-en .hero p.sub > bdi:only-child{display:none}
+
+/* one console capture per language: each page shows the console in its own language */
+html[lang="ar"] .shot-en,
+html[lang="en"] .shot-ar{display:none}
+.console-shot{display:block;width:100%;height:auto;margin-top:22px;border:1px solid rgba(11,18,32,.14);border-radius:14px}
