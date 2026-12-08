@@ -177,7 +177,7 @@
         </div>
       </div>
 
-      <blockquote class="q">${esc(inc.question)}</blockquote>
+      <blockquote class="q" dir="auto">${esc(inc.question)}</blockquote>
       <p class="small muted">
         ${esc(L.surface)}: <span class="mono">${esc(inc.surface || "—")}</span> ·
         ${esc(L.entity)}: <span class="mono">${esc(inc.entity || L.noEntity)}</span> ·
@@ -190,7 +190,7 @@
         ${blocking.length ? `<p class="small"><b>${esc(L.blockedBy)}:</b> ${blocking.map(esc).join(" · ")}</p>` : ""}
         ${inc.stopped_because ? `<p class="small mono">${esc(inc.stopped_because)}</p>` : ""}
         <h3>${esc(L.said)}</h3>
-        ${inc.answer ? `<div class="answer">${esc(inc.answer)}</div>` : `<p class="muted">${esc(L.noAnswer)}</p>`}
+        ${inc.answer ? `<div class="answer" dir="auto">${esc(inc.answer)}</div>` : `<p class="muted">${esc(L.noAnswer)}</p>`}
       </section>
 
       <section class="panel">
@@ -220,7 +220,7 @@
       <li>
         <a href="?lang=${LANG}&amp;id=${encodeURIComponent(r.id)}">
           <span class="pill ${r.abstained ? "stop" : "ok"}">${esc(r.abstained ? L.refusedShort : L.answeredShort)}</span>
-          <span class="qline">${esc(r.question)}</span>
+          <span class="qline" dir="auto">${esc(r.question)}</span>
           <span class="small muted mono">${esc(r.id)}</span>
           <span class="small muted">${when(r.created_at)}</span>
         </a>
