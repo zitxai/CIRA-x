@@ -19,12 +19,12 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(5,6,11,.92);color:#e
 .top .name{font-weight:700;letter-spacing:.18em;font-size:15px;color:#fff}
 .top .tag{font-size:10.5px;letter-spacing:.14em;color:#9fb0c9;text-transform:uppercase;overflow:visible;white-space:nowrap;padding-inline-start:.2em;padding-inline-end:.1em} /* LOCKUP-NOCLIP */
 .top .wrap{overflow:visible}
-.top nav{margin-inline-start:auto;display:flex;gap:15px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
+.top nav{margin-inline-start:auto;display:flex;flex:1 1 auto;min-width:0;justify-content:flex-end;gap:15px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}
 .top nav::-webkit-scrollbar{display:none}
 @media (max-width:1240px){.top nav{gap:10px;font-size:12px;flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none}.top nav::-webkit-scrollbar{display:none}.lang-switch{margin-inline-start:12px;padding-inline-start:12px}}
 @media (max-width:1080px){.top nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:14px;scrollbar-width:none;-ms-overflow-style:none}.top nav::-webkit-scrollbar{display:none}}
 .top nav a{color:#c3cee0}
-.lang-switch{display:flex;align-items:center;gap:8px;margin-inline-start:16px;padding-inline-start:16px;
+.lang-switch{flex:0 0 auto;display:flex;align-items:center;gap:8px;margin-inline-start:16px;padding-inline-start:16px;
   border-inline-start:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:.08em}
 .lang-switch a{color:#9fb0c9}
 .lang-switch a:hover{color:#fff}
