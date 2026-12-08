@@ -48,7 +48,7 @@
     <div class="stats">
       <div class="stat"><b data-count="0">0</b><span>actions it can take on its own</span></div>
       <div class="stat"><b data-count="7">7</b><span>checks that stop an answer before it is given</span></div>
-      <div class="stat"><b data-count="269">269</b><span>automated checks that run before every release</span></div>
+      <div class="stat"><b data-count="276">276</b><span>automated checks that run before every release</span></div>
     </div>
     <div class="cta">
       <a class="btn primary" href="https://ciraxai.pythonanywhere.com/factory">See the worked example</a>
@@ -83,7 +83,7 @@
     <div class="claims">
         <article class="claim"><h3>Value</h3><p>One behaviour tested once: what the agent does in the console is what it does in the conversation, because the path is one.</p></article>
         <article class="claim"><h3>Impact</h3><p>A new surface cannot step around the rule, and cannot open a path that was never tested.</p></article>
-        <article class="claim"><h3>Precision</h3><p>Three routes are declared outside the door and none of them can change a reading: the demo controls, the sign-in, and the health check.</p></article>
+        <article class="claim"><h3>Precision</h3><p>Four routes are declared outside that door and none of them changes a reading: the demo controls, the sign-in, the health check, and the demo session the page opens for itself so the approval gate can be watched.</p></article>
         <article class="claim"><h3>Where the intelligence sits</h3><p>In the one validator behind the door; the interfaces show what comes back to them and decide nothing.</p></article>
     </div>
     <p class="evline">Evidence: the route map in the repository, 16 of 16 API checks, and an adversarial security check on the door itself. The read-only boundary is designed around IEC 62443, with no security certificate claimed.</p>
@@ -528,7 +528,7 @@
     <p class="lead" data-reveal>The numbers come from one gate, run twice from a cold start. Every figure here is read from that gate's output, not estimated.</p>
     <div class="proof-grid" data-stagger>
       <div class="prow"><b>19 / 19</b><span>gate steps passed</span></div>
-      <div class="prow"><b>269 / 269</b><span>unit tests</span></div>
+      <div class="prow"><b>276 / 276</b><span>unit tests</span></div>
       <div class="prow"><b>6 / 6</b><span>scenario acceptance checks</span></div>
       <div class="prow"><b>16 / 16</b><span>API checks (<bdi>API</bdi>)</span></div>
       <div class="prow"><b>15 / 15</b><span>adversarial security checks</span></div>
@@ -586,8 +586,8 @@
     <h2 data-reveal="mask">The architecture in one line <small><bdi>One door in</bdi></small></h2>
     <p class="lead" data-reveal>Every surface in the product asks through one door: scope, then evidence, then the validator, then an answer or an abstention, then the record. No surface can read the site model or the incident record around that door.</p>
     <div class="proof-grid" data-stagger>
-      <div class="prow"><b><span data-route-count="routes">23</span></b><span>routes the app registers</span></div>
-      <div class="prow"><b><span data-route-count="direct">3</span></b><span>of them touch an organ directly</span></div>
+      <div class="prow"><b><span data-route-count="routes">24</span></b><span>routes the app registers</span></div>
+      <div class="prow"><b><span data-route-count="direct">4</span></b><span>of them touch an organ directly</span></div>
       <div class="prow"><b>1</b><span>one door for the question and the record</span></div>
     </div>
     <p class="lead" style="margin-top:22px">The three routes left are deliberate and stated: the demo controls that change synthetic state, and the sign-in that reaches the approval gate. The operations console reads the plant, the audit chain and the incident record through that same door.</p>
