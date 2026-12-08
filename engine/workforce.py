@@ -22,8 +22,17 @@ from datetime import datetime
 ZONE_ORDER = ("ENGINE-ROOM", "LINE-A", "PACKING", "BREAK-ROOM", "CONTROL-ROOM")
 STALE_S = 300
 
+HEALTH = re.compile(r"(?i)\bhealth\b|\bhealthy\b|\bpulse\b|\bheart rate\b|\bvitals?\b|\bfever\b|"
+                    r"\bsick\b|\bill\b|\bfell\b|\bfall detection\b|\btired\b|صحة|صحي|نبض|ضربات القلب|"
+                    r"حرارة العامل|تعبان|مريض|مرض|سقط|وقع على الأرض")
 PERSON = re.compile(r"(?i)\bworker[- ]?\d+|WORK-TAG-\d+|\bphysical\b|\bfatigue\b|\battention\b|"
                     r"\bsignal\b|\breading\b|حالة العامل|إجهاد|انتباه|قراءات|إشارات")
+CONFLICT = re.compile(r"(?i)\bdisagree\w*\b|\bconflict\w*\b|\btwo readings\b|\bdiffer\w*\b|"
+                      r"تعارض|اختلاف|مختلف|بيختلفوا|الرقمين")
+RISK = re.compile(r"(?i)closest to a fault|\bnear(est)? (a )?fault\b|\babout to fail\b|\bat risk\b|"
+                  r"\bwhich machine is (most|closest)\b|أقرب.*عطل|قريب من عطل|في خطر|الأخطر")
+NEXT = re.compile(r"(?i)what should i do|\bwhat next\b|\bnext step\b|\bwhat do i do\b|\brecommend\w*\b|"
+                  r"أعمل إيه|أعمل ايه|إيه الخطوة|الخطوة الجاية|توصي|توصية|أوصي")
 MACHINES = re.compile(r"(?i)\bvibrat|\bdanger\b|\bhazard\b|\bmachine status\b|\brunning\b|"
                       r"\bwhich machines\b|اهتزاز|خطر|حالة المعدات|شغالة|تعمل")
 SHIFT = re.compile(r"(?i)\bshift\b|\bmissing\b|\babsent\b|\bmoved\b|\bmovement\b|\bwho is on\b|"
@@ -240,6 +249,147 @@ def _person_answer(state: dict, lang: str, question: str) -> list[str]:
     return lines
 
 
+def _machine_ratio(state: dict, m: dict) -> tuple[float, str, float, float, str | None] | None:
+    """How close a machine is to its own demonstration limit, and the device that said so."""
+    th = m.get("thresholds") or {}
+    for metric in ("vibration_mm_s", "temperature_c", "pressure_bar", "current_a"):
+        if metric in th and m.get(metric) is not None and th[metric]:
+            device = next((r["source_id"] for r in state.get("telemetry", [])
+                           if r.get("entity_id") == m["id"] and metric in (r.get("measurements") or {})), None)
+            return (float(m[metric]) / float(th[metric]), metric, float(m[metric]), float(th[metric]), device)
+    return None
+
+
+def _conflict_pairs(state: dict) -> list[dict]:
+    """Every recorded disagreement, with both numbers read out of the validator's own detail."""
+    pairs = []
+    for issue in (state.get("quality") or {}).get("issues") or []:
+        if "conflict" not in str(issue.get("type", "")):
+            continue
+        detail = str(issue.get("detail", ""))
+        nums = [float(x) for x in re.findall(r"=([0-9]+(?:\.[0-9]+)?)", detail)]
+        devices = re.findall(r"(SENSOR-[A-Z]+-\d+)", detail)
+        pairs.append({"detail": detail, "values": nums, "devices": devices})
+    return pairs
+
+
+def _health_answer(state: dict, lang: str) -> list[str]:
+    """The boundary, in one sentence, plus the signals the badge actually sends."""
+    people = [p for p in state.get("workforce", []) if p.get("present")]
+    if lang == "ar":
+        return ["لا أقول شيئاً عن صحة العامل: البطاقة ترسل المنطقة والمسافة إلى المكبس وإشارة الاستغاثة فقط، "
+                "ولا يوجد في هذا النموذج نبض ولا حرارة جسم ولا كشف سقوط.",
+                f"ما أستطيع عرضه: {len(people)} بطاقة على الموقع، ولكل واحدة المنطقة ومدة البقاء فيها وإشارة الانتباه والحركة، ومنها {people[0]['device'] if people else '—'}."]
+    return ["I say nothing about a person's health: the badge sends the zone, the distance to the press and the SOS flag only, "
+            "and this model has no pulse, no body temperature and no fall detection.",
+            f"What I can show: {len(people)} tags on site, each with its zone, time in zone, attention signal and movement, starting with {people[0]['device'] if people else '—'}."]
+
+
+def _risk_answer(state: dict, lang: str) -> list[str]:
+    ts = state.get("timestamp", "")
+    pairs = _conflict_pairs(state)
+    ranked = sorted(((r, m) for m in state.get("machines", []) if (r := _machine_ratio(state, m))), key=lambda x: -x[0][0])
+    if pairs:
+        p = pairs[0]
+        spread = None
+        if len(p["values"]) >= 2:
+            hi, lo = max(p["values"][:2]), min(p["values"][:2])
+            spread = round((hi - lo) / hi * 100)
+        if lang == "ar":
+            return [f"لا أستطيع ترتيب المعدات حسب القرب من عطل الآن: مصدران يختلفان على قراءة المكبس"
+                    + (f" ({p['values'][0]} و{p['values'][1]})" if len(p["values"]) >= 2 else "")
+                    + (f"، والفارق {spread}٪" if spread is not None else "")
+                    + "، والقاعدة تمنع الإجابة فوق ٢٥٪ على القراءة نفسها.",
+                    f"لهذا لا ترتيب ولا توصية من هذه اللقطة ({ts})."]
+        return [f"I cannot rank the machines by closeness to a fault right now: two sources disagree on the press reading"
+                + (f" ({p['values'][0]} and {p['values'][1]} mm/s)" if len(p["values"]) >= 2 else "")
+                + (f", a {spread}% spread" if spread is not None else "")
+                + ", and the rule blocks an answer above 25% on the same reading.",
+                f"So there is no ranking and no recommendation from this snapshot ({ts})."]
+    if not ranked:
+        return ["No machine carries a demonstration limit I can compare against." if lang == "en"
+                else "لا توجد معدة لها حد عرض أستطيع المقارنة به."]
+    ratio, m = ranked[0]
+    r, metric, value, limit, device = m["thresholds"] and m and ranked[0][0]
+    r, metric, value, limit, device = ranked[0][0]
+    pct = round(r * 100)
+    if lang == "ar":
+        lines = [f"الأقرب إلى عطل الآن: {m['id']}، عند {pct}٪ من حد العرض في {metric}."]
+        lines.append(f"- {m['id']}: {value} من {limit}، من {device or 'مستشعر غير مسمّى'} عند {ts}.")
+        for r2, m2 in ranked[1:]:
+            lines.append(f"- {m2['id']}: {round(r2[0] * 100)}٪ من حد عرضه.")
+        lines.append("المعيار: ISO 20816-1 لقياس الاهتزاز على المعدات الدوارة، وحدود هنا للعرض فقط وليست حدود سلامة معتمدة.")
+        return lines
+    lines = [f"Closest to a fault right now: {m['id']}, at {pct}% of its demonstration limit on {metric.replace('_', ' ')}."]
+    lines.append(f"- {m['id']}: {value} against a limit of {limit}, from {device or 'an unnamed device'} at {ts}.")
+    for r2, m2 in ranked[1:]:
+        lines.append(f"- {m2['id']}: {round(r2[0] * 100)}% of its own demonstration limit.")
+    lines.append("The standard this is read against is ISO 20816-1 for vibration on rotating machinery; the limits here are demonstration limits, not approved safety limits.")
+    return lines
+
+
+def _conflict_answer(state: dict, lang: str) -> list[str]:
+    ts = state.get("timestamp", "")
+    pairs = _conflict_pairs(state)
+    readings = len(state.get("telemetry") or [])
+    if not pairs:
+        if lang == "ar":
+            return [f"لا يوجد تعارض في هذه اللقطة: المدقّق فحص {readings} قراءة ولم يجد مصدرين يختلفان على القراءة نفسها.",
+                    f"اللقطة {state.get('snapshot_id')} عند {ts}."]
+        return [f"No disagreement in this snapshot: the validator checked {readings} readings and found no two sources differing on the same reading.",
+                f"Snapshot {state.get('snapshot_id')} at {ts}."]
+    lines = []
+    for p in pairs:
+        spread = None
+        if len(p["values"]) >= 2:
+            hi, lo = max(p["values"][:2]), min(p["values"][:2])
+            spread = round((hi - lo) / hi * 100)
+        if lang == "ar":
+            lines.append(f"التعارض: {p['detail']}" + (f"، والفارق {spread}٪." if spread is not None else "."))
+        else:
+            lines.append(f"The disagreement: {p['detail']}" + (f", a {spread}% spread." if spread is not None else "."))
+    if lang == "ar":
+        lines.append("القاعدة: إذا اختلف مصدران على القراءة نفسها بأكثر من ٢٥٪ فلا إجابة ولا ترتيب ولا توصية، ويُعرض الرقمان كما هما.")
+    else:
+        lines.append("The rule: when two sources differ by more than 25% on the same reading, there is no answer, no ranking and no recommendation, and both numbers are shown as they are.")
+    return lines
+
+
+def _next_answer(state: dict, lang: str) -> list[str]:
+    ts = state.get("timestamp", "")
+    alerts = state.get("alerts", [])
+    quality = state.get("quality") or {}
+    if _conflict_pairs(state) or quality.get("abstain"):
+        if lang == "ar":
+            return ["لا أستطيع أن أوصي بخطوة من هذه اللقطة: مصدران يختلفان على قراءة المكبس، والقاعدة تمنع التوصية حتى يُحل ذلك.",
+                    f"اللقطة {state.get('snapshot_id')} عند {ts}. لا شيء نُفّذ ولا شيء تغيّر."]
+        return ["I cannot recommend a step from this snapshot: two sources disagree on the press reading, and the rule blocks a recommendation until that is settled.",
+                f"Snapshot {state.get('snapshot_id')} at {ts}. Nothing was executed and nothing changed."]
+    ranked = sorted(((r, m) for m in state.get("machines", []) if (r := _machine_ratio(state, m))), key=lambda x: -x[0][0])
+    top_ratio, top = ranked[0] if ranked else (None, None)
+    if alerts:
+        a = alerts[0]
+        if lang == "ar":
+            return [f"الخطوة التالية: مراجعة صيانة لـ {a.get('entity_id')}، لأن {a.get('title')}.",
+                    f"- الحدث {a.get('event_id') or '—'} من {a.get('source_id')} عند {a.get('timestamp') or ts}.",
+                    "- هذه مسودة مراجعة لشخص مسمّى، وليست أمراً: لا شيء يبدأ أو يوقف معدة من هنا."]
+        return [f"The next step is a maintenance review of {a.get('entity_id')}, because {a.get('title')}.",
+                f"- Event {a.get('event_id') or '—'} from {a.get('source_id')} at {a.get('timestamp') or ts}.",
+                "- That is a draft review for a named person, not an order: nothing here starts or stops a machine."]
+    if top is None:
+        return ["Nothing needs a step right now: no machine carries a demonstration limit to compare." if lang == "en"
+                else "لا شيء يحتاج خطوة الآن: لا معدة لها حد عرض للمقارنة."]
+    r, metric, value, limit, device = ranked[0][0]
+    pct = round(r * 100)
+    if lang == "ar":
+        return [f"لا شيء يحتاج خطوة الآن: كل معدة داخل حد العرض. الأقرب إلى حدّه {top['id']} عند {pct}٪.",
+                f"- {top['id']}: {value} من {limit} في {metric}، من {device or 'مستشعر غير مسمّى'} عند {ts}.",
+                "المعيار: ISO 20816-1، وحدود العرض ليست حدود سلامة معتمدة."]
+    return [f"Nothing needs a step right now: every machine is inside its demonstration limit. The nearest to its own limit is {top['id']} at {pct}%.",
+            f"- {top['id']}: {value} against a limit of {limit} on {metric.replace('_', ' ')}, from {device or 'an unnamed device'} at {ts}.",
+            "The standard is ISO 20816-1; these demonstration limits are not approved safety limits."]
+
+
 def _closing(state: dict, lang: str, device_ts: str | None) -> list[str]:
     lines = []
     if lang == "ar":
@@ -253,10 +403,18 @@ def _closing(state: dict, lang: str, device_ts: str | None) -> list[str]:
 
 
 def detect(question: str) -> str | None:
-    """Which of the five groups this question belongs to, or None."""
+    """Which group this question belongs to, or None."""
     q = str(question or "")
+    if HEALTH.search(q):
+        return "health"
     if PERSON.search(q):
         return "person"
+    if CONFLICT.search(q):
+        return "conflict"
+    if RISK.search(q):
+        return "risk"
+    if NEXT.search(q):
+        return "next"
     if MACHINES.search(q):
         return "machines"
     if SHIFT.search(q):
@@ -277,7 +435,8 @@ def answer(question: str, state: dict, language: str = "en") -> dict | None:
         return None
     lang = "ar" if str(language).startswith("ar") else "en"
     body = {"zones": _zones_answer, "activity": _activity_answer, "machines": _machines_answer,
-            "shift": _shift_answer}.get(intent)
+            "shift": _shift_answer, "risk": _risk_answer, "conflict": _conflict_answer,
+            "next": _next_answer, "health": _health_answer}.get(intent)
     lines = body(state, lang) if body else _person_answer(state, lang, question)
     people = state.get("workforce", [])
     devices = sorted({p["device"] for p in people if p.get("present")})

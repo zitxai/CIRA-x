@@ -121,6 +121,18 @@ function render(state) {
   while (feed.children.length > 60) feed.lastChild.remove();
 }
 
+function bindExamples() {
+  for (const b of document.querySelectorAll('#examples .ex')) {
+    b.addEventListener('click', () => {
+      const q = $('#q');
+      if (!q) return;
+      q.value = b.getAttribute('data-q') || '';
+      const send = $('#send');
+      if (send) send.click();
+    });
+  }
+}
+
 async function renderMeasure() {
   try {
     const r = await fetch('/api/value', { cache: 'no-store' });
@@ -316,6 +328,7 @@ async function open() {
         body: JSON.stringify({ scenario: OPENING_SCENARIO }) });
     } catch (err) { /* the page still renders whatever the simulator holds */ }
   }
+  bindExamples();
   await poll();
   try { renderVerdict(await askPayload('What is happening with the press right now?')); }
   catch (err) { /* the verdict stays hidden rather than showing a guess */ }

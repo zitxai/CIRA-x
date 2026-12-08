@@ -92,9 +92,20 @@
 
   <section class="panel ask">
     <h2>Ask about this site</h2>
+    <p class="note ex-lead">اسأل بالعربي أو الإنجليزي. كل جواب يبدأ بجملة واحدة مفهومة، وتحتها القراءة والجهاز والوقت الذي جاءت منه.</p>
     <div class="bar2">
-      <input type="text" id="q" placeholder="Ask in plain words, for example: what is happening with the press right now?">
-      <button class="primary" id="send">Ask</button>
+      <input type="text" id="q" dir="auto" placeholder="اكتب سؤالك هنا، مثلاً: كام واحد على الوردية الآن؟">
+      <button class="primary" id="send">اسأل · Ask</button>
+    </div>
+    <div class="bar2 ex-row" id="examples">
+      <button class="ghost ex" data-q="كام واحد على الوردية الآن، ومين غايب؟">كام واحد على الوردية الآن، ومين غايب؟</button>
+      <button class="ghost ex" data-q="فين العمال، وكام واحد في غرفة المحركات؟">فين العمال، وكام واحد في غرفة المحركات؟</button>
+      <button class="ghost ex" data-q="مين أقرب معدة لعطل؟">مين أقرب معدة لعطل؟</button>
+      <button class="ghost ex" data-q="فين التعارض؟">فين التعارض؟</button>
+      <button class="ghost ex" data-q="أعمل إيه بعد كده وليه؟">أعمل إيه بعد كده وليه؟</button>
+      <button class="ghost ex" data-q="إيه حالة العامل 12، وقراءات جهازه؟">إيه حالة العامل 12، وقراءات جهازه؟</button>
+      <button class="ghost ex" data-q="What should I do next and why?">English · what next, and why?</button>
+      <button class="ghost ex" data-q="Which machine is closest to a fault?">English · closest to a fault</button>
     </div>
     <div class="bar2" id="chips"></div>
     <div id="answer"></div>
