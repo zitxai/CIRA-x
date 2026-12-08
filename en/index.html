@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="lang-en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIRA X AI — a context layer for industrial operations</title>
+<meta name="description" content="CIRA X AI — منصة تربط الأصول والمعدات والكوادر والبيئة التشغيلية في سياق واحد، ووكيل لا ينفّذ: يجيب من دليل، ويرفض حين لا يكفي الدليل، ويُعدّ مسودة يعتمدها شخص معروف الدور. عتاد مفهوم، بيانات محاكاة، لا شيء متصل.">
+<link rel="icon" href="../brand/favicon.ico">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../motion.css">
+<script>document.documentElement.className+=" js";</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="../brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129">
+    <div>
+      <div class="name"><bdi>CIRA X AI</bdi></div>
+      <div class="tag"><bdi>CONTEXT LAYER FOR INDUSTRIAL OPERATIONS</bdi></div>
+    </div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#rules">Refusal rules</a>
+      <a href="#devices">Devices</a>
+      <a href="#trust">Trust and security</a>
+      <a href="#proof">What is proven</a>
+      <span >Operations console - available on request</span>
+    
+    <div class="lang-switch" role="group" aria-label="Language"><a href="../ar/" hreflang="ar" lang="ar">AR</a><span class="lang-current" aria-current="true">EN</span></div>
+    </nav>
+  </div>
+</header>
+
+<div class="rail" aria-hidden="true"><i></i></div>
+
+<section class="hero" id="platform">
+  <img class="cover" src="../brand/cira-x-ai-cover.jpg" alt="">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <h1>A context layer <span>for industrial operations</span></h1>
+    <p class="sub"><bdi>A context layer for industrial operations</bdi></p>
+    <p class="sub">One platform that connects assets, equipment, people and the operational environment into a single context. Its agent executes nothing: it answers from evidence it can cite, refuses when the evidence is not enough, and drafts an action that a named person approves.</p>
+    <div class="stats">
+      <div class="stat"><b data-count="193">193</b><span><bdi> unit tests</bdi></span></div>
+      <div class="stat"><b data-count="15">15</b><span><bdi> adversarial checks</bdi></span></div>
+      <div class="stat"><b data-count="0">0</b><span><bdi> execution tools</bdi></span></div>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#how">How it works</a>
+      <span class="btn ghost"  style="color:#fff;border-color:rgba(255,255,255,.4)">Operations console (simulation) - available on request</span>
+    </div>
+    <div class="boundary">
+      <span><bdi> Concept hardware</bdi></span>
+      <span><bdi> Simulated data</bdi></span>
+      <span><bdi> Nothing connected</bdi></span>
+      <span><bdi> Pre-incorporation</bdi></span>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-reveal="mask">How it works <small><bdi>From signal to a decision a person signs</bdi></small></h2>
+    <p class="lead" data-reveal>Six fixed steps for every question. There is no seventh step that executes anything: the furthest the system reaches is a draft waiting for a person.</p>
+
+    <div class="flow-scroll"><svg class="flow" viewBox="0 0 1120 210" role="img" aria-label="The path from signal to signed decision">
+      <defs>
+        <marker id="arw" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L8,5 L0,10 z" fill="#9aa4b2"></path>
+        </marker>
+      </defs>
+      <g class="flow-body" font-family="Noto Kufi Arabic, Segoe UI, sans-serif">
+        <g class="node" data-node="signal"><rect x="950" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="1025" y="54" text-anchor="middle" font-size="15" fill="#0d1117">Signal</text>
+        <text x="1025" y="78" text-anchor="middle" font-size="11" fill="#5b6572">source + time</text></g>
+
+        <g class="node" data-node="context"><rect x="775" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="850" y="54" text-anchor="middle" font-size="15" fill="#0d1117">Context</text>
+        <text x="850" y="78" text-anchor="middle" font-size="11" fill="#5b6572">entity + relationships</text></g>
+
+        <g class="node" data-node="evidence"><rect x="600" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="675" y="54" text-anchor="middle" font-size="15" fill="#0d1117">Evidence</text>
+        <text x="675" y="78" text-anchor="middle" font-size="11" fill="#5b6572">measurements + rules</text></g>
+
+        <g class="node" data-node="draft"><rect x="425" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="500" y="54" text-anchor="middle" font-size="15" fill="#0d1117">Draft</text>
+        <text x="500" y="78" text-anchor="middle" font-size="11" fill="#5b6572">no external effect</text></g>
+
+        <g class="node" data-node="approval"><rect x="250" y="24" width="150" height="76" rx="12" fill="#eef1ff" stroke="#6b4dff"></rect>
+        <text x="325" y="54" text-anchor="middle" font-size="15" fill="#2a1f7a">Human approval</text>
+        <text x="325" y="78" text-anchor="middle" font-size="11" fill="#4a34c9">role + session</text></g>
+
+        <g class="node" data-node="log"><rect x="75" y="24" width="150" height="76" rx="12" fill="#f6f8fb" stroke="#e3e7ee"></rect>
+        <text x="150" y="54" text-anchor="middle" font-size="15" fill="#0d1117">Keyed record</text>
+        <text x="150" y="78" text-anchor="middle" font-size="11" fill="#5b6572">hash chain</text></g>
+
+        <line class="link-line" style="--i:0" data-i="0" x1="948" y1="62" x2="930" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:1" data-i="1" x1="773" y1="62" x2="755" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:2" data-i="2" x1="598" y1="62" x2="580" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:3" data-i="3" x1="423" y1="62" x2="405" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+        <line class="link-line" style="--i:4" data-i="4" x1="248" y1="62" x2="230" y2="62" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#arw)"></line>
+
+        <path class="flow-note" d="M500,104 L500,132 L1025,132 L1025,104" fill="none" stroke="#d7dce6" stroke-width="1.5" stroke-dasharray="5 5"></path>
+        <text x="760" y="158" text-anchor="middle" font-size="11.5" fill="#5b6572">The evidence comes back with every answer: the measurement, the entity, and the rule it matched</text>
+        <text x="760" y="180" text-anchor="middle" font-size="11.5" fill="#5b6572">And when the evidence is not enough: no draft, but a refusal that names the rule and what would lift the block</text>
+        <circle class="pulse" r="3.4" cx="150" cy="62"></circle>
+      </g>
+    </svg></div>
+
+    <div class="cards three" data-stagger>
+      <div class="card">
+        <h3>What the agent cannot do</h3>
+        <div class="role">An architectural limit, not a behavioural promise</div>
+        <ul class="spec">
+          <li><span>Its tools</span>five read tools, one draft tool</li>
+          <li><span>Execution</span>no tool that stops or sets anything</li>
+          <li><span>Approval</span>an operator session with an approving role</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What the agent knows</h3>
+        <div class="role">Explicit limits on its inputs</div>
+        <ul class="spec">
+          <li><span>Entities</span>13 entities, the site root counted, and 16 relationships</li>
+          <li><span>Relationships</span>16 typed relationships</li>
+          <li><span>Accepted units</span><bdi>mm/s · °C · A · m · % · count</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What survives the session</h3>
+        <div class="role">A trace that can be inspected later</div>
+        <ul class="spec">
+          <li><span>The log</span>a hash chain; a key set from outside the app also catches a determined rewrite</li>
+          <li><span>Approval</span>bound to the evidence shown</li>
+          <li><span>Editing</span>breaks the chain and is detected</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- graph:start -->
+<section class="soft" id="graph">
+  <div class="wrap">
+    <h2 data-reveal="mask">Context map <small><bdi>Thirteen entities, sixteen relationships</bdi></small></h2>
+    <p class="lead" data-reveal>The model is one: site, production line, machine, sensor, person, asset, environment and gateway, in a single drawing instead of four separate panels. Hover over any entity, or select it, to read its relationships.</p>
+    <div class="graph-panel">
+      <div class="graph-wrap"><div class="flow-scroll">
+<svg class="graph" viewBox="0 0 1040 600" role="img" aria-label="Context map: thirteen entities, sixteen relationships">
+<defs><marker id="garw" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 z" fill="#a7b2c6"></path></marker></defs>
+<g class="edges">
+<path class="edge" data-from="SITE-ALPHA" data-to="LINE-A" data-verb="contains" d="M866,262.5 H842 V80.5 H816" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SITE-ALPHA" data-to="UTILITIES" data-verb="contains" d="M866,273.5 H842 V268 H816" marker-end="url(#garw)"></path>
+<path class="edge" data-from="LINE-A" data-to="PRESS-01" data-verb="contains" d="M652,88 H628 V73.0 H602" marker-end="url(#garw)"></path>
+<path class="edge" data-from="UTILITIES" data-to="PUMP-204" data-verb="contains" d="M652,268 H628 V260.5 H602" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SENSOR-VIB-01" data-to="PRESS-01" data-verb="monitors" d="M388,68 H408 V88.0 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="SENSOR-PUMP-02" data-to="PUMP-204" data-verb="monitors" d="M388,240 H408 V275.5 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="WORKER-07" data-to="LINE-A" data-verb="assigned_to" d="M602,448 H622 V95.5 H652" marker-end="url(#garw)"></path>
+<path class="edge" data-from="WORK-TAG-07" data-to="WORKER-07" data-verb="reports_context_for" d="M388,448 H398 V448 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ASSET-17" data-to="PRESS-01" data-verb="supports" d="M388,158 H418 V103.0 H438" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ASSET-TAG-17" data-to="ASSET-17" data-verb="tracks" d="M174,158 H184 V158 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="ENV-01" data-to="SITE-ALPHA" data-verb="monitors" d="M816,448 H826 V268 H866" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="SENSOR-VIB-01" data-verb="aggregates" d="M174,350.0 H184 V68 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="SENSOR-PUMP-02" data-verb="aggregates" d="M174,361.0 H184 V240 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="WORK-TAG-07" data-verb="aggregates" d="M174,372.0 H184 V448 H224" marker-end="url(#garw)"></path>
+<path class="edge" data-from="EDGE-01" data-to="ASSET-TAG-17" data-verb="aggregates" d="M174,383.0 H184 V158 H10" marker-end="url(#garw)"></path>
+<path class="edge-far" data-from="EDGE-01" data-to="ENV-01" data-verb="aggregates" d="M92,404 V560 H734 V476" marker-end="url(#garw)"></path>
+</g>
+<g class="nodes">
+<g class="node root" data-id="SITE-ALPHA" aria-label="SITE-ALPHA — site"><rect x="866" y="240" width="164" height="56" rx="12"></rect><text class="id" x="878" y="264" font-size="12.5" font-weight="600" direction="ltr">SITE-ALPHA</text><text class="ty" x="878" y="282" font-size="10.5" fill="#5b6572" direction="ltr">site</text></g>
+<g class="node" data-id="LINE-A" aria-label="LINE-A — production line"><rect x="652" y="60" width="164" height="56" rx="12"></rect><text class="id" x="664" y="84" font-size="12.5" font-weight="600" direction="ltr">LINE-A</text><text class="ty" x="664" y="102" font-size="10.5" fill="#5b6572" direction="ltr">production line</text></g>
+<g class="node" data-id="UTILITIES" aria-label="UTILITIES — operational area"><rect x="652" y="240" width="164" height="56" rx="12"></rect><text class="id" x="664" y="264" font-size="12.5" font-weight="600" direction="ltr">UTILITIES</text><text class="ty" x="664" y="282" font-size="10.5" fill="#5b6572" direction="ltr">operational area</text></g>
+<g class="node" data-id="ENV-01" aria-label="ENV-01 — environmental sensor"><rect x="652" y="420" width="164" height="56" rx="12"></rect><text class="id" x="664" y="444" font-size="12.5" font-weight="600" direction="ltr">ENV-01</text><text class="ty" x="664" y="462" font-size="10.5" fill="#5b6572" direction="ltr">environmental sensor</text></g>
+<g class="node" data-id="PRESS-01" aria-label="PRESS-01 — machine"><rect x="438" y="60" width="164" height="56" rx="12"></rect><text class="id" x="450" y="84" font-size="12.5" font-weight="600" direction="ltr">PRESS-01</text><text class="ty" x="450" y="102" font-size="10.5" fill="#5b6572" direction="ltr">machine</text></g>
+<g class="node" data-id="PUMP-204" aria-label="PUMP-204 — machine"><rect x="438" y="240" width="164" height="56" rx="12"></rect><text class="id" x="450" y="264" font-size="12.5" font-weight="600" direction="ltr">PUMP-204</text><text class="ty" x="450" y="282" font-size="10.5" fill="#5b6572" direction="ltr">machine</text></g>
+<g class="node" data-id="WORKER-07" aria-label="WORKER-07 — person"><rect x="438" y="420" width="164" height="56" rx="12"></rect><text class="id" x="450" y="444" font-size="12.5" font-weight="600" direction="ltr">WORKER-07</text><text class="ty" x="450" y="462" font-size="10.5" fill="#5b6572" direction="ltr">person</text></g>
+<g class="node" data-id="SENSOR-VIB-01" aria-label="SENSOR-VIB-01 — machine sensor"><rect x="224" y="40" width="164" height="56" rx="12"></rect><text class="id" x="236" y="64" font-size="12.5" font-weight="600" direction="ltr">SENSOR-VIB-01</text><text class="ty" x="236" y="82" font-size="10.5" fill="#5b6572" direction="ltr">machine sensor</text></g>
+<g class="node" data-id="ASSET-17" aria-label="ASSET-17 — asset"><rect x="224" y="130" width="164" height="56" rx="12"></rect><text class="id" x="236" y="154" font-size="12.5" font-weight="600" direction="ltr">ASSET-17</text><text class="ty" x="236" y="172" font-size="10.5" fill="#5b6572" direction="ltr">asset</text></g>
+<g class="node" data-id="SENSOR-PUMP-02" aria-label="SENSOR-PUMP-02 — machine sensor"><rect x="224" y="212" width="164" height="56" rx="12"></rect><text class="id" x="236" y="236" font-size="12.5" font-weight="600" direction="ltr">SENSOR-PUMP-02</text><text class="ty" x="236" y="254" font-size="10.5" fill="#5b6572" direction="ltr">machine sensor</text></g>
+<g class="node" data-id="WORK-TAG-07" aria-label="WORK-TAG-07 — worker badge"><rect x="224" y="420" width="164" height="56" rx="12"></rect><text class="id" x="236" y="444" font-size="12.5" font-weight="600" direction="ltr">WORK-TAG-07</text><text class="ty" x="236" y="462" font-size="10.5" fill="#5b6572" direction="ltr">worker badge</text></g>
+<g class="node" data-id="ASSET-TAG-17" aria-label="ASSET-TAG-17 — asset tracker"><rect x="10" y="130" width="164" height="56" rx="12"></rect><text class="id" x="22" y="154" font-size="12.5" font-weight="600" direction="ltr">ASSET-TAG-17</text><text class="ty" x="22" y="172" font-size="10.5" fill="#5b6572" direction="ltr">asset tracker</text></g>
+<g class="node gw" data-id="EDGE-01" aria-label="EDGE-01 — edge gateway"><rect x="10" y="340" width="164" height="64" rx="12"></rect><text class="id" x="22" y="364" font-size="12.5" font-weight="600" direction="ltr">EDGE-01</text><text class="ty" x="22" y="382" font-size="10.5" fill="#5b6572" direction="ltr">edge gateway</text></g>
+</g>
+</svg>
+      </div>
+<ol class="graph-tree" role="img" aria-label="Context map: thirteen entities, sixteen relationships">
+<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>SITE-ALPHA</bdi></span><span class="gt-ty">site</span></div><ul class="gt-kids"><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>LINE-A</bdi></span><span class="gt-ty">production line</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PRESS-01</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-VIB-01</bdi></span><span class="gt-ty">machine sensor</span></div></li><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">supports</span><span class="gt-id"><bdi>ASSET-17</bdi></span><span class="gt-ty">asset</span></div><ul class="gt-kids"><li class="gt-row" data-depth="4"><div class="gt-line"><span class="gt-verb">tracks</span><span class="gt-id"><bdi>ASSET-TAG-17</bdi></span><span class="gt-ty">asset tracker</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">assigned to</span><span class="gt-id"><bdi>WORKER-07</bdi></span><span class="gt-ty">person</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">reports context for</span><span class="gt-id"><bdi>WORK-TAG-07</bdi></span><span class="gt-ty">worker badge</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>UTILITIES</bdi></span><span class="gt-ty">operational area</span></div><ul class="gt-kids"><li class="gt-row" data-depth="2"><div class="gt-line"><span class="gt-verb">contains</span><span class="gt-id"><bdi>PUMP-204</bdi></span><span class="gt-ty">machine</span></div><ul class="gt-kids"><li class="gt-row" data-depth="3"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>SENSOR-PUMP-02</bdi></span><span class="gt-ty">machine sensor</span></div></li></ul></li></ul></li><li class="gt-row" data-depth="1"><div class="gt-line"><span class="gt-verb">monitors</span><span class="gt-id"><bdi>ENV-01</bdi></span><span class="gt-ty">environmental sensor</span></div></li></ul></li>
+<li class="gt-row" data-depth="0"><div class="gt-line"><span class="gt-id"><bdi>EDGE-01</bdi></span><span class="gt-ty">edge gateway</span><span class="gt-agg">aggregates <bdi>SENSOR-VIB-01</bdi> · <bdi>SENSOR-PUMP-02</bdi> · <bdi>WORK-TAG-07</bdi> · <bdi>ASSET-TAG-17</bdi> · <bdi>ENV-01</bdi></span></div></li>
+</ol>
+      </div>
+      <aside class="graph-read" data-reveal aria-live="polite">
+        <div class="g-id"><bdi>SITE-ALPHA</bdi></div>
+        <div class="g-ty">site</div>
+        <ul><li><b>contains</b><span><bdi>LINE-A</bdi></span></li><li><b>contains</b><span><bdi>UTILITIES</bdi></span></li><li><b>monitored by</b><span><bdi>ENV-01</bdi></span></li></ul>
+        <p class="hint">Hover over any entity, or select it, to read its relationships.</p>
+      </aside>
+    </div>
+    <script type="application/json" id="graph-data">{"relations": {"SITE-ALPHA": [{"verb": "يحتوي", "other": "LINE-A"}, {"verb": "يحتوي", "other": "UTILITIES"}, {"verb": "يراقبه", "other": "ENV-01"}], "LINE-A": [{"verb": "داخل", "other": "SITE-ALPHA"}, {"verb": "يحتوي", "other": "PRESS-01"}, {"verb": "يشمل", "other": "WORKER-07"}], "UTILITIES": [{"verb": "داخل", "other": "SITE-ALPHA"}, {"verb": "يحتوي", "other": "PUMP-204"}], "PRESS-01": [{"verb": "داخل", "other": "LINE-A"}, {"verb": "يراقبه", "other": "SENSOR-VIB-01"}, {"verb": "مدعوم بـ", "other": "ASSET-17"}], "PUMP-204": [{"verb": "داخل", "other": "UTILITIES"}, {"verb": "يراقبه", "other": "SENSOR-PUMP-02"}], "SENSOR-VIB-01": [{"verb": "يراقب", "other": "PRESS-01"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "SENSOR-PUMP-02": [{"verb": "يراقب", "other": "PUMP-204"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "WORKER-07": [{"verb": "مُسند إلى", "other": "LINE-A"}, {"verb": "يستقبل سياق", "other": "WORK-TAG-07"}], "WORK-TAG-07": [{"verb": "يبلّغ عن سياق", "other": "WORKER-07"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "ASSET-17": [{"verb": "يدعم", "other": "PRESS-01"}, {"verb": "متتبَّع بـ", "other": "ASSET-TAG-17"}], "ASSET-TAG-17": [{"verb": "يتتبّع", "other": "ASSET-17"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "ENV-01": [{"verb": "يراقب", "other": "SITE-ALPHA"}, {"verb": "مجمَّع في", "other": "EDGE-01"}], "EDGE-01": [{"verb": "يجمع", "other": "SENSOR-VIB-01"}, {"verb": "يجمع", "other": "SENSOR-PUMP-02"}, {"verb": "يجمع", "other": "WORK-TAG-07"}, {"verb": "يجمع", "other": "ASSET-TAG-17"}, {"verb": "يجمع", "other": "ENV-01"}]}}</script>
+  </div>
+</section>
+<!-- graph:end -->
+
+<section class="soft" id="rules">
+  <div class="wrap">
+    <h2 data-reveal="mask">Refusal on declared numbers <small><bdi>Refusal on declared numbers</bdi></small></h2>
+    <p class="lead" data-reveal>Trust is not the claim that the agent "will not make mistakes". It is that it stops at a written limit. Every rule here is a constant in the code, is returned with every verdict, and is named in the refusal along with what would lift it.</p>
+
+    <div class="rules" data-stagger>
+      <div class="rule block">
+        <div class="num">25%</div>
+        <div>
+          <b>Conflict between two sources</b>
+          <span>A difference of more than 25% in the same reading between two sources blocks the answer, and both numbers are shown so they can be reconciled.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">300 s</div>
+        <div>
+          <b>expired evidence</b>
+          <span>A reading older than 300 seconds is refused, because a shift or a load changed and the question is now a different question.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">30 s</div>
+        <div>
+          <b>stale but not expired</b>
+          <span>Between 30 and 300 seconds: the answer is given with a warning that names the problem, because the operating state is still the same.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">2 s</div>
+        <div>
+          <b>duplicate frame</b>
+          <span>Identical measurements from the same source within two seconds are marked as duplicates, so they are not counted twice.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">9 types</div>
+        <div>
+          <b>the defect types the checker names</b>
+          <span>Nine types are checked before any analysis: stale evidence, expired evidence, out of order, duplicate, unacceptable unit, unknown entity, conflict between two sources, untrusted source, and instruction text hidden inside a reading.</span>
+        </div>
+      </div>
+      <div class="rule block">
+        <div class="num">5 of 9</div>
+        <div>
+          <b>five of them block the answer</b>
+          <span>Unknown entity, unacceptable unit, conflict between two sources, untrusted source, and expired evidence. The remaining four are marked and reported alongside the answer instead of dropping it.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      When two conflicting readings arrived for vibration <bdi>PRESS-01</bdi> , <bdi>10.18</bdi> and 3.80 mm/s, a difference of <bdi>63%</bdi>, both paths refused together: no draft, no approval, and both numbers shown. The refusal appears as a card in the operations console, not as an error screen.
+      <br><br>
+      The display limits in the simulated scenario, vibration <bdi>7 mm/s</bdi> and temperature <bdi>75 °C</bdi> on <bdi>PRESS-01</bdi>, are not among these rules: they are display thresholds declared in the simulation data for each entity, and they are named as such in every piece of evidence shown in the operations console.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-reveal="mask">Five pillars <small><bdi>Five pillars</bdi></small></h2>
+    <div class="pillars" data-stagger>
+      <div class="pillar"><small><bdi>One Platform</bdi></small><b>One platform</b><p>Every operation unified in a single intelligent platform.</p><p class="proof">One model for entities, relationships and time.</p></div>
+      <div class="pillar"><small><bdi>Connected Workforce</bdi></small><b>Connected Workforce</b><p>Enabling people, connecting everywhere, driving outcomes.</p><p class="proof">A worker's context appears beside the machine's state in the same snapshot.</p></div>
+      <div class="pillar"><small><bdi>Real-Time Intelligence</bdi></small><b>Real-time intelligence</b><p>AI-supported insight for faster, better decisions.</p><p class="proof">One composite event from four signals in a single snapshot.</p></div>
+      <div class="pillar"><small><bdi>Trust &amp; Security</bdi></small><b>Trust and security</b><p>Enterprise-grade security and governance you can rely on.</p><p class="proof">The fourth pillar is proven by the numbers below, not by a slogan.</p></div>
+      <div class="pillar"><small><bdi>Limitless Impact</bdi></small><b>Limitless impact</b><p>Transforming operations, raising performance, drawing the future.</p><p class="proof">Expansion from a single production line, by evidence rather than by promise.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="devices">
+  <div class="wrap">
+    <h2 data-reveal="mask">Main platform <bdi>CIRA</bdi> devices <small><bdi>Four node models · concept design</bdi></small></h2>
+    <p class="lead" data-reveal>Four concept models that define coverage and capacity. The figures below are declared design limits; the hardware is a concept and has not been manufactured.</p>
+
+    <div class="cov">
+  <div class="cov-h">Coverage range ·<bdi> coverage</bdi></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA CORE</bdi></span><span class="cov-bar"><i style="width:25%;--w:25%"></i></span><span class="cov-val">50 m</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA BUSINESS</bdi></span><span class="cov-bar"><i style="width:50%;--w:50%"></i></span><span class="cov-val">200 m</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA INDUSTRIAL</bdi></span><span class="cov-bar"><i style="width:75%;--w:75%"></i></span><span class="cov-val">500 m</span></div>
+  <div class="cov-row"><span class="cov-name"><bdi>CIRA ENTERPRISE</bdi></span><span class="cov-bar"><i style="width:100%;--w:100%"></i></span><span class="cov-val">2 km</span></div>
+</div>
+
+    <div class="cards" data-stagger>
+      <div class="card">
+        <span class="badge-line"><bdi>1 · CIRA CORE</bdi></span>
+        <h3><bdi>CIRA CORE</bdi></h3>
+        <div class="role">For departments and small offices</div>
+        <ul class="spec">
+          <li><span>Coverage</span>up to 50 m</li>
+          <li><span>Connected devices</span>up to 200 devices</li>
+          <li><span>Connectivity</span><bdi>WiFi · BLE · Ethernet</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>2 · CIRA BUSINESS</bdi></span>
+        <h3><bdi>CIRA BUSINESS</bdi></h3>
+        <div class="role">For companies and mid-sized sites</div>
+        <ul class="spec">
+          <li><span>Coverage</span>up to 200 m</li>
+          <li><span>Connected devices</span>up to 5,000 devices</li>
+          <li><span>Connectivity</span><bdi>WiFi 6 · BLE · Ethernet · 4G</bdi> optional</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>3 · CIRA INDUSTRIAL</bdi></span>
+        <h3><bdi>CIRA INDUSTRIAL</bdi></h3>
+        <div class="role">For factories, warehouses and production environments</div>
+        <ul class="spec">
+          <li><span>Coverage</span>up to 500 m</li>
+          <li><span>Connected devices</span>up to 20,000 devices</li>
+          <li><span>Connectivity</span><bdi>WiFi 6 · BLE · UWB · Ethernet · 4G/5G · LoRa</bdi> optional</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="badge-line"><bdi>4 · CIRA ENTERPRISE</bdi></span>
+        <h3><bdi>CIRA ENTERPRISE</bdi></h3>
+        <div class="role">For very large sites, industrial cities and airports</div>
+        <ul class="spec">
+          <li><span>Coverage</span>up to 2 km</li>
+          <li><span>Connected devices</span>up to 50,000 devices</li>
+          <li><span>Connectivity</span><bdi>WiFi 6E · BLE · UWB · Ethernet · 4G/5G · LoRa · Satellite</bdi> optional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-reveal="mask">Smart work watches <small><bdi>Three work watches</bdi></small></h2>
+    <p class="lead" data-reveal>Three classes by environment: office, industrial, and harsh field. The purpose is one: that the worker is part of the operational context, not a row in an attendance sheet.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3><bdi>CIRA WORK S1</bdi></h3>
+        <div class="role">For companies, departments and public offices</div>
+        <ul class="spec">
+          <li><span>site</span>Indoor location</li>
+          <li><span>Health</span>basic health monitoring, alerts and falls</li>
+          <li><span>Emergency</span>button <bdi>SOS</bdi> for emergencies</li>
+          <li><span>Battery</span>up to 3 days</li>
+          <li><span>Durability</span>water resistant <bdi>IP67</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA WORK X1</bdi></h3>
+        <div class="role">For factories and workshops</div>
+        <ul class="spec">
+          <li><span>Durability</span>shock and dust resistant</li>
+          <li><span>Gases</span>detection <bdi>CO</bdi> and H₂S</li>
+          <li><span>Measurement</span>temperature and vibration</li>
+          <li><span>Tracking</span>indoor location <bdi>UWB</bdi></li>
+          <li><span>Battery</span>up to 5 days ·<bdi> IP68</bdi></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA WORK ELITE</bdi></h3>
+        <div class="role">For harsh structures, field work and trolleys</div>
+        <ul class="spec">
+          <li><span>Build</span>high-strength titanium</li>
+          <li><span>site</span><bdi>GPS + UWB</bdi> Global</li>
+          <li><span>Documentation</span>front camera</li>
+          <li><span>Health</span>advanced health sensors</li>
+          <li><span>Battery</span>up to 7 days · water and dust resistant</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 data-reveal="mask">Worker badge and sensors <small><bdi>Smart badge and equipment sensors</bdi></small></h2>
+    <p class="lead" data-reveal>Three pieces that tie the person, the machine and the asset into the same context: who is working, where, on which machine, and at what vibration or temperature.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3><bdi>CIRA SMART BADGE</bdi></h3>
+        <div class="role">A multi-function smart ID badge · 54 × 54 × 8.6 mm</div>
+        <ul class="spec">
+          <li><span>Security</span>secure element chip</li>
+          <li><span>Connectivity</span><bdi>BLE · UWB · NFC</bdi></li>
+          <li><span>Functions</span>documentation camera, identification and smart entry, button <bdi>SOS</bdi></li>
+          <li><span>Battery</span>up to 10 days</li>
+          <li><span>Design</span>rugged industrial design</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA MOTION TAG</bdi></h3>
+        <div class="role">for machine motion sensing · 42 × 42 × 8 mm</div>
+        <ul class="spec">
+          <li><span>Measurement</span>Motion and vibration</li>
+          <li><span>Analysis</span>operating hours, run and stop detection</li>
+          <li><span>Battery</span>up to 3 years</li>
+          <li><span>Mounting</span>strong adhesive</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><bdi>CIRA VIBRATION PRO</bdi></h3>
+        <div class="role">for vibration sensing and performance analysis · 48 × 48 × 14 mm</div>
+        <ul class="spec">
+          <li><span>Measurement</span>three-axis vibration, temperature</li>
+          <li><span>Analysis</span>machine condition, fault alerts</li>
+          <li><span>Battery</span>up to 5 years</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sectors">
+  <div class="wrap">
+    <h2 data-reveal="mask">Sectors <small><bdi>Sectors</bdi></small></h2>
+    <p class="lead" data-reveal>Start with a single production line in one factory, because the question there is specific: is this condition worth intervening on, and who authorises it? The platform then expands on the same evidence.</p>
+    <div class="sectors" data-stagger>
+      <div class="sector">Factories and industrial sites</div>
+      <div class="sector">Oil, gas and energy</div>
+      <div class="sector">Mining and quarries</div>
+      <div class="sector">Airports and aviation</div>
+      <div class="sector">Logistics and warehousing</div>
+      <div class="sector">Government and enterprise</div>
+    </div>
+    <p class="lead" style="margin-top:20px">Business model: device and product sales, platform subscriptions, advanced analytics and reporting, integration and customisation, and ongoing support and maintenance.</p>
+  </div>
+</section>
+
+<section class="soft" id="trust">
+  <div class="wrap">
+    <h2 data-reveal="mask">Trust and security <small><bdi>Trust &amp; Security — pillar four</bdi></small></h2>
+    <p class="lead" data-reveal>In this prototype the fourth pillar is not a slogan. It is an evidence chain, an approval gate, and an audit log that can be tested.</p>
+    <div class="cards three">
+      <div class="card">
+        <h3>The evidence chain</h3>
+        <div class="role">Every claim carries its evidence</div>
+        <p class="lead" style="margin:0;font-size:13px">Every result in the operations console carries the evidence used and a digital digest of what was approved. If any measurement moves after the review, the digest moves and the approval is refused.</p>
+      </div>
+      <div class="card">
+        <h3>The approval gate</h3>
+        <div class="role">Nothing executes automatically</div>
+        <p class="lead" style="margin:0;font-size:13px">Drafts wait for a person with an approving role, through a signed operator session, and the agent cannot approve anything itself. A draft written as an order is refused before it is created.</p>
+      </div>
+      <div class="card">
+        <h3>The audit log</h3>
+        <div class="role">A decision cannot be edited in silence</div>
+        <p class="lead" style="margin:0;font-size:13px">Every decision is written to an append-only hash-chained log that survives a restart, and any edit breaks the chain and is detected at the first verification. The key comes from an environment variable set by the operator outside the tree; in this demo no key is set, so the chain detects an accidental edit but not a determined rewrite of the log.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:22px">
+      In this prototype the agent produced a draft asking for a press to be stopped and a contractor notified, and the gate refused it because a draft may not be written as an order. The refusal and its reason are kept in the tool log inside the operations console.
+    </p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 data-reveal="mask">What is proven today <small><bdi>What is proven today</bdi></small></h2>
+    <p class="lead" data-reveal>The figures are produced by one gate command of fifteen steps, and it has passed twice from a cold start. Every number here comes from the gate's output, not from an estimate.</p>
+    <div class="proof-grid" data-stagger>
+      <div class="prow"><b>18 / 18</b><span>gate steps passed</span></div>
+      <div class="prow"><b>193 / 193</b><span>unit tests</span></div>
+      <div class="prow"><b>6 / 6</b><span>scenario acceptance checks</span></div>
+      <div class="prow"><b>16 / 16</b><span>API checks (<bdi>API</bdi>)</span></div>
+      <div class="prow"><b>15 / 15</b><span>adversarial security checks</span></div>
+      <div class="prow"><b>10 / 10</b><span>agent behaviour checks</span></div>
+      <div class="prow"><b>8 / 8</b><span>demo run through the real interface</span></div>
+      <div class="prow"><b>9</b><span>offline replay steps</span></div>
+    </div>
+    <p class="lead" style="margin-top:22px">What this table does not say: there is no device, no connection to a factory, no trained predictive model, and no customer. The table measures the software and its limits, not predictive accuracy and not savings.</p>
+    <span class="btn primary" >Open the operations console and test the refusal yourself - available on request</span>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2 data-reveal="mask">The honest boundary <small><bdi>Honest boundary</bdi></small></h2>
+    <p class="lead" data-reveal>
+      This is pre-incorporation work. The hardware described above is a design concept; it is not manufactured and not validated. The data in the operations console is fully simulated, and no device, site or customer is connected. The thresholds used are illustrative and are not approved by any manufacturer or site. No predictive accuracy, savings or safety certification is claimed.
+    </p>
+    <p class="lead" data-reveal>
+      And we know what the refusal rules do not catch, and we say it before we are told: two sources that agree on a wrong value pass, calibration drift is not represented, the 7.0 mm/s and 75 °C thresholds are declared display values rather than approved site limits, and the age check runs on the simulation clock rather than a trusted time source.
+    </p>
+    <span class="btn primary" >Open the operations console (simulation) - available on request</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand"><img src="../brand/cx-mark-128.png" alt="CIRA X AI" width="128" height="129"><bdi>Intelligent Operations. Connected Workforce. Limitless Impact.</bdi></span>
+    <span dir="ltr"><bdi>© 2026 CIRA X AI · pre-incorporation · concept hardware, simulated data, nothing connected</bdi></span>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>
