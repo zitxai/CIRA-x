@@ -599,9 +599,82 @@
   <div class="wrap">
     <h2 data-reveal="mask">لوحة العمليات <small><bdi>Operations console (simulation)</bdi></small></h2>
     <p class="lead" data-reveal>اللوحة تعمل على بيانات محاكاة كاملة: كل نتيجة تحمل دليلها، وكل مسودة تنتظر شخصاً باسمه قبل أي تنفيذ. لا يوجد جهاز ولا موقع ولا عميل متصل.</p>
-    <img class="console-shot shot-ar" src="/web/brand/console-ar.png" alt="لوحة العمليات (محاكاة)">
-    <img class="console-shot shot-en" src="/web/brand/console-en.png" alt="Operations console (simulation)">
-    <p class="lead" style="margin-top:18px">اللوحة الحية متاحة عند الطلب عبر بوابة التحكيم.</p>
+    <p class="lead" data-reveal>هذا الصندوق يتكلم مع الوكيل الحقيقي على مضيف تجريبي الآن، على بيانات محاكاة كاملة. اكتب سؤالك، أو اختر واحداً من الأسئلة أدناه.</p>
+    <form class="askbox" id="askform" autocomplete="off">
+      <input id="askq" type="text" dir="auto" placeholder="اكتب سؤالك عن المصنع هنا" aria-label="اكتب سؤالك عن المصنع هنا">
+      <button class="btn primary" id="asksend" type="submit">اسأل الوكيل</button>
+    </form>
+    <p class="ask-lead">أسئلة جاهزة للتجربة</p>
+    <div class="askex" id="askex">
+      <button type="button" class="askex-b" data-q="كام واحد على الوردية الآن، ومين غايب؟">كام واحد على الوردية الآن، ومين غايب؟</button>
+      <button type="button" class="askex-b" data-q="فين العمال، وكام واحد في غرفة المحركات؟">فين العمال، وكام واحد في غرفة المحركات؟</button>
+      <button type="button" class="askex-b" data-q="مين أقرب معدة لعطل؟">مين أقرب معدة لعطل؟</button>
+      <button type="button" class="askex-b" data-q="فين التعارض؟">فين التعارض؟</button>
+      <button type="button" class="askex-b" data-q="أعمل إيه بعد كده وليه؟">أعمل إيه بعد كده وليه؟</button>
+    </div>
+    <div class="askout" id="askout" aria-live="polite"></div>
+    <p class="ask-fine">لا شيء هنا يشغّل أو يوقف معدة. كل الأرقام محاكاة، والوكيل يقول ذلك في كل جواب. المضيف التجريبي: ciraxai.pythonanywhere.com</p>
+<style>
+.askbox{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.askbox input{flex:1 1 320px;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:15px}
+.askbox input:focus{outline:2px solid rgba(90,26,234,.6);outline-offset:2px}
+.ask-lead{margin:16px 0 8px;font-size:13.5px;opacity:.75}
+.askex{display:flex;flex-wrap:wrap;gap:8px}
+.askex-b{cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font:inherit;font-size:13.5px;text-align:right}
+.askex-b:hover{border-color:rgba(90,26,234,.65)}
+.askout{margin-top:18px}
+.ask-a{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.03)}
+.ask-plain{font-size:17px;line-height:1.5;margin:0}
+.ask-ev{margin:12px 0 0;padding-inline-start:20px;font-size:13.5px;line-height:1.6;opacity:.9}
+.ask-meta{margin:12px 0 0;font-size:11.5px;opacity:.6;font-family:var(--mono,ui-monospace)}
+.ask-fine{margin:16px 0 0;font-size:11.5px;opacity:.55}
+.ask-wait{font-size:13.5px;opacity:.7}
+</style>
+<script>
+(function () {
+  var HOST = 'https://ciraxai.pythonanywhere.com/api/agent/chat';
+  var form = document.getElementById('askform');
+  var q = document.getElementById('askq');
+  var out = document.getElementById('askout');
+  var send = document.getElementById('asksend');
+  if (!form || !q || !out || !send) return;
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function ask(text) {
+    if (!text || !text.trim()) return;
+    out.innerHTML = '<p class="ask-wait">…</p>';
+    send.disabled = true;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    fetch(HOST, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
+        var lines = String(d.answer || '').split('\n').filter(function (x) { return x.trim(); });
+        var head = lines.shift() || '';
+        var html = '<div class="ask-a"><p class="ask-plain">' + esc(head) + '</p>';
+        if (lines.length) {
+          html += '<ul class="ask-ev">' + lines.map(function (l) { return '<li>' + esc(l.replace(/^-\s*/, '')) + '</li>'; }).join('') + '</ul>';
+        }
+        html += '<p class="ask-meta">' + ms + ' ms · ' + esc(d.language || '') + ' · ' + esc(d.snapshot_id || '') + '</p></div>';
+        out.innerHTML = html;
+        send.disabled = false;
+      })
+      .catch(function () {
+        out.innerHTML = '<p class="ask-wait">لم يصل الجواب. الخدمة التجريبية لم تُجب الآن.</p>';
+        send.disabled = false;
+      });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(q.value); });
+  var ex = document.getElementById('askex');
+  if (ex) {
+    ex.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.askex-b') : null;
+      if (!b) return;
+      q.value = b.getAttribute('data-q') || '';
+      ask(q.value);
+    });
+  }
+})();
+</script>
   </div>
 </section>
 

@@ -78,9 +78,21 @@ def public_view(value):
     return value
 
 
+# The public page is a static site on another origin. This is the one origin allowed to ask the
+# agent a question from a browser, so the question box on the public page is the real agent.
+SITE_ORIGIN = os.getenv("CIRAXAI_SITE_ORIGIN", "https://zitxai.github.io")
+
+
 def send_json(handler: BaseHTTPRequestHandler, payload: dict, status: int = 200) -> None:
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
+    origin = handler.headers.get("Origin", "")
+    if origin == SITE_ORIGIN:
+        handler.send_header("Access-Control-Allow-Origin", origin)
+        handler.send_header("Vary", "Origin")
+        handler.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+        handler.send_header("Access-Control-Allow-Headers", "Content-Type")
+        handler.send_header("Access-Control-Max-Age", "600")
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(body)))
     handler.send_header("Cache-Control", "no-store")
@@ -110,6 +122,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt: str, *args) -> None:
         print(f"[{self.log_date_time_string()}] {fmt % args}")
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        origin = self.headers.get("Origin", "")
+        if origin == SITE_ORIGIN:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Max-Age", "600")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_GET(self) -> None:
         path = urlparse(self.path).path

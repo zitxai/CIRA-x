@@ -368,5 +368,15 @@
   "الدليل: العتبات معلنة في الكود، 25% للتعارض و300 ثانية للدليل المنتهي و30 ثانية للتحذير وثانيتان للإطار المكرّر، ولكل حالة رفض اختبار. ويُقاس العرض حول ISO 20816-1 في تقييم الاهتزاز، بلا ادعاء مطابقة.": "Evidence: the thresholds are declared in the code, 25% for conflict, 300 seconds for expired evidence, 30 seconds for a warning and two seconds for a duplicate frame, and every refusal case has a test. The demo is measured around ISO 20816-1 for vibration evaluation, with no conformance claimed.",
   "الدليل: خريطة المسارات في المستودع، و16 من 16 فحصاً لواجهة البرمجة، وفحص أمني عدائي على الباب نفسه. وحدود القراءة فقط مصمّمة حول IEC 62443، بلا شهادة أمنية.": "Evidence: the route map in the repository, 16 of 16 API checks, and an adversarial security check on the door itself. The read-only boundary is designed around IEC 62443, with no security certificate claimed.",
   "الدليل: 15 من 15 فحصاً أمنياً عدائياً، و10 من 10 فحصاً لسلوك الوكيل، وكل رقم منها مأخوذ من مخرج البوابة. ونموذج الأصول يتبع مصطلحات ISO 55000، بلا تقييم مواءمة.": "Evidence: 15 of 15 adversarial security checks and 10 of 10 agent behaviour checks, every number taken from the gate's own output. The asset model follows the terms of ISO 55000, with no alignment assessment claimed.",
-  "الدليل: قواعد الرفض معلنة في الكود بأرقامها، وكل نوع من التسعة له حالة اختبار، و15 من 15 فحصاً أمنياً عدائياً على المدخلات. وتُعالَج القراءة وتُعرض على نحو ما يصفه ISO 13374-1، بلا ادعاء مطابقة.": "Evidence: the refusal rules are declared in the code with their numbers, every one of the nine classes has a test case, and 15 of 15 adversarial security checks cover the inputs. Readings are processed and presented along the lines ISO 13374-1 describes, with no conformance claimed."
+  "الدليل: قواعد الرفض معلنة في الكود بأرقامها، وكل نوع من التسعة له حالة اختبار، و15 من 15 فحصاً أمنياً عدائياً على المدخلات. وتُعالَج القراءة وتُعرض على نحو ما يصفه ISO 13374-1، بلا ادعاء مطابقة.": "Evidence: the refusal rules are declared in the code with their numbers, every one of the nine classes has a test case, and 15 of 15 adversarial security checks cover the inputs. Readings are processed and presented along the lines ISO 13374-1 describes, with no conformance claimed.",
+  "هذا الصندوق يتكلم مع الوكيل الحقيقي على مضيف تجريبي الآن، على بيانات محاكاة كاملة. اكتب سؤالك، أو اختر واحداً من الأسئلة أدناه.": "This box talks to the real agent on a test host right now, on fully simulated data. Type your question, or pick one of the questions below.",
+  "اكتب سؤالك عن المصنع هنا": "Type your question about the plant here",
+  "اسأل الوكيل": "Ask the agent",
+  "أسئلة جاهزة للتجربة": "Questions ready to try",
+  "كام واحد على الوردية الآن، ومين غايب؟": "How many people are on shift right now, and who is missing?",
+  "فين العمال، وكام واحد في غرفة المحركات؟": "Where are the workers, and how many are in the engine room?",
+  "مين أقرب معدة لعطل؟": "Which machine is closest to a fault?",
+  "فين التعارض؟": "Where is the disagreement?",
+  "أعمل إيه بعد كده وليه؟": "What should I do next, and why?",
+  "لا شيء هنا يشغّل أو يوقف معدة. كل الأرقام محاكاة، والوكيل يقول ذلك في كل جواب. المضيف التجريبي: ciraxai.pythonanywhere.com": "Nothing here starts or stops a machine. Every number is simulated, and the agent says so in every answer. Test host: ciraxai.pythonanywhere.com"
 }
